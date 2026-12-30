@@ -1,0 +1,10 @@
+"""पावनखिंड (अनसुने योद्धा): look shared by both parts (drawn 2D anime stills, Anima)."""
+STYLE = ("masterpiece, best quality, score_7, safe, anime screencap, sharp lineart, clean cel shading, cinematic lighting, "
+         "dramatic shadows, detailed background, 17th century maharashtra india, single image, no text, no letters, no writing")
+SHIVAJI = "young maratha king, 30 years old, pointed black beard and thin moustache, saffron turban with strings of pearls, white angrakha robe, red sash, curved sword"
+BAJI = "maratha warrior baji prabhu, 45 years old, broad and muscular, thick curled black moustache, saffron cloth tied on his head, white dhoti and short sleeveless jacket, a long sword in each hand"
+SHIVA = "maratha barber shiva kashid, 30 years old, pointed black beard and thin moustache, kind brave eyes"
+ENEMY = "adilshahi soldiers of bijapur in green tunics and white turbans with spears, swords and matchlock guns, 1660"
+MAVLE = "maratha mavla foot soldiers, lean and tough, white dhotis, saffron headcloths, swords and shields"
+FORT = "panhala hill fort in the western ghats of maharashtra, black basalt stone walls on a steep green hill, monsoon clouds"
+PASS = "narrow rocky mountain pass in the western ghats, steep green cliffs on both sides, waterfalls, mud path, heavy monsoon rain"

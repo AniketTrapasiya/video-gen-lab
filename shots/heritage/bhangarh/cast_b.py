@@ -1,0 +1,10 @@
+"""भानगढ़: look shared by both parts (drawn 2D anime stills, Anima)."""
+STYLE = ("masterpiece, best quality, score_7, safe, anime screencap, sharp lineart, clean cel shading, cinematic lighting, "
+         "dramatic shadows, detailed background, ancient rajasthan india, single image, no text, no letters, no writing")
+PRINCESS = "1girl, ratnavati, 18 years old indian rajput princess, light brown skin, big dark eyes, long black braided hair, red and gold lehenga with a sheer red veil on her head, gold nose ring and jewellery"
+TANTRIK = "old indian tantrik sorcerer, thin, wild long grey matted hair, long grey beard, ash smeared skin, red tilak on forehead, rudraksha beads, black robe, glowing red eyes"
+MAID = "young indian maid, simple orange cotton lehenga and veil, silver bangles"
+KING = "indian rajput king, 40 years old, red turban with a jewel, thick curled moustache, white angrakha robe, gold necklace, sword at his waist"
+SADHU = "old indian sadhu ascetic, long white beard, white hair in a bun, saffron cloth, rudraksha beads, calm face"
+RUINS = "crumbling abandoned ruins of a small rajput fort town at the foot of dry rocky aravalli hills in rajasthan, broken brown stone walls, rows of roofless collapsed stone houses, a broken multi-storey sandstone palace ruin on the hillside, one small hindu temple with a pointed shikhara spire, dry thorny trees, flat roofs, no domes, no european buildings"
+TOWN = "busy 17th century rajasthani fort town, colourful bazaar street, stone havelis with carved balconies, a sandstone palace on the hill behind, aravalli hills, no dome"

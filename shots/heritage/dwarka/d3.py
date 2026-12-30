@@ -1,0 +1,65 @@
+"""द्वारका के रहस्य 3: समुद्र में डूबी द्वारका (about 120 s). LINES = (text, [(picture, fx)], mood, hit)."""
+from cast_d import KRISHNA, BALARAMA, YADAVA, DWARKA
+EP, TITLE, NEXT = 'कहानी 1', 'द्वारका के रहस्य', 'अगली कहानी: सोने की नगरी'
+HOOK = 'समुद्र के नीचे\\Nकृष्ण की नगरी?'
+CARDS = {}
+CTA = 'अगली कहानी के लिए फ़ॉलो करें'
+ARJUNA = "arjuna, strong warrior prince, dark skin, golden crown, holding a great bow, sorrowful"
+DIVER = "an indian scuba diver in a black wetsuit with a torch"
+P = {
+ 'hook':    (f"underwater ruins of a giant ancient golden city on the sea floor, broken carved temple towers and stone walls, sun rays from above, fish, a {DIVER} looking at it, epic wide shot", 5301),
+ 'today':   ("the dwarkadhish temple in dwarka gujarat at sunrise, tall carved stone shikhara with a long saffron flag, the arabian sea behind, pilgrims", 5302),
+ 'sea':     ("the arabian sea near dwarka, calm blue water to the horizon, morning light, a small fishing boat, no land", 5303),
+ 'tree':    (f"solo, {KRISHNA}, sitting under a peepal tree in a forest, one foot resting on his knee, peaceful, evening", 5304),
+ 'hunter':  ("solo, one ancient indian forest hunter in a simple brown dhoti and headband, bare shoulders, drawing a wooden bow, half hidden behind leaves, side view, evening forest light, single scene", 5342),
+ 'arrow':   ("an arrow flying through the forest toward a glowing foot under a tree, motion lines, dramatic", 5306),
+ 'light':   (f"a pillar of divine golden light rising from under a peepal tree into the sky, a peacock feather floating, no humans, holy", 5307),
+ 'arjuna':  (f"{ARJUNA} leading a long line of crying women, children and old people out of a golden city gate, sad", 5308),
+ 'wave':    (f"a gigantic tsunami wave rising high above {DWARKA}, about to crash, dark sky, no humans", 5309),
+ 'crash':   ("huge ocean waves crashing through golden palaces and streets, golden towers breaking, the city sinking, dramatic, no humans", 5310),
+ 'look':    (f"solo, {ARJUNA}, looking back from a hill with tears at a city disappearing under the sea, wind, grey sky", 5311),
+ 'gone':    ("calm sea at dusk where a city used to be, only the tip of a golden tower sinking under the water, silence, no humans", 5312),
+ 'story':   ("an old indian grandfather telling a story to children by an oil lamp, the children listening with wide eyes, night, warm light", 5313),
+ 'doubt':   ("a modern history professor in glasses in a library shaking his head, piles of old books, sceptical, warm light", 5314),
+ 'dig':     ("indian archaeologists in 1960s clothes digging at an excavation site near a temple, old pottery pieces in the soil, sun", 5315),
+ 'rao':     ("an elderly indian scientist with grey hair and glasses on a research ship, holding sea charts, 1980s, determined, ocean behind", 5316),
+ 'ship':    ("a small indian research ship on the arabian sea, divers jumping into the water, 1980s, morning, wide shot", 5317),
+ 'walls':   (f"{DIVER} shining a torch on long rows of huge cut stone blocks forming a wall on the sea floor, sand, fish, mysterious blue light", 5318),
+ 'anchor':  ("flat triangular grey stone slabs, each with three round holes cut through it, half buried in sand on the deep blue sea floor, underwater, small fish, sun rays from above, no metal, no fire, no humans", 5341),
+ 'bastion': ("underwater ruins of a semi-circular stone bastion of an ancient fort wall on the sea floor, blue light, sun rays", 5320),
+ 'pottery': ("broken ancient clay pots, beads and a small copper coin in the sand on the sea floor, torch light, close-up", 5321),
+ 'map':     ("an old drawn map of the dwarka coast with a sunken city outline marked under the sea, on a wooden table, lamp light", 5322),
+ 'debate':  ("two scientists arguing over stone samples and charts at a table in a lab, one excited, one doubtful, warm light", 5323),
+ 'bet':     ("a small island in the arabian sea with old temples and a jetty, boats with pilgrims, sunny, wide shot", 5324),
+ 'pray':    ("pilgrims standing at the sea shore at sunset in dwarka, offering flowers and lamps to the waves, saffron flags, devotional", 5325),
+ 'eye':     (f"solo, {KRISHNA}, close-up face, gentle knowing smile, eyes glowing softly, ocean reflected in his eyes", 5326),
+}
+LINES = [
+ ("क्या समुद्र के नीचे, सच में कृष्ण की सोने की नगरी छिपी है? वैज्ञानिकों को वहाँ क्या मिला?", [('hook', 'glow')], 'hook', True),
+ ("आज गुजरात के द्वारका में, द्वारकाधीश का मंदिर है। लाखों लोग हर साल यहाँ आते हैं।", [('today', '')], 'history', False),
+ ("पर कहते हैं, असली द्वारका यहाँ नहीं, सामने के समुद्र के नीचे है।", [('sea', '')], 'mystery', True),
+ ("महाभारत के मौसल पर्व में, द्वारका का अंत लिखा है।", [('story', '')], 'history', False),
+ ("यादवों का नाश हो चुका था। कृष्ण, एक पेड़ के नीचे अकेले बैठे थे।", [('tree', '')], 'sad', False),
+ ("जरा नाम के एक शिकारी ने, उनके पैर को हिरण समझकर, तीर चला दिया।", [('hunter', ''), ('arrow', 'flash')], 'threat', True),
+ ("और श्रीकृष्ण, इस धरती से चले गए।", [('light', 'glow')], 'sad', False),
+ ("अर्जुन द्वारका पहुँचे। बचे हुए लोगों को, शहर से बाहर ले गए।", [('arjuna', '')], 'sad', False),
+ ("जैसे ही आख़िरी आदमी बाहर निकला, समुद्र उठा।", [('wave', 'flash')], 'threat', True),
+ ("लहरें महलों पर टूट पड़ीं। सोने की नगरी, आँखों के सामने डूबने लगी।", [('crash', 'dust'), ('crash+', 'flash')], 'threat', True),
+ ("अर्जुन ने मुड़कर देखा। जहाँ द्वारका थी, वहाँ अब सिर्फ़ पानी था।", [('look', ''), ('gone', '')], 'sad', False),
+ ("हज़ारों साल तक, ये सिर्फ़ एक कहानी मानी गई।", [('story+', '')], 'mystery', False),
+ ("इतिहासकार कहते थे, द्वारका कभी थी ही नहीं।", [('doubt', '')], 'tense', False),
+ ("फिर उन्नीस सौ तिरसठ में, द्वारका मंदिर के पास खुदाई हुई। ज़मीन से, बहुत पुराने बर्तन निकले।", [('dig', 'dust')], 'rise', False),
+ ("उन्नीस सौ अस्सी के दशक में, समुद्री पुरातत्वविद् डॉक्टर एस आर राव, अपनी टीम के साथ समुद्र में उतरे।", [('rao', ''), ('ship', '')], 'rise', False),
+ ("और समुद्र की तह में, उन्हें मिलीं, कटे हुए पत्थरों की लंबी दीवारें।", [('walls', 'glow')], 'rise', True),
+ ("गोल बुर्ज, जैसे किसी क़िले के हों।", [('bastion', '')], 'mystery', False),
+ ("पत्थर के लंगर, जिनसे पुराने जहाज़ बाँधे जाते थे।", [('anchor', '')], 'mystery', False),
+ ("मिट्टी के बर्तन, मोतियों के दाने, और मुहरें।", [('pottery', '')], 'mystery', False),
+ ("बेट द्वारका के पास भी, ऐसे ही अवशेष मिले।", [('bet', '')], 'history', False),
+ ("डॉक्टर राव ने कहा, ये एक बड़ा, किलेबंद बंदरगाह शहर था, जो समुद्र में डूब गया।", [('map', '')], 'rise', True),
+ ("पर ये शहर कितना पुराना है? इस पर आज भी बहस है। कुछ इसे साढ़े तीन हज़ार साल पुराना मानते हैं, कुछ इससे कम।", [('debate', '')], 'tense', False),
+ ("क्या यही कृष्ण की द्वारका है? पक्का कोई नहीं कह सकता।", [('walls+', '')], 'mystery', False),
+ ("पर इतना तय है, कि समुद्र के नीचे, एक खोया हुआ शहर सच में है।", [('hook+', 'glow')], 'rise', True),
+ ("और हर शाम, द्वारका के लोग, उसी समुद्र को दीया दिखाते हैं।", [('pray', 'glow')], 'warm', False),
+ ("जैसे अपने खोए हुए शहर को, आज भी याद कर रहे हों।", [('eye', 'glow')], 'warm', False),
+ ("पर ये सोने की नगरी, एक ही रात में बनी कैसे थी? जानिए अगली कहानी में।", [('today+', '')], 'end', False),
+]

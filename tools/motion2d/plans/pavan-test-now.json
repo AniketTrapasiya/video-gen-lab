@@ -1,0 +1,83 @@
+[
+ {
+  "t": 0,
+  "dur": 2.05,
+  "pic": "night",
+  "size": "wide",
+  "intent": "the escape starts at midnight from the gate",
+  "motion": "camera push, rain",
+  "text": "मूसलाधार बारिश"
+ },
+ {
+  "t": 2.05,
+  "dur": 1.9,
+  "pic": "night",
+  "size": "medium",
+  "intent": "the escape starts at midnight from the gate",
+  "motion": "camera push, rain",
+  "text": "captions"
+ },
+ {
+  "t": 3.96,
+  "dur": 2.49,
+  "pic": "run",
+  "size": "wide",
+  "intent": "600 mavle run through the forest with the king",
+  "motion": "camera push, rain",
+  "text": "captions"
+ },
+ {
+  "t": 6.45,
+  "dur": 2.3,
+  "pic": "run",
+  "size": "medium",
+  "intent": "600 mavle run through the forest with the king",
+  "motion": "camera push, rain",
+  "text": "captions"
+ },
+ {
+  "t": 8.74,
+  "dur": 3.55,
+  "pic": "caught",
+  "size": "wide",
+  "intent": "the second palanquin is sent into the enemy on purpose",
+  "motion": "camera push, rain",
+  "text": "captions"
+ },
+ {
+  "t": 12.3,
+  "dur": 2.53,
+  "pic": "pass",
+  "size": "extreme-wide",
+  "intent": "a narrow pass is ahead",
+  "motion": "camera push, rain",
+  "text": "captions"
+ },
+ {
+  "t": 14.8,
+  "dur": 2.56,
+  "pic": "plan",
+  "size": "close",
+  "intent": "Baji tells the king to go on",
+  "motion": "camera push",
+  "text": "captions"
+ },
+ {
+  "t": 17.4,
+  "dur": 2.55,
+  "pic": "plan",
+  "size": "medium",
+  "intent": "Baji tells the king to go on",
+  "motion": "camera push",
+  "text": "captions"
+ },
+ {
+  "t": 19.9,
+  "dur": 4.14,
+  "pic": "vow",
+  "size": "close",
+  "intent": "Baji vows not to fall until the cannons fire",
+  "motion": "camera push, flash",
+  "text": "captions"
+ }
+]

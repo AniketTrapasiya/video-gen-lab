@@ -1,0 +1,57 @@
+"""कोणार्क भाग 1. LINES = (text, [(picture@x,y+, fx)], mood, hit)."""
+from cast_k import BISHU, BOY, KING, WIFE, TEMPLE, SITE
+EP, TITLE, NEXT = 'भाग 1', 'कोणार्क का रहस्य', 'भाग 2: आख़िरी पत्थर'
+HOOK = 'एक बच्चा\\N1200 जानें'
+CARDS = {}
+CTA = 'आगे क्या हुआ? अभी फ़ॉलो करें'
+P = {
+ 'hook':    (f"solo, {BOY}, standing on top of a gigantic dark stone temple tower at dawn, sea far below, wind in his hair, golden sunrise behind him, low angle, full body", 1101),
+ 'temple':  (f"{TEMPLE}, wide shot, sunset sky, golden light, birds, majestic, no humans", 1132),
+ 'samba':   ("solo, 1boy, male, young indian prince with a thin moustache, muscular bare chest, long hair and gold ornaments, sick and weak, praying with closed eyes waist-deep in a river at dawn, folded hands, ancient india", 1103),
+ 'sun':     ("giant glowing sun god surya in the sky riding a golden chariot pulled by seven white horses, divine golden rays over a river, epic", 1104),
+ 'king':    (f"solo, {KING}, sitting on a golden throne in a grand stone palace hall, proud look, oil lamps, low angle", 1105),
+ 'dream':   (f"solo, {KING}, standing on a palace balcony at night looking at the sky, a huge glowing golden vision of a stone chariot temple in the clouds", 1106),
+ 'wheel':   ("close-up of a giant intricately carved stone chariot wheel on an ancient indian temple wall, eight thick spokes, sunlight and sharp shadows, no humans", 1107),
+ 'horses':  ("seven carved dark sandstone horses in a row pulling a giant stone chariot, kalinga style stepped pyramid temple roof behind, no dome, dramatic sky, no humans", 1138),
+ 'workers': (f"{SITE}, wide shot, morning, dust, workers carrying stone blocks with ropes and elephants", 1109),
+ 'bishu':   (f"solo, {BISHU}, standing proudly holding a chisel and hammer, temple construction site behind him, upper body, confident", 1110),
+ 'leave':   (f"{BISHU} walking away from a small village hut at sunrise with a cloth bundle, looking back, a pregnant young indian woman in a white saree waving at the door", 1111),
+ 'wife':    (f"solo, {WIFE}, pregnant, standing at the door of a village hut, hand on her belly, sad eyes, morning light, upper body", 1112),
+ 'carve':   ("many indian stone carvers chiselling a giant stone wheel, stone dust in the sunlight, sweat, ancient temple site", 1113),
+ 'years':   (f"{SITE}, the temple half built, seasons changing, monsoon rain, wide shot, no close faces", 1114),
+ 'alone':   (f"solo, {BISHU}, sitting alone by a small fire at night beside the unfinished temple, looking at the stars, lonely, side view", 1115),
+ 'sadface': (f"solo, {BISHU}, close-up face, tears in his eyes, firelight, night", 1116),
+ 'almost':  (f"{TEMPLE}, almost finished, top of the tower unfinished, wooden scaffolding, evening, no humans, no dome", 1141),
+ 'slip':    ("a giant round stone block hanging from ropes and wooden cranes slipping off the top of a temple tower, ropes snapping, workers shouting, dust, dramatic", 1118),
+ 'fail':    ("tired indian workers sitting exhausted on stone blocks at night, heads down, torches, hopeless", 1119),
+ 'angry':   (f"solo, {KING}, furious, shouting and pointing at the viewer, palace hall, dramatic red light, close-up", 1120),
+ 'swords':  ("row of royal indian soldiers with drawn curved swords standing in front of frightened kneeling workers at night, torches", 1121),
+ 'fear':    ("close-up of frightened indian workers faces in torchlight, sweating, wide eyes, night", 1122),
+ 'beach':   (f"solo, {BOY}, walking alone on a sandy beach at sunset with a small cloth bundle on his shoulder, a giant temple in the distance, long shadow", 1123),
+ 'mother':  (f"{WIFE}, older now, kneeling and holding the face of a 12 years old indian boy in front of a village hut, saying goodbye, emotional, morning", 1124),
+ 'hug':     (f"{BISHU} hugging a 12 years old indian boy tightly at night, torchlight, temple behind, emotional, both eyes closed", 1125),
+ 'tears':   (f"solo, {BISHU}, close-up face, worried and afraid, tears, torchlight, night", 1126),
+ 'lookup':  (f"solo, {BOY}, seen from behind, looking up at a gigantic dark temple tower against the night sky with the moon", 1127),
+ 'brave':   (f"solo, {BOY}, close-up face, determined brave eyes, torchlight, night, dark background", 1142),
+}
+LINES = [
+ ("बारह साल का एक बच्चा। एक रात। और बारह सौ लोगों की जान… उसके हाथ में।", [('hook', 'flash')], 'hook', True),
+ ("ये है ओडिशा का कोणार्क सूर्य मंदिर। सात सौ साल पुराना। और इसके पीछे छुपी है एक ऐसी कहानी, जो बहुत कम लोग जानते हैं।", [('temple', 'dust')], 'history', False),
+ ("पुराणों के अनुसार, श्रीकृष्ण के पुत्र साम्ब को कोढ़ हो गया था। उन्होंने चंद्रभागा नदी के किनारे बारह साल सूर्य देव की तपस्या की… और वो ठीक हो गए।", [('samba', ''), ('sun', 'sparkle')], 'history', False),
+ ("फिर आया सन बारह सौ पचास। राजा नरसिंहदेव ने युद्ध जीता… और एक सपना देखा।", [('king', ''), ('dream', 'sparkle')], 'history', False),
+ ("सूर्य देव का ऐसा मंदिर, जो पत्थर का एक विशाल रथ हो। चौबीस पहिये, जो धूप से समय बताएँ। और सात घोड़े, हफ़्ते के सात दिन।", [('wheel', 'dust'), ('horses', '')], 'history', False),
+ ("बारह सौ कारीगर बुलाए गए। और उनके मुखिया बने, महान शिल्पी बिशु महाराणा।", [('workers', 'dust'), ('bishu', '')], 'warm', False),
+ ("जिस सुबह बिशु घर से निकले, उनकी पत्नी माँ बनने वाली थी। बिशु ने वादा किया… मंदिर पूरा होते ही लौट आऊँगा।", [('leave', ''), ('wife', '')], 'warm', False),
+ ("पर पत्थर पर पत्थर चढ़ता गया, और साल बीतते गए। एक… पाँच… दस… बारह साल।", [('carve', 'dust'), ('years', 'rain'), ('alone', '')], 'sad', False),
+ ("बिशु ने अपने बेटे का चेहरा कभी नहीं देखा।", [('sadface+', '')], 'sad', False),
+ ("आख़िरकार मंदिर लगभग पूरा हो गया। बस एक काम बाकी था। शिखर का आख़िरी पत्थर… कलश।", [('almost', '')], 'tense', False),
+ ("पर वो भारी पत्थर टिकता ही नहीं था। हर बार फिसल जाता।", [('slip', 'shake'), ('fail', '')], 'tense', True),
+ ("राजा का सब्र टूट गया। आदेश हुआ…", [('angry', 'flash')], 'threat', True),
+ ("कल सूरज उगने तक कलश नहीं लगा, तो बारह सौ के बारह सौ कारीगरों का सिर कटेगा।", [('swords', ''), ('fear', 'shake')], 'threat', False),
+ ("उसी शाम, समुद्र किनारे से एक लड़का मंदिर की ओर आ रहा था। बारह साल का। नाम… धर्मपद।", [('beach', 'dust')], 'warm', False),
+ ("माँ ने बस इतना कहा था… जा बेटा, अपने पिता को ढूँढ।", [('mother', '')], 'warm', False),
+ ("बिशु ने अपने बेटे को पहली बार देखा। गले लगाया… पर आँखों में ख़ुशी नहीं, डर था।", [('hug', ''), ('tears+', '')], 'sad', False),
+ ("बेटा, कल सुबह… शायद तेरा पिता ज़िंदा न रहे।", [('tears', '')], 'sad', False),
+ ("धर्मपद ने ऊपर शिखर को देखा। और बोला…", [('lookup', '')], 'rise', False),
+ ("पिताजी, मुझे बस एक रात दीजिए।", [('brave+', 'glow')], 'rise', True),
+]

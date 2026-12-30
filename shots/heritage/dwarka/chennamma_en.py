@@ -1,0 +1,49 @@
+"""English version of chennamma.py: same pictures, English narration (Katha verse 06)."""
+from chennamma import LINES as _HI
+LANG, PICS = 'en', 'chennamma'
+EP, TITLE, NEXT = 'Unsung Warriors', 'Rani Chennamma', 'For the next story: Follow'
+HOOK = 'Before Jhansi\\NA queen at war'
+CTA = 'Follow for the next story'
+ASK = 'Would you have shut the gates?|Tell us in the comments'
+CARDS = {}
+TARGET = 130
+TEXT = [
+ 'Why did a queen lock the British out? Thirty three years before the Rani of Jhansi.',
+ 'This is Rani Chennamma, queen of Kittur, a small kingdom in Karnataka.',
+ "Kittur is in today's Belagavi district. The Desai family ruled it.",
+ 'Chennamma was married to Raja Mallasarja of Kittur.',
+ 'First the king died. Then, in eighteen twenty four, their son died too.',
+ 'There was no heir. So a boy, Shivalingappa, was adopted as heir.',
+ 'But the East India Company said an adopted son could not rule.',
+ 'So the kingdom, and its treasury, would go to the Company.',
+ 'Later the British used this trick on many kingdoms. Jhansi too.',
+ 'The collector of Dharwad, St John Thackeray, came to Kittur.',
+ 'He brought horse-drawn cannons and soldiers.',
+ 'He had the fort treasury locked and sealed.',
+ 'The queen refused. She had the great fort gates shut from inside.',
+ 'In October eighteen twenty four, fighting broke out outside the fort.',
+ 'The soldiers of Kittur drove the Company troops back.',
+ 'Thackeray was killed. It is said her officer, Amatur Balappa, brought him down.',
+ 'Two British officers, Stevenson and Elliot, were taken prisoner.',
+ 'The queen freed them, on the understanding the fighting would stop.',
+ 'It did not. By early December, a far bigger army stood outside.',
+ 'Big cannons pounded the fort walls.',
+ "Kittur's soldiers held on as the walls broke.",
+ 'But on December fourth, the fort fell.',
+ 'Rani Chennamma was captured and imprisoned at Bailhongal fort.',
+ 'But the fight went on. Her officer Sangolli Rayanna had escaped.',
+ 'Rayanna went village to village, gathering farmers and young men.',
+ 'They struck British offices and treasuries, then vanished into the forest.',
+ 'On February twenty first, eighteen twenty nine, Rani Chennamma died in prison.',
+ 'Rayanna fought on, with Shivalingappa beside him.',
+ 'In April eighteen thirty, Rayanna was caught. It is said informers betrayed him.',
+ 'On January twenty sixth, eighteen thirty one, near Nandagad, he was hanged from a banyan tree.',
+ 'It is said a friend planted a banyan on his grave. It still stands.',
+ "January twenty sixth. Today, India's Republic Day.",
+ "Bengaluru's main railway station now carries Sangolli Rayanna's name.",
+ "Since two thousand seven, her statue has stood at India's Parliament.",
+ 'And every October, Kittur celebrates her first victory.',
+ 'Would you have handed over the treasury, or shut the gates? Tell us in the comments.',
+]
+assert len(TEXT) == len(_HI)
+LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI)]

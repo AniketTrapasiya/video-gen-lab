@@ -1,0 +1,57 @@
+"""भानगढ़ भाग 1. LINES = (text, [(picture, fx)], mood, hit)."""
+from cast_b import PRINCESS, TANTRIK, MAID, KING, SADHU, RUINS, TOWN
+EP, TITLE, NEXT = 'भाग 1', 'भानगढ़ का श्राप', 'भाग 2: तांत्रिक का श्राप'
+HOOK = 'सूरज ढलने के बाद\\Nरुकना मना है'
+CARDS = {}
+CTA = 'आगे क्या हुआ? अभी फ़ॉलो करें'
+P = {
+ 'hook':    (f"{RUINS}, at night, full moon, thick ground fog, eerie blue light, crows flying, no humans, horror atmosphere", 2131),
+ 'gate':    ("ancient arched stone gateway of a ruined rajasthani fort at dusk, iron gate half closed, long shadows, dry trees, no humans, ominous", 2102),
+ 'wide':    (f"{RUINS}, wide aerial view, afternoon, hazy hills, no humans, desolate", 2133),
+ 'hills':   ("dry rocky aravalli hills of rajasthan at golden hour, an old stone fort wall running along the ridge, peacocks, no humans", 2104),
+ 'raja':    ("old indian rajput king with a white moustache and a jewelled turban pointing at a map spread on a table, ministers around, palace tent, 1570s", 2105),
+ 'build':   ("17th century indian workers building a sandstone palace on a hillside, scaffolding, elephants carrying stones, dust, sunny", 2106),
+ 'king':    (f"solo, {KING}, standing proudly on a palace terrace overlooking his town, sunset, upper body", 2107),
+ 'army':    ("rows of rajput horsemen with spears and banners riding out of a fort gate, dust, mughal era india, epic", 2108),
+ 'bazaar':  (f"{TOWN}, crowds, merchants selling cloth and spices, morning light", 2109),
+ 'temple':  ("carved sandstone hindu temple with a tall shikhara spire in a rajasthani town, devotees, oil lamps, evening, no dome", 2110),
+ 'sadhu':   (f"solo, {SADHU}, meditating cross-legged in front of a small stone hut on a rocky hill, eyes closed, morning mist", 2111),
+ 'warn':    (f"solo, {SADHU}, raising one finger in warning, looking at the viewer, stern eyes, close-up, rocky hill behind", 2112),
+ 'shadow':  ("the long dark shadow of a tall palace stretching across a rocky hill toward a tiny stone hut, sunset, ominous, no humans", 2113),
+ 'baby':    ("indian rajput queen holding a newborn baby girl wrapped in red silk inside a palace room, oil lamps, happy, warm light", 2114),
+ 'princess':(f"solo, {PRINCESS}, standing on a carved palace balcony at sunset, wind in her veil, gentle smile, upper body", 2115),
+ 'face':    (f"solo, {PRINCESS}, close-up face, beautiful, calm, soft golden light", 2116),
+ 'suitors': ("rajput princes in rich clothes arriving at a palace court with gifts and horses, courtiers bowing, grand hall", 2117),
+ 'tantrik': (f"solo, {TANTRIK}, sitting in a dark cave in front of a small fire, skulls and lamps around, chanting, sinister", 2118),
+ 'magic':   (f"solo, {TANTRIK}, hands raised over a fire, red smoke and glowing symbols rising, dark cave, evil", 2119),
+ 'sees':    (f"solo, {TANTRIK}, hiding behind a pillar in a busy bazaar, staring with obsessed red eyes, side view", 2120),
+ 'passby':  (f"{PRINCESS} walking through a rajasthani bazaar, behind her two indian maids in orange lehengas and rajput guards with spears, townspeople bowing, morning", 2141),
+ 'grin':    (f"solo, {TANTRIK}, evil grin, close-up face, shadows, red glow on his face", 2122),
+ 'maid':    (f"solo, {MAID}, at a perfume shop in a bazaar, holding a small glass perfume bottle, shelves of colourful bottles", 2123),
+ 'spell':   (f"{TANTRIK} secretly blowing a glowing red spell onto a small glass perfume bottle in a shop, the maid looking away, dark red smoke", 2124),
+ 'bottle':  ("close-up of a small ornate glass perfume bottle glowing faintly red, dark background, magical red smoke swirling inside", 2125),
+ 'palace':  (f"solo, {MAID}, walking into a palace room holding a small glass perfume bottle on a silver tray, oil lamps, evening", 2126),
+ 'hold':    (f"solo, {PRINCESS}, holding a small glass perfume bottle in her hand, looking at it, palace room, oil lamp", 2127),
+ 'look':    (f"solo, {PRINCESS}, close-up face, eyes narrowed with suspicion, a faint red glow lighting her face, dark background", 2128),
+}
+LINES = [
+ ("राजस्थान में एक ऐसा क़िला है… जहाँ सूरज ढलने के बाद, किसी को भी रुकने की इजाज़त नहीं है।", [('hook', 'hush'), ('gate', 'flash')], 'hook', True),
+ ("ये है अलवर ज़िले का भानगढ़। अरावली की पहाड़ियों में छुपा, चार सौ साल से भी पुराना एक वीरान शहर।", [('wide', 'dust'), ('hills', '')], 'mystery', False),
+ ("पर एक ज़माने में यहाँ रौनक थी। सन पंद्रह सौ तिहत्तर में, आमेर के राजा भगवंत दास ने इसे बसाया।", [('raja', ''), ('build', 'dust')], 'history', False),
+ ("फिर यहाँ के राजा बने उनके बेटे माधो सिंह। अकबर की सेना के बड़े सेनापति, और राजा मान सिंह के भाई।", [('king', ''), ('army', 'dust')], 'history', False),
+ ("भानगढ़ में बाज़ार थे, हवेलियाँ थीं, मंदिर थे। रात को दीयों से पूरा शहर जगमगाता था।", [('bazaar', 'sparkle'), ('temple', 'glow')], 'warm', False),
+ ("पर इस शहर के बसने से पहले, एक शर्त रखी गई थी। पहाड़ी पर तपस्या करते थे, साधु बालू नाथ।", [('sadhu', 'hush')], 'mystery', False),
+ ("उन्होंने कहा, शहर बसाओ… पर तुम्हारे महल की परछाईं, कभी मेरी कुटिया पर नहीं पड़नी चाहिए।", [('warn+', ''), ('shadow', '')], 'tense', False),
+ ("ये शर्त याद रखिएगा।", [('shadow+', 'flash')], 'tense', True),
+ ("बरसों बाद, इसी राजघराने में एक राजकुमारी पैदा हुई। रत्नावती।", [('baby', 'sparkle'), ('princess', '')], 'warm', False),
+ ("कहते हैं, उसकी सुंदरता के चर्चे दूर-दूर के राज्यों तक थे। बड़े-बड़े राजघरानों से रिश्ते आने लगे।", [('face+', 'glow'), ('suitors', '')], 'warm', False),
+ ("पर उसी शहर में रहता था एक तांत्रिक। नाम था सिंघिया। काले जादू का उस्ताद।", [('tantrik', ''), ('magic', 'glow')], 'threat', True),
+ ("एक दिन बाज़ार में, सिंघिया ने राजकुमारी को देखा… और ठान लिया, ये मेरी होगी।", [('passby', ''), ('sees', '')], 'tense', False),
+ ("वो जानता था, एक तांत्रिक और एक राजकुमारी… ये रिश्ता कभी नहीं हो सकता। तो उसने चुना, काला जादू।", [('grin+', 'flash')], 'threat', True),
+ ("एक दिन राजकुमारी की दासी, इत्र ख़रीदने बाज़ार आई।", [('maid', 'dust')], 'tense', False),
+ ("सिंघिया ने चुपके से उस इत्र की शीशी पर मंत्र फूँक दिया।", [('spell', 'glow')], 'threat', False),
+ ("अब जो भी ये इत्र लगाता… वो खिंचा चला आता, सीधे तांत्रिक के पास।", [('bottle+', 'glow')], 'threat', False),
+ ("दासी शीशी लेकर महल पहुँची। राजकुमारी ने उसे हाथ में लिया…", [('palace', ''), ('hold', '')], 'night', False),
+ ("और उसकी नज़र शीशी पर अटक गई। कुछ तो गड़बड़ था।", [('look+', 'glow')], 'tense', True),
+ ("क्या रत्नावती बच पाएगी? और भानगढ़ हमेशा के लिए वीरान क्यों हो गया? जानिए भाग दो में।", [('hook+', 'hush')], 'mystery', False),
+]
