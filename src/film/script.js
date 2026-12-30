@@ -1,0 +1,357 @@
+// THE LAST LIGHT: every spoken line of the film, with its English subtitle and the voice that speaks it.
+// Each cue is [earliest start in seconds from the scene start, speaker, Hindi line, English subtitle].
+// A line never starts before the previous one has finished; tools/film-voices.mjs turns the lines into audio.
+
+/** Piper voice, speaking pace (`length`, higher = slower), playback rate (also shifts pitch) and effect chain. */
+export const VOICES = {
+  narrator: { voice: 'hi_IN-pratham-medium', length: 1.12, rate: 0.97, fx: 'warm' },
+  aarav: { voice: 'hi_IN-rohan-medium', length: 1.02, rate: 1.0, fx: 'dry' },
+  shakti: { voice: 'hi_IN-priyamvada-medium', length: 1.14, rate: 0.95, fx: 'divine' },
+  kaal: { voice: 'hi_IN-pratham-medium', length: 1.22, rate: 0.82, fx: 'dark' },
+  oldwoman: { voice: 'hi_IN-priyamvada-medium', length: 1.22, rate: 0.9, fx: 'dry' },
+  child: { voice: 'hi_IN-priyamvada-medium', length: 0.98, rate: 1.24, fx: 'dry' },
+};
+
+export const SCENES = [
+  { id: 's01', title: 'The World Has Forgotten God', duration: 50 },
+  { id: 's02', title: 'The First Warning', duration: 45 },
+  { id: 's03', title: 'The Forgotten Temple', duration: 45 },
+  { id: 's04', title: 'The Arrival of Adi Shakti', duration: 50 },
+  { id: 's05', title: 'The Truth About Kaal', duration: 50 },
+  { id: 's06', title: 'The Seven Forgotten Lights', duration: 50 },
+  { id: 's07', title: 'The First Test: Saving the Innocent', duration: 50 },
+  { id: 's08', title: 'The Power of Human Action', duration: 50 },
+  { id: 's09', title: 'Kaal Enters the Human World', duration: 50 },
+  { id: 's10', title: 'The Hero Loses Hope', duration: 50 },
+  { id: 's11', title: 'Humanity Awakens', duration: 60 },
+  { id: 's12', title: 'The Last Light', duration: 50 },
+  { id: 's13', title: 'Epilogue: The Light Within', duration: 34 },
+];
+
+export const CUES = {
+  s01: [
+    [
+      6.5,
+      'narrator',
+      'एक समय था... जब मनुष्य प्रकृति में ईश्वर को देखता था।',
+      'There was a time... when humans saw God in nature.',
+    ],
+    [
+      12,
+      'narrator',
+      'नदियों को माँ कहता था... पेड़ों में जीवन देखता था...',
+      'They called the rivers Mother... and saw life in the trees...',
+    ],
+    [17.5, 'narrator', 'और हर जीव में भगवान का अंश मानता था।', 'and found a spark of the divine in every living being.'],
+    [23, 'narrator', 'लेकिन समय बदल गया। मनुष्य ने आकाश छू लिया...', 'But times changed. Humanity touched the sky...'],
+    [
+      28.5,
+      'narrator',
+      'लेकिन अपने भीतर की इंसानियत खो दी। ज्ञान बढ़ा... लेकिन विवेक मिट गया।',
+      'but lost the humanity within. Knowledge grew... but wisdom faded.',
+    ],
+    [36, 'child', 'माँ... अब आसमान में तारे क्यों नहीं दिखते?', "Mother... why can't we see the stars anymore?"],
+    [
+      41.5,
+      'narrator',
+      'और धीरे-धीरे... संसार प्रकाश से नहीं... अंधकार से भरने लगा।',
+      'And slowly... the world began to fill, not with light... but with darkness.',
+    ],
+  ],
+  s02: [
+    [17.5, 'aarav', 'ये निशान... मैंने इसे पहले भी देखा है। लेकिन कहाँ?', 'This symbol... I have seen it before. But where?'],
+    [
+      26,
+      'narrator',
+      'उसे नहीं पता था... कि उसके हाथ में पकड़ा हुआ वह छोटा-सा निशान...',
+      'He did not know... that the small symbol in his hand...',
+    ],
+    [
+      33,
+      'narrator',
+      'हजारों वर्षों से एक ऐसे रहस्य की रक्षा कर रहा था...',
+      'had been guarding a secret for thousands of years...',
+    ],
+    [38.5, 'narrator', 'जो पूरी मानवता का भविष्य बदल सकता था।', 'a secret that could change the future of all humanity.'],
+  ],
+  s03: [
+    [
+      19,
+      'aarav',
+      'ये मंदिर... आखिर इतने वर्षों तक छिपा कैसे रहा?',
+      'This temple... how did it stay hidden for so many years?',
+    ],
+    [
+      26.5,
+      'narrator',
+      'पत्थरों में इतिहास सो रहा था। दीवारों में ब्रह्मांड का रहस्य छिपा था।',
+      'History slept in the stones. The secret of the cosmos lay hidden in the walls.',
+    ],
+    [
+      34,
+      'narrator',
+      'और उस मंदिर के भीतर... एक ऐसी शक्ति प्रतीक्षा कर रही थी...',
+      'And inside that temple... a power was waiting...',
+    ],
+    [39.5, 'narrator', 'जिसका जागना संसार के लिए अंतिम आशा था।', "whose awakening was the world's last hope."],
+  ],
+  s04: [
+    [16.5, 'aarav', 'आप... कौन हैं? क्या आप कोई देवी हैं?', 'Who... are you? Are you a goddess?'],
+    [
+      20.6,
+      'shakti',
+      'मैं वह शक्ति हूँ... जिससे सृष्टि में जीवन जागता है।',
+      'I am the power... through which life awakens in creation.',
+    ],
+    [
+      25.4,
+      'shakti',
+      'मैं वह ऊर्जा हूँ... जो अंधकार में भी प्रकाश का मार्ग दिखाती है।',
+      'I am the energy... that shows the path of light even in darkness.',
+    ],
+    [
+      31,
+      'shakti',
+      'आरव... तुमने मुझे नहीं जगाया। तुमने मानवता की आखिरी आशा को जगाया है।',
+      "Aarav... you did not awaken me. You awakened humanity's last hope.",
+    ],
+    [
+      38,
+      'aarav',
+      'लेकिन संसार को बचाने के लिए मैं क्या कर सकता हूँ? मैं तो एक साधारण मनुष्य हूँ।',
+      'But what can I do to save the world? I am only an ordinary man.',
+    ],
+    [45, 'shakti', 'यही तुम्हारी सबसे बड़ी शक्ति है।', 'That is your greatest strength.'],
+  ],
+  s05: [
+    [
+      3,
+      'shakti',
+      'उसका नाम है काल। वह केवल एक राक्षस नहीं... वह मनुष्य के भीतर जन्म लेने वाला अंधकार है।',
+      'His name is Kaal. He is not merely a demon... he is the darkness born inside humankind.',
+    ],
+    [11.5, 'shakti', 'जब कोई शक्ति के लिए निर्दोषों को कुचलता है...', 'When someone crushes the innocent for power...'],
+    [
+      15.5,
+      'shakti',
+      'जब कोई भूखे के सामने भोजन होते हुए भी मुँह फेर लेता है...',
+      'when someone turns away from the hungry, though there is food to share...',
+    ],
+    [
+      20.5,
+      'shakti',
+      'जब सत्य को जानकर भी मनुष्य झूठ का साथ देता है...',
+      'when people know the truth and still stand with the lie...',
+    ],
+    [25.5, 'shakti', 'तब काल और शक्तिशाली हो जाता है।', 'then Kaal grows stronger.'],
+    [36, 'aarav', 'तो क्या उसे किसी अस्त्र से हराया नहीं जा सकता?', 'So he cannot be defeated by any weapon?'],
+    [
+      40.5,
+      'shakti',
+      'जिसका जन्म मनुष्य के कर्मों से हुआ हो... उसका अंत भी मनुष्य के सही कर्मों से ही होगा।',
+      'What was born of human deeds... can only be ended by right human deeds.',
+    ],
+  ],
+  s06: [
+    [2.5, 'shakti', 'संसार को बचाने के लिए तुम्हें सात प्रकाश खोजने होंगे।', 'To save the world, you must find seven lights.'],
+    [7.5, 'shakti', 'सत्य... जो झूठ के अंधकार को मिटाएगा।', 'Truth... which will erase the darkness of lies.'],
+    [11.5, 'shakti', 'करुणा... जो टूटे हुए हृदयों को जोड़ेगी।', 'Compassion... which will mend broken hearts.'],
+    [15.5, 'shakti', 'साहस... जो भय के सामने खड़ा होगा।', 'Courage... which will stand before fear.'],
+    [19.5, 'shakti', 'ज्ञान... जो अज्ञान को दूर करेगा।', 'Wisdom... which will dispel ignorance.'],
+    [
+      23.5,
+      'shakti',
+      'सेवा... जो दूसरों के जीवन में आशा जगाएगी।',
+      'Service... which will kindle hope in the lives of others.',
+    ],
+    [27.5, 'shakti', 'प्रकृति... जो जीवन का संतुलन लौटाएगी।', "Nature... which will restore life's balance."],
+    [
+      31.5,
+      'shakti',
+      'और धर्म... जो हर मनुष्य को सही मार्ग दिखाएगा।',
+      'And Dharma... which will show every human the right path.',
+    ],
+    [38.5, 'aarav', 'और यदि मैं असफल हो गया?', 'And if I fail?'],
+    [
+      42,
+      'shakti',
+      'तो संसार को बचाने का अवसर फिर कभी नहीं मिलेगा।',
+      'Then the chance to save the world will never come again.',
+    ],
+  ],
+  s07: [
+    [
+      9,
+      'aarav',
+      'इन लोगों के साथ ऐसा क्यों हो रहा है? इन्हें किस बात की सज़ा मिल रही है?',
+      'Why is this happening to these people? What are they being punished for?',
+    ],
+    [
+      16.5,
+      'oldwoman',
+      'बेटा... हमने किसी का बुरा नहीं किया। बस जीने के लिए थोड़ा पानी माँगा था।',
+      'Son... we never wronged anyone. We only asked for a little water to live.',
+    ],
+    [29.5, 'aarav', 'मैं तुम्हारी मदद करूँगा। यह मेरा वादा है।', 'I will help you. That is my promise.'],
+    [
+      38,
+      'narrator',
+      'पहली बार आरव ने समझा... कि दुनिया को बचाना किसी युद्ध को जीतने से कहीं अधिक कठिन है।',
+      'For the first time, Aarav understood... that saving the world is far harder than winning a war.',
+    ],
+  ],
+  s08: [
+    [
+      1.5,
+      'aarav',
+      'हम अकेले कमजोर हो सकते हैं... लेकिन जब हम एक-दूसरे का हाथ पकड़ते हैं...',
+      "Alone we may be weak... but when we hold each other's hands...",
+    ],
+    [8, 'aarav', 'तो कोई भी अंधकार हमसे बड़ा नहीं होता।', 'no darkness is greater than us.'],
+    [
+      28.5,
+      'child',
+      'भैया... अब हमारा गाँव फिर से हरा होगा ना?',
+      "Brother... our village will be green again now, won't it?",
+    ],
+    [
+      33,
+      'aarav',
+      'हाँ। लेकिन इस बार इसकी रक्षा हम सब मिलकर करेंगे।',
+      'Yes. But this time, all of us will protect it together.',
+    ],
+    [39, 'narrator', 'करुणा की पहली ज्योति जाग उठी।', 'The first flame of compassion had awakened.'],
+    [
+      42.5,
+      'narrator',
+      'चमत्कार हमेशा आसमान से नहीं उतरते... कभी-कभी वे इंसान के हाथों से जन्म लेते हैं।',
+      'Miracles do not always descend from the sky... sometimes they are born from human hands.',
+    ],
+  ],
+  s09: [
+    [
+      1.5,
+      'narrator',
+      'जब पहली ज्योति जगी... तब अंधकार भी अपनी पूरी शक्ति के साथ लौट आया।',
+      'When the first light awoke... the darkness returned with all its strength.',
+    ],
+    [19.5, 'kaal', 'मनुष्य... तुमने मुझे स्वयं जन्म दिया है।', 'Humans... you yourselves gave birth to me.'],
+    [
+      25,
+      'kaal',
+      'तुम्हारी इच्छाओं ने मुझे शक्ति दी। तुम्हारे लालच ने मुझे शरीर दिया।',
+      'Your desires gave me power. Your greed gave me a body.',
+    ],
+    [31.5, 'kaal', 'तुम्हारे अहंकार ने मुझे अमर बनाया।', 'Your arrogance made me immortal.'],
+    [36, 'kaal', 'और अब... तुम मुझसे मुक्ति चाहते हो?', 'And now... you want to be free of me?'],
+    [41.5, 'kaal', 'नहीं! अब यह संसार मेरी इच्छा से चलेगा।', 'No! From now on, this world will move by my will.'],
+  ],
+  s10: [
+    [
+      9.5,
+      'aarav',
+      'मैं यह नहीं कर सकता। संसार बहुत बड़ा है... और मेरी शक्ति बहुत छोटी।',
+      'I cannot do this. The world is so vast... and my strength so small.',
+    ],
+    [18, 'shakti', 'आरव... क्या तुमने कभी एक दीपक को देखा है?', 'Aarav... have you ever watched a lamp?'],
+    [22.5, 'aarav', 'हाँ।', 'Yes.'],
+    [
+      24,
+      'shakti',
+      'वह पूरे अंधकार से युद्ध नहीं करता। वह बस स्वयं जलता है... और उसके आसपास का अंधकार मिटने लगता है।',
+      'It does not fight all the darkness. It simply burns... and the darkness around it begins to fade.',
+    ],
+    [
+      33,
+      'shakti',
+      'तुम्हें संसार को अकेले बचाना नहीं है। तुम्हें बस पहला दीपक जलाना है।',
+      'You do not have to save the world alone. You only have to light the first lamp.',
+    ],
+    [40, 'aarav', 'और अगर कोई मेरे साथ न आया?', 'And if no one comes with me?'],
+    [
+      43.5,
+      'shakti',
+      'सच्चाई का रास्ता हमेशा भीड़ से शुरू नहीं होता, आरव।',
+      'The path of truth does not always begin with a crowd, Aarav.',
+    ],
+  ],
+  s11: [
+    [
+      2.5,
+      'aarav',
+      'सुनो संसार के लोगों! हम हमेशा किसी भगवान के आने का इंतज़ार करते रहे।',
+      'People of the world, listen! We have always waited for a god to arrive.',
+    ],
+    [
+      9,
+      'aarav',
+      'लेकिन हमने कभी यह नहीं सोचा... कि शायद भगवान ने हमें एक-दूसरे की मदद करने की शक्ति पहले ही दे दी है।',
+      'But we never thought... that perhaps God already gave us the power to help one another.',
+    ],
+    [
+      18,
+      'aarav',
+      'जब तुम किसी भूखे को भोजन देते हो... जब तुम किसी रोते हुए को सहारा देते हो...',
+      'When you feed someone who is hungry... when you hold someone who is weeping...',
+    ],
+    [
+      25,
+      'aarav',
+      'जब तुम किसी कमजोर की रक्षा करते हो... तब तुम केवल एक अच्छा काम नहीं करते...',
+      'when you protect someone who is weak... you are not just doing a good deed...',
+    ],
+    [32, 'aarav', 'तब तुम इस संसार में प्रकाश पैदा करते हो।', 'you are creating light in this world.'],
+    [
+      36.5,
+      'aarav',
+      'अंधकार को कोसना बंद करो। एक दीपक जलाना शुरू करो!',
+      'Stop cursing the darkness. Start lighting a lamp!',
+    ],
+    [
+      48,
+      'narrator',
+      'और उस दिन... पहली बार मनुष्य ने अपने भीतर की शक्ति को पहचाना।',
+      'And that day... for the first time, humanity recognised the power within itself.',
+    ],
+  ],
+  s12: [
+    [9.5, 'kaal', 'तुमने सोचा... कि तुमने मुझे हरा दिया?', 'You thought... that you had defeated me?'],
+    [15, 'kaal', 'मूर्ख मनुष्य... तुमने केवल पहला अंधकार देखा है।', 'Foolish human... you have seen only the first darkness.'],
+    [21, 'kaal', 'छह और द्वार अभी खुलने बाकी हैं।', 'Six more gates are yet to open.'],
+    [27, 'aarav', 'छह और द्वार?', 'Six more gates?'],
+    [29.5, 'shakti', 'आरव... अभी तुम्हारी यात्रा शुरू हुई है।', 'Aarav... your journey has only just begun.'],
+    [
+      35,
+      'narrator',
+      'एक प्रकाश ने संसार को आशा दी... लेकिन क्या सातों प्रकाश मिलकर... ब्रह्मांड को बचा पाएँगे?',
+      'One light gave the world hope... but can all seven lights together... save the universe?',
+    ],
+    [
+      42.5,
+      'narrator',
+      'जानने के लिए... प्रतीक्षा करो उस समय की... जब अंतिम प्रकाश जागेगा।',
+      'To find out... wait for the day... when the last light awakens.',
+    ],
+  ],
+  s13: [
+    [
+      1,
+      'narrator',
+      'भगवान को खोजने से पहले... उस प्रकाश को पहचानो... जो तुम्हारे भीतर पहले से मौजूद है।',
+      'Before you search for God... recognise the light... that is already within you.',
+    ],
+    [
+      10,
+      'narrator',
+      'क्योंकि जब एक मनुष्य बदलता है... तो एक परिवार बदलता है।',
+      'Because when one person changes... a family changes.',
+    ],
+    [16, 'narrator', 'जब एक परिवार बदलता है... तो एक समाज बदलता है।', 'When a family changes... a society changes.'],
+    [
+      21.5,
+      'narrator',
+      'और जब मानवता बदलती है... तो पूरा संसार बदल सकता है।',
+      'And when humanity changes... the whole world can change.',
+    ],
+  ],
+};

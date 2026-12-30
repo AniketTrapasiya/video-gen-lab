@@ -1,0 +1,114 @@
+# Video Gen Lab is a working studio and an open-source repository in the same folder.
+# The repository holds code and notes only. Films, pictures, sound, models, keys and
+# private production notes stay on disk and are ignored here.
+#
+# shots/, tools/, generated/ and docs/ are allow-lists: everything in them is
+# ignored unless a rule below lets it in. To publish a new story folder or tool, add a
+# line for it in the matching section.
+
+# ---------- secrets and machine-local files ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+AGENTS.local.md
+.agents/
+START-HERE-WINDOWS.md
+.claude/*
+!.claude/skills/
+
+# ---------- installed or downloaded, never committed ----------
+node_modules/
+.pydeps/
+__pycache__/
+*.pyc
+voices/
+voicegen/
+imagegen/
+models/
+tts-cache/
+
+# ---------- finished and in-progress media ----------
+exports/
+queue/
+backups/
+brand/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.blend
+*.blend1
+*.log
+*.lock
+*.bak
+*.bak-*
+
+# ---------- audio library: the synth code is public, the SoundFont is a download ----------
+/audio-lib/*
+!/audio-lib/fsynth.py
+!/audio-lib/LICENSE-GeneralUser.txt
+
+# ---------- docs: public guides only ----------
+/docs/*
+!/docs/shorts-rules.md
+
+# ---------- scenes made in the app: samples only ----------
+/generated/*
+!/generated/a-red-ball-bouncing-on-a-wooden-floor-mxd3keqf.js
+!/generated/cat-chasing-butterfly-demo.js
+!/generated/cat-chasing-mouse-mxd4tew7.js
+!/generated/ramayana-final-battle.js
+
+# ---------- app screens kept local: Manga Studio and the Schedule page ----------
+# The app runs without them (server/config.js optionalModule, src/nav.js OPTIONAL).
+# face.js, hair.js and pen.js stay: the film draws its faces with them.
+/manga.html
+/manga/
+/src/manga/*
+!/src/manga/face.js
+!/src/manga/hair.js
+!/src/manga/pen.js
+/server/manga.js
+/server/manga-prompt.txt
+/tests/unit/manga.test.js
+/src/schedule/
+/server/publish/schedule.js
+
+# ---------- vendored 3D libraries: only used by film folders that are not published ----------
+/src/vendor/three/
+
+# ---------- tools: reusable ones only ----------
+/tools/*
+!/tools/stt.py
+!/tools/film-voices.mjs
+!/tools/film-timing.mjs
+!/tools/youtube.mjs
+!/tools/studio-ps.sh
+!/tools/motion2d/
+
+# ---------- shots: the story pipelines, code and notes only ----------
+# Published: the daily Hindi/English stories (heritage), the block-world story films
+# (roblox-*), and the three shared modules they import. Every other film folder
+# (anime, fights, stick, blocky, tests...) stays local.
+/shots/**
+!/shots/**/
+!/shots/heritage/**/*.py
+!/shots/heritage/**/*.sh
+!/shots/heritage/**/*.md
+!/shots/roblox-*/**/*.py
+!/shots/roblox-*/**/*.sh
+!/shots/roblox-*/**/*.ps1
+!/shots/short-sample/speak.py
+!/shots/anime/nameless/build.py
+!/shots/anime/nameless/engine.py
+!/shots/anime/nameless/cast.py
+# working copies, old versions and private status notes inside those folders
+/shots/**/work/
+/shots/**/old-scripts/
+/shots/**/*-before-*
+/shots/**/*_old.py
+/shots/**/*_try*.py
+/shots/heritage/TODO.md
+/shots/**/publish.md

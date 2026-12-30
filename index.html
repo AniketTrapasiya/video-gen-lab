@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Gen Lab</title>
+    <style>
+      :root {
+        --bg: #0d1117;
+        --panel: #161b22;
+        --line: #30363d;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --accent: #58a6ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+      }
+      aside {
+        width: 280px;
+        flex-shrink: 0;
+        background: var(--panel);
+        border-right: 1px solid var(--line);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        overflow-y: auto;
+      }
+      aside > *,
+      main > * {
+        flex-shrink: 0;
+      }
+      /* the lists scroll on their own, so the page never grows past the screen */
+      #scenes,
+      #exports {
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+      #scenes {
+        flex: 1 1 0;
+        min-height: 220px;
+      }
+      #exports {
+        max-height: 22vh;
+      }
+      aside,
+      main,
+      #scenes,
+      #exports {
+        scrollbar-width: thin;
+        scrollbar-color: #4a5462 transparent;
+      }
+      .scene-row,
+      .export-row {
+        flex-shrink: 0;
+      }
+      aside h1 {
+        font-size: 16px;
+        margin: 0;
+      }
+      aside h2 {
+        font-size: 13px;
+        margin: 8px 0 0;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      #scenes {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .scene-row {
+        display: flex;
+        gap: 6px;
+      }
+      .scene-row .scene {
+        flex: 1;
+        min-width: 0;
+      }
+      #scenes .dl,
+      .export-row .dl {
+        flex: 0 0 36px;
+        text-align: center;
+        padding: 8px 0;
+      }
+      #scenes .dl:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      .film {
+        padding: 9px;
+        border-radius: 6px;
+        border: 1px solid #b8862e;
+        background: #6b4a12;
+        color: #fff3d0;
+        cursor: pointer;
+      }
+      .film:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      #exports {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .export-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 12px;
+      }
+      .export-row a:first-child {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .export-row .dl {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        text-decoration: none;
+        padding: 4px 0;
+      }
+      #scenes button {
+        text-align: left;
+        padding: 8px 10px;
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      #scenes button.active {
+        border-color: var(--accent);
+        background: #1f2a3a;
+      }
+      #gen-box {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      #gen-box textarea {
+        width: 100%;
+        min-height: 90px;
+        resize: vertical;
+        background: #0d1117;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 8px;
+        font: inherit;
+      }
+      #gen-box .btns {
+        display: flex;
+        gap: 8px;
+      }
+      #gen-box button {
+        flex: 1;
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid var(--accent);
+        background: #1f6feb;
+        color: #fff;
+        cursor: pointer;
+      }
+      #gen-box button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      #gen-box button#refine {
+        background: transparent;
+        color: var(--accent);
+      }
+      #gen-status {
+        color: var(--muted);
+        font-size: 12px;
+        min-height: 1em;
+      }
+      #gen-box.offline::after {
+        content: 'Generator needs the Node server: npm start';
+        color: #d29922;
+        font-size: 12px;
+      }
+      main {
+        flex: 1;
+        min-width: 0;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        overflow-y: auto;
+      }
+      canvas {
+        width: 100%;
+        max-width: 1280px;
+        aspect-ratio: 16/9;
+        background: #000;
+        border-radius: 8px;
+      }
+      .bar,
+      #controls,
+      #note {
+        width: 100%;
+        max-width: 1280px;
+      }
+      .bar,
+      #controls .row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      #controls {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      button {
+        font: inherit;
+      }
+      .bar button,
+      #controls button,
+      #controls .file {
+        padding: 8px 14px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: #21262d;
+        color: var(--text);
+        cursor: pointer;
+      }
+      #controls input[type='text'] {
+        flex: 1;
+        min-width: 200px;
+        padding: 8px;
+        background: #0d1117;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font: inherit;
+      }
+      #controls .file input {
+        display: none;
+      }
+      .bar select {
+        padding: 8px;
+        background: #0d1117;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font: inherit;
+      }
+      #controls select {
+        max-width: 320px;
+        padding: 8px;
+        background: #0d1117;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font: inherit;
+      }
+      .bar button.primary {
+        background: #1f6feb;
+        border-color: #1f6feb;
+        color: #fff;
+      }
+      .bar button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .bar button.rec {
+        background: #b62324;
+        border-color: #b62324;
+      }
+      .stat {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      #note {
+        color: var(--muted);
+      }
+      a {
+        color: var(--accent);
+      }
+    </style>
+    <script type="module" src="/src/nav.js"></script>
+  </head>
+  <body>
+    <aside>
+      <h1>Video Gen Lab</h1>
+      <h2>Film</h2>
+      <button id="export-film" class="film">Export film</button>
+      <h2>Levels</h2>
+      <div id="scenes"></div>
+      <h2>8. Text → scene</h2>
+      <div id="gen-box">
+        <textarea id="prompt" placeholder="e.g. a cat chasing a butterfly through a meadow at sunset"></textarea>
+        <div class="btns">
+          <button id="generate">Generate</button>
+          <button id="refine" disabled title="Change the currently selected generated scene">Refine current</button>
+        </div>
+        <div id="gen-status"></div>
+      </div>
+      <h2>Exported videos</h2>
+      <div id="exports"></div>
+    </aside>
+    <main>
+      <canvas id="c" width="1280" height="720"></canvas>
+      <div class="bar">
+        <button id="play">Pause</button>
+        <button id="restart">Restart</button>
+        <button id="record">Record WebM</button>
+        <select
+          id="export-size"
+          title="Export size. Scenes are vector drawings, so larger sizes are sharper, not upscaled."
+        >
+          <option value="720p">720p</option>
+          <option value="1080p">1080p</option>
+          <option value="4k">4K (slow)</option>
+        </select>
+        <button id="export" class="primary">Export MP4</button>
+        <button id="export-all" class="primary" title="Every scene back to back, with title cards">
+          Export all → one MP4
+        </button>
+        <span class="stat" id="time"></span>
+        <span class="stat" id="perf"></span>
+        <span id="download"></span>
+      </div>
+      <div id="controls"></div>
+      <div id="note"></div>
+    </main>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

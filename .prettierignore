@@ -1,0 +1,12 @@
+node_modules/
+.pydeps/
+src/vendor/
+generated/
+shots/
+voices/
+exports/
+tts-cache/
+package-lock.json
+src/film/audio/manifest.js
+server/manga-prompt.txt
+manga/

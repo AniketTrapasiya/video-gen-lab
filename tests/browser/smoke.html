@@ -1,0 +1,108 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Smoke test</title>
+<pre id="out">running</pre>
+<script type="module">
+  // Runs in a real browser: every scene must render, and both export paths must produce a playable MP4.
+  // Results land in window.report for tests/browser/smoke.mjs.
+  import { exportMp4, titleCard } from '/src/lib/export/index.js';
+
+  const W = 1280;
+  const H = 720;
+  const BUILT_IN = ['01-numbers', '02-colors', '03-birds', '04-fish', '05-walk', '06-face', '07-lipsync'];
+  const report = { scenes: [], exports: [], failures: [] };
+  const fail = (message) => report.failures.push(message);
+
+  const generated = await fetch('/api/generated')
+    .then((r) => r.json())
+    .catch(() => []);
+  const urls = [...BUILT_IN.map((n) => `/src/scenes/${n}.js`), ...generated.map((f) => `/generated/${f}`)];
+
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const scenes = new Map();
+  for (const url of urls) {
+    try {
+      const scene = (await import(url)).default;
+      const duration = scene.duration > 0 ? scene.duration : 8;
+      let painted = 0;
+      for (const k of [0, 0.25, 0.5, 0.75, 0.99]) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.save();
+        scene.render(ctx, duration * k, W, H);
+        ctx.restore();
+        const pixels = ctx.getImageData(0, 0, W, H).data;
+        for (let i = 3; i < pixels.length; i += 4 * 997) if (pixels[i]) painted++;
+      }
+      if (!painted) fail(`${url}: rendered nothing`);
+      scenes.set(url, scene);
+      report.scenes.push(url);
+    } catch (e) {
+      fail(`${url}: ${e.message}`);
+    }
+  }
+
+  // a title card, 2.5 s of walking (crosses a chunk boundary) and the lip-sync face (state travels as a snapshot)
+  const segmentFor = (url, duration, withSource) => {
+    const scene = scenes.get(url);
+    return {
+      title: scene.title,
+      duration,
+      render: (c, t, w, h) => scene.render(c, t, w, h),
+      source: withSource
+        ? { kind: 'scene', url: new URL(url, location.href).href, snapshot: scene.snapshot?.() }
+        : null,
+    };
+  };
+  const playable = (blob) =>
+    new Promise((resolve) => {
+      const video = document.createElement('video');
+      video.muted = true;
+      video.onloadedmetadata = () =>
+        resolve({ duration: video.duration, width: video.videoWidth, height: video.videoHeight });
+      video.onerror = () => resolve({ error: video.error?.message || 'could not load' });
+      video.src = URL.createObjectURL(blob);
+    });
+
+  for (const [label, withSource, preset] of [
+    ['workers 720p', true, '720p'],
+    ['main thread 720p', false, '720p'],
+    ['workers 1080p', true, '1080p'],
+  ]) {
+    try {
+      const card = titleCard('Smoke', 1, 1);
+      const segments = [
+        { ...card, source: withSource ? { kind: 'title', title: 'Smoke', index: 1, count: 1 } : null },
+        segmentFor('/src/scenes/05-walk.js', 2.5, withSource),
+        segmentFor('/src/scenes/07-lipsync.js', 1, withSource),
+      ];
+      const started = performance.now();
+      const out = await exportMp4(segments, { W, H, preset });
+      const info = await playable(out.blob);
+      const entry = {
+        label,
+        threads: out.threads,
+        frames: out.frames,
+        bytes: out.blob.size,
+        seconds: (performance.now() - started) / 1000,
+        ...info,
+      };
+      report.exports.push(entry);
+      const expected = { '720p': [1280, 720], '1080p': [1920, 1080] }[preset];
+      if (info.error) fail(`${label}: MP4 does not play: ${info.error}`);
+      else if (info.width !== expected[0] || info.height !== expected[1])
+        fail(`${label}: wrong size ${info.width}x${info.height}`);
+      else if (Math.abs(info.duration - 5) > 0.1) fail(`${label}: wrong duration ${info.duration}`);
+      if (out.frames !== 150) fail(`${label}: expected 150 frames, got ${out.frames}`);
+      if (withSource && out.threads < 2) fail(`${label}: fell back to the main thread`);
+      if (!withSource && out.threads !== 1) fail(`${label}: expected the main-thread path`);
+    } catch (e) {
+      fail(`${label}: ${e.message}`);
+    }
+  }
+
+  window.report = report;
+  document.getElementById('out').textContent = JSON.stringify(report, null, 2);
+</script>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Library</title>
+    <style>
+      :root {
+        --bg: #0d1117;
+        --panel: #161b22;
+        --line: #30363d;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --accent: #58a6ff;
+        --new: #3fb950;
+        --old: #d29922;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          14px/1.45 system-ui,
+          sans-serif;
+      }
+      header {
+        position: sticky;
+        top: var(--app-nav-h, 0);
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 28px;
+        background: rgba(13, 17, 23, 0.94);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(6px);
+      }
+      header h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+      header a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      #count {
+        color: var(--muted);
+      }
+      .spacer {
+        flex: 1;
+      }
+      .chip {
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--panel);
+        color: var(--text);
+        cursor: pointer;
+        font: inherit;
+      }
+      .chip[aria-pressed='true'] {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      main {
+        padding: 8px 28px 60px;
+        max-width: 1500px;
+        margin: 0 auto;
+      }
+      section h2 {
+        margin: 28px 0 4px;
+        font-size: 17px;
+      }
+      section .sub {
+        margin: 0 0 12px;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .card.old {
+        opacity: 0.78;
+      }
+      .card video {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #000;
+        object-fit: contain;
+        display: block;
+      }
+      .card .body {
+        padding: 10px 12px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+      }
+      .card h3 {
+        margin: 0;
+        font-size: 15px;
+      }
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .badge {
+        padding: 1px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        border: 1px solid var(--line);
+        color: var(--muted);
+      }
+      .badge.new {
+        border-color: var(--new);
+        color: var(--new);
+      }
+      .badge.old {
+        border-color: var(--old);
+        color: var(--old);
+      }
+      .meta,
+      .note,
+      .file {
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      .file {
+        font-family: ui-monospace, monospace;
+        word-break: break-all;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 6px;
+      }
+      .actions a,
+      .actions button {
+        padding: 5px 10px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: transparent;
+        color: var(--text);
+        font: inherit;
+        font-size: 12.5px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .actions a:hover,
+      .actions button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      #empty {
+        margin-top: 40px;
+        color: var(--muted);
+      }
+    </style>
+    <script type="module" src="/src/nav.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Video Library</h1>
+      <span id="count"></span>
+      <span class="spacer"></span>
+      <button class="chip" id="all" aria-pressed="true">Everything</button>
+      <button class="chip" id="current" aria-pressed="false">Latest versions only</button>
+    </header>
+    <main id="library"></main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

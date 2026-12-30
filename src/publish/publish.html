@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Publish Studio</title>
+    <link rel="stylesheet" href="/src/publish/style.css" />
+    <script type="module" src="/src/nav.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand"><span class="dot"></span>Publish Studio</div>
+      <div class="chips">
+        <button class="chip" id="chip-yt" data-open="settings">
+          <span class="logo yt">▶</span><span>YouTube</span><i>…</i>
+        </button>
+        <button class="chip" id="chip-ig" data-open="settings">
+          <span class="logo ig">◎</span><span>Instagram</span><i>…</i>
+        </button>
+        <span class="chip ghost" id="chip-ff" title="ffmpeg converts Opus sound to AAC for Instagram"
+          >ffmpeg <i>…</i></span
+        >
+        <button class="btn small" data-open="settings">Accounts</button>
+      </div>
+    </header>
+
+    <div class="banner" id="reconnect" hidden>
+      <span>YouTube needs new permissions (managing videos, captions, comments and analytics).</span>
+      <button class="btn primary small" id="reconnect-btn">Reconnect YouTube</button>
+    </div>
+    <main class="layout">
+      <aside class="library">
+        <div class="lib-head">
+          <input id="search" type="search" placeholder="Search videos…" />
+          <label class="btn small file">
+            + Add video
+            <input id="add-video" type="file" accept="video/mp4,video/quicktime,video/webm" hidden />
+          </label>
+        </div>
+        <div class="filters" id="filters">
+          <button class="on" data-f="all">All</button>
+          <button data-f="vertical">Vertical</button>
+          <button data-f="wide">Wide</button>
+          <button data-f="new">Not posted</button>
+          <button data-f="pending">Pending</button>
+        </div>
+        <div class="pending-bar" id="pending-bar" hidden>
+          <span class="since"></span>
+          <button id="pending-undo" type="button" title="Show the ones you ticked Done again">Undo Done</button>
+          <button id="pending-now" type="button" title="Start a fresh list from this moment">Reset to now</button>
+        </div>
+        <ul id="videos" class="videos"></ul>
+      </aside>
+
+      <section class="editor" id="editor">
+        <div class="empty" id="empty">
+          <div class="icon">🎞️</div>
+          <h2>Choose a video</h2>
+          <p>Pick one from the list on the left, or click <b>+ Add video</b> to use a file from your computer.</p>
+        </div>
+
+        <div class="work" id="work" hidden>
+          <div class="preview">
+            <div class="stage" id="stage"><video id="player" controls playsinline preload="metadata"></video></div>
+            <div class="meta" id="meta"></div>
+            <div class="posted" id="posted"></div>
+          </div>
+
+          <div class="forms">
+            <article class="card" id="card-yt">
+              <header>
+                <label class="switch"><input type="checkbox" id="use-yt" checked /><span></span></label>
+                <h3><span class="logo yt">▶</span> YouTube</h3>
+                <select id="yt-account" title="Channel to upload to" hidden></select>
+                <span class="hint" id="yt-kind"></span>
+              </header>
+              <div class="body">
+                <label class="field">
+                  <span>Title <em data-count="yt-title" data-max="100"></em></span>
+                  <input id="yt-title" maxlength="100" />
+                </label>
+                <label class="field">
+                  <span>Description <em data-count="yt-desc" data-max="5000"></em></span>
+                  <textarea id="yt-desc" rows="6" maxlength="5000"></textarea>
+                </label>
+                <label class="field">
+                  <span>Tags, separated by commas <em data-count="yt-tags" data-max="500"></em></span>
+                  <input id="yt-tags" placeholder="manhwa story, anime, fantasy" />
+                </label>
+                <div class="row">
+                  <div class="field">
+                    <span>Visibility</span>
+                    <div class="seg" id="yt-privacy">
+                      <button data-v="private" class="on">Private</button>
+                      <button data-v="unlisted">Unlisted</button>
+                      <button data-v="public">Public</button>
+                    </div>
+                  </div>
+                  <label class="field">
+                    <span>Schedule (optional)</span>
+                    <input type="datetime-local" id="yt-when" />
+                  </label>
+                </div>
+                <div class="row">
+                  <label class="field">
+                    <span>Category</span>
+                    <select id="yt-cat">
+                      <option value="24">Entertainment</option>
+                      <option value="1">Film &amp; Animation</option>
+                      <option value="22">People &amp; Blogs</option>
+                      <option value="23">Comedy</option>
+                      <option value="27">Education</option>
+                      <option value="20">Gaming</option>
+                      <option value="10">Music</option>
+                      <option value="28">Science &amp; Technology</option>
+                      <option value="26">Howto &amp; Style</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Audience</span>
+                    <select id="yt-kids">
+                      <option value="no">Not made for kids</option>
+                      <option value="yes">Made for kids</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="row">
+                  <label class="field">
+                    <span>Playlist (optional)</span>
+                    <select id="yt-playlist">
+                      <option value="">No playlist</option>
+                    </select>
+                  </label>
+                  <div class="field">
+                    <span>Captions (optional, .srt / .vtt)</span>
+                    <div class="cap-row">
+                      <select id="yt-captions">
+                        <option value="">No captions</option>
+                      </select>
+                      <select id="yt-captions-lang" title="Caption language">
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                        <option value="gu">Gujarati</option>
+                      </select>
+                      <label class="btn small file" title="Add a caption file from your computer"
+                        >+<input type="file" id="add-captions" accept=".srt,.vtt" hidden
+                      /></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <span>Thumbnail (optional, JPG/PNG under 2 MB)</span>
+                  <div class="thumbs" id="thumbs">
+                    <label class="thumb add"
+                      >+<input type="file" id="add-thumb" accept="image/jpeg,image/png" hidden
+                    /></label>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" id="card-ig">
+              <header>
+                <label class="switch"><input type="checkbox" id="use-ig" checked /><span></span></label>
+                <h3><span class="logo ig">◎</span> Instagram</h3>
+                <span class="hint" id="ig-kind"></span>
+              </header>
+              <div class="body">
+                <div class="row">
+                  <div class="field">
+                    <span>Post as</span>
+                    <div class="seg" id="ig-type">
+                      <button data-v="REELS" class="on">Reel</button>
+                      <button data-v="STORIES">Story</button>
+                    </div>
+                  </div>
+                  <label class="field check">
+                    <input type="checkbox" id="ig-feed" checked />
+                    <span>Also show on profile grid</span>
+                  </label>
+                </div>
+                <label class="field">
+                  <span
+                    >Caption <em data-count="ig-cap" data-max="2200"></em> <em id="ig-tags-count"></em
+                    ><button class="link" id="copy-yt" type="button">Copy from YouTube</button></span
+                  >
+                  <textarea id="ig-cap" rows="6" maxlength="2200"></textarea>
+                </label>
+                <div class="field">
+                  <span>Cover frame</span>
+                  <div class="cover-row">
+                    <button class="btn small" id="cover-now" type="button">Use current player frame</button>
+                    <span id="cover-at" class="hint">Instagram picks the first frame</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <div class="actions">
+              <span class="hint" id="warn"></span>
+              <button class="btn primary big" id="publish">Publish</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="activity">
+        <h3>Activity</h3>
+        <ul id="jobs" class="jobs">
+          <li class="hint">Nothing published yet.</li>
+        </ul>
+      </aside>
+    </main>
+
+    <!-- confirm -->
+    <dialog id="confirm" class="dialog">
+      <h2>Publish this video?</h2>
+      <div id="confirm-body"></div>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" id="confirm-no">Cancel</button>
+        <button class="btn primary" id="confirm-yes">Publish now</button>
+      </div>
+    </dialog>
+
+    <!-- settings -->
+    <dialog id="settings" class="dialog wide">
+      <div class="dialog-head">
+        <h2>Accounts</h2>
+        <button class="btn small" id="settings-close">Close</button>
+      </div>
+      <p class="hint">
+        Keys are saved only on this computer, in <code>~/.config/video-gen-lab/</code>, readable only by you. Paste them
+        here, never into chat.
+      </p>
+
+      <section class="acct">
+        <h3><span class="logo yt">▶</span> YouTube <span class="state" id="yt-state"></span></h3>
+        <ul class="yt-accounts" id="yt-accounts"></ul>
+        <ol class="steps">
+          <li>
+            Open
+            <a
+              href="https://console.cloud.google.com/apis/library/youtube.googleapis.com"
+              target="_blank"
+              rel="noopener"
+              >Google Cloud → YouTube Data API v3</a
+            >
+            and click <b>Enable</b> (create a project first if asked).
+          </li>
+          <li>Under <b>Google Auth Platform → Audience</b>, add your Google account as a <b>Test user</b>.</li>
+          <li>Under <b>Clients</b>, create an OAuth client of type <b>Desktop app</b>.</li>
+          <li>
+            Copy its <b>Client ID</b> and <b>Client secret</b> into the boxes below and click <b>Save &amp; connect</b>.
+          </li>
+        </ol>
+        <input
+          id="yt-id"
+          placeholder="Client ID: 1234…-abc….apps.googleusercontent.com"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <input id="yt-secret" type="password" placeholder="Client secret: GOCSPX-…" autocomplete="off" />
+        <details class="alt">
+          <summary>…or paste the downloaded JSON file instead</summary>
+          <textarea
+            id="yt-client"
+            rows="3"
+            placeholder='{"installed":{"client_id":"…","client_secret":"…", …}}'
+          ></textarea>
+        </details>
+        <div class="row-actions">
+          <button class="btn primary" id="yt-save">Save &amp; connect</button>
+          <button class="btn" id="yt-connect">Reconnect selected channel</button>
+          <button class="btn" id="yt-connect-new">Connect another channel</button>
+          <button class="btn danger" id="yt-disconnect">Disconnect</button>
+        </div>
+        <p class="hint small">
+          If you use a “Web application” client instead, add this as an authorised redirect URI:
+          <code id="yt-redirect"></code>
+        </p>
+      </section>
+
+      <section class="acct">
+        <h3><span class="logo ig">◎</span> Instagram <span class="state" id="ig-state"></span></h3>
+        <ol class="steps">
+          <li>
+            Your Instagram account must be <b>Professional</b> (Business or Creator): Instagram app → Settings → Account
+            type.
+          </li>
+          <li>
+            At
+            <a href="https://developers.facebook.com/apps" target="_blank" rel="noopener"
+              >developers.facebook.com/apps</a
+            >
+            create an app (use case: <b>Manage messaging &amp; content on Instagram</b>).
+          </li>
+          <li>
+            In <b>Instagram → API setup with Instagram login</b>, add your account under
+            <b>Generate access tokens</b> and click <b>Generate token</b>. Allow content publishing.
+          </li>
+          <li>
+            Copy the token (starts with <code>IG…</code>), paste below, click <b>Connect</b>. It renews itself every day
+            you publish.
+          </li>
+        </ol>
+        <input id="ig-token" type="password" placeholder="IGAA… or EAA… access token" autocomplete="off" />
+        <input
+          id="ig-account"
+          placeholder="Instagram account ID (only for Facebook-login tokens with several accounts)"
+        />
+        <div class="row-actions">
+          <button class="btn primary" id="ig-save">Connect</button>
+          <button class="btn danger" id="ig-disconnect">Disconnect</button>
+        </div>
+      </section>
+
+      <section class="acct">
+        <h3><span class="logo">🎙</span> Hindi voices (dubbing)</h3>
+        <p class="hint small">
+          Used by the story voice scripts. Each key is checked with the service, then saved here on this computer only.
+        </p>
+        <h4>ElevenLabs <span class="state" id="vk-elevenlabs-state"></span></h4>
+        <ol class="steps">
+          <li>
+            Sign in at <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">elevenlabs.io → API keys</a>
+            (a paid plan, Starter or above, is needed for monetised videos).
+          </li>
+          <li>Click <b>Create API key</b>. Allow <b>Text to Speech</b>, <b>Voices</b> (read) and <b>User</b> (read).</li>
+        </ol>
+        <input id="vk-elevenlabs" type="password" placeholder="ElevenLabs API key: sk_…" autocomplete="off" />
+        <div class="row-actions">
+          <button class="btn primary" data-vk-save="elevenlabs">Save key</button>
+          <button class="btn danger" data-vk-forget="elevenlabs">Remove</button>
+        </div>
+        <h4>Sarvam <span class="state" id="vk-sarvam-state"></span></h4>
+        <ol class="steps">
+          <li>
+            Sign up at <a href="https://dashboard.sarvam.ai/" target="_blank" rel="noopener">dashboard.sarvam.ai</a>
+            (new accounts get free credits).
+          </li>
+          <li>Open <b>API keys</b> and copy your key.</li>
+        </ol>
+        <input id="vk-sarvam" type="password" placeholder="Sarvam API subscription key" autocomplete="off" />
+        <div class="row-actions">
+          <button class="btn primary" data-vk-save="sarvam">Save key</button>
+          <button class="btn danger" data-vk-forget="sarvam">Remove</button>
+        </div>
+      </section>
+    </dialog>
+
+    <div class="toast" id="toast" hidden></div>
+    <script type="module" src="/src/publish/app.js"></script>
+  </body>
+</html>

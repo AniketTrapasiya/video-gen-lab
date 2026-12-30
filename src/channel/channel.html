@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Channel</title>
+    <link rel="stylesheet" href="/src/publish/style.css" />
+    <link rel="stylesheet" href="/src/channel/channel.css" />
+    <script type="module" src="/src/nav.js"></script>
+  </head>
+  <body>
+    <div class="banner" id="reconnect" hidden>
+      <span id="reconnect-text">YouTube needs new permissions to show this page.</span>
+      <button class="btn primary small" id="reconnect-btn">Reconnect YouTube</button>
+    </div>
+
+    <div class="page">
+      <header class="ch-head">
+        <img id="ch-avatar" alt="" referrerpolicy="no-referrer" hidden />
+        <div>
+          <h1 id="ch-title">YouTube channel</h1>
+          <div class="hint" id="ch-sub"></div>
+        </div>
+        <span class="gap"></span>
+        <select id="ch-account" title="Which channel" hidden></select>
+        <div class="seg" id="range">
+          <button data-v="7">7 days</button>
+          <button data-v="28" class="on">28 days</button>
+          <button data-v="90">90 days</button>
+          <button data-v="365">1 year</button>
+        </div>
+        <button class="btn small" id="refresh">Refresh</button>
+        <a class="btn small" id="studio" href="https://studio.youtube.com" target="_blank" rel="noopener"
+          >YouTube Studio ↗</a
+        >
+      </header>
+
+      <section class="tiles" id="tiles"></section>
+
+      <section class="grid2">
+        <article class="card">
+          <header>
+            <h3>Daily views</h3>
+            <span class="hint" id="chart-note"></span>
+            <button class="link" id="chart-table-toggle">Show as table</button>
+          </header>
+          <div class="body">
+            <div class="chart" id="chart"></div>
+            <div class="chart-table" id="chart-table" hidden></div>
+          </div>
+        </article>
+        <article class="card">
+          <header>
+            <h3>Top videos</h3>
+            <span class="hint" id="top-note"></span>
+          </header>
+          <div class="body"><ol class="top" id="top"></ol></div>
+        </article>
+      </section>
+
+      <section class="grid2 wide-left">
+        <article class="card">
+          <header>
+            <h3>Videos</h3>
+            <span class="hint" id="videos-count"></span>
+            <input type="search" id="vsearch" placeholder="Filter…" />
+          </header>
+          <div class="body flush">
+            <table class="vtable">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Video</th>
+                  <th>Visibility</th>
+                  <th class="num">Views</th>
+                  <th class="num">Likes</th>
+                  <th class="num">Comments</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="videos"></tbody>
+            </table>
+            <div class="more"><button class="btn small" id="more" hidden>Load more</button></div>
+          </div>
+        </article>
+        <article class="card">
+          <header><h3>Latest comments</h3></header>
+          <div class="body"><ul class="comments" id="comments"></ul></div>
+        </article>
+      </section>
+    </div>
+
+    <!-- edit details -->
+    <dialog id="edit" class="dialog wide">
+      <div class="dialog-head">
+        <h2>Edit video</h2>
+        <button class="btn small" data-close>Close</button>
+      </div>
+      <div class="form">
+        <label class="field"
+          ><span>Title <em data-count="e-title" data-max="100"></em></span><input id="e-title" maxlength="100"
+        /></label>
+        <label class="field"
+          ><span>Description <em data-count="e-desc" data-max="5000"></em></span
+          ><textarea id="e-desc" rows="8" maxlength="5000"></textarea>
+        </label>
+        <label class="field"><span>Tags, separated by commas</span><input id="e-tags" /></label>
+        <div class="row">
+          <label class="field">
+            <span>Category</span>
+            <select id="e-cat">
+              <option value="24">Entertainment</option>
+              <option value="1">Film &amp; Animation</option>
+              <option value="22">People &amp; Blogs</option>
+              <option value="23">Comedy</option>
+              <option value="27">Education</option>
+              <option value="20">Gaming</option>
+              <option value="10">Music</option>
+              <option value="28">Science &amp; Technology</option>
+              <option value="26">Howto &amp; Style</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Audience</span>
+            <select id="e-kids">
+              <option value="no">Not made for kids</option>
+              <option value="yes">Made for kids</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" data-close>Cancel</button>
+        <button class="btn primary" id="e-save">Save changes</button>
+      </div>
+    </dialog>
+
+    <!-- visibility / schedule -->
+    <dialog id="vis" class="dialog">
+      <h2>Visibility</h2>
+      <p class="hint" id="vis-title"></p>
+      <div class="seg" id="vis-seg">
+        <button data-v="private">Private</button>
+        <button data-v="unlisted">Unlisted</button>
+        <button data-v="public">Public</button>
+      </div>
+      <label class="field" style="margin-top: 14px"
+        ><span>…or schedule it to go public at</span><input type="datetime-local" id="vis-when"
+      /></label>
+      <div class="dialog-actions">
+        <button class="btn" data-close>Cancel</button>
+        <button class="btn primary" id="vis-save">Save</button>
+      </div>
+    </dialog>
+
+    <!-- thumbnail -->
+    <dialog id="thumb" class="dialog wide">
+      <div class="dialog-head">
+        <h2>Change thumbnail</h2>
+        <button class="btn small" data-close>Close</button>
+      </div>
+      <p class="hint">JPG or PNG, 1280×720, under 2 MB. Custom thumbnails need a phone-verified channel.</p>
+      <div class="thumbs big" id="thumb-list">
+        <label class="thumb add">+<input type="file" id="thumb-add" accept="image/jpeg,image/png" hidden /></label>
+      </div>
+    </dialog>
+
+    <!-- captions -->
+    <dialog id="caps" class="dialog">
+      <h2>Add captions</h2>
+      <p class="hint" id="caps-title"></p>
+      <div class="cap-row">
+        <select id="caps-file"></select>
+        <select id="caps-lang">
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+          <option value="gu">Gujarati</option>
+        </select>
+        <label class="btn small file">+<input type="file" id="caps-add" accept=".srt,.vtt" hidden /></label>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" data-close>Cancel</button>
+        <button class="btn primary" id="caps-save">Upload captions</button>
+      </div>
+    </dialog>
+
+    <!-- playlist -->
+    <dialog id="pl" class="dialog">
+      <h2>Add to playlist</h2>
+      <p class="hint" id="pl-title"></p>
+      <select id="pl-list" class="full"></select>
+      <div class="dialog-actions">
+        <button class="btn" data-close>Cancel</button>
+        <button class="btn primary" id="pl-save">Add</button>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" hidden></div>
+    <script type="module" src="/src/channel/channel.js"></script>
+  </body>
+</html>
