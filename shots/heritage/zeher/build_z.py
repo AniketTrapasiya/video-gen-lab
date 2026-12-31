@@ -133,8 +133,23 @@ def raw(p):
 
 
 def captions(lines, total, m, path):
-    ev = []; T = B.ts; CARDS = getattr(m, 'CARDS', {})
+    ev = []; T = B.ts; CARDS = getattr(m, 'CARDS', {}); KEYS = getattr(m, 'KEYS', None); extra = ''
+    if KEYS is not None:     # 30 Dec (user): new captions for stories that set KEYS = {'word', ...}: spoken word pops, key words get an orange box; TITLES = [(spoken word, title, 'slide'|'punch')]
+        sys.path.insert(1, str(ROOT / 'tools/motion2d')); from captions import Subs, _clean, WHITE, BOX
+        sb = Subs(104, font='Noto Sans' if getattr(m, 'LANG', 'hi') == 'en' else 'Noto Sans Devanagari', file='/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf' if getattr(m, 'LANG', 'hi') == 'en' else B.DEVA); todo = list(getattr(m, 'TITLES', []))
+        for l in lines:
+            if l['text'] in CARDS: continue
+            __import__('captions').CAP_Y = 1500 if lines.index(l) in [k % len(lines) for k in getattr(m, 'LOW', ())] else 1330     # LOW = lines whose face sits where captions go
+            sb.words(l['at'], l['words'], style='marker', keys=KEYS, end=l['at'] + l['dur'] + .05)
+            for w in l['words']:
+                for t in [t for t in todo if t[0] == _clean(w['w']) and l is not lines[0]]:
+                    a = l['at'] + w['s']; (sb.slide if t[2] == 'slide' else sb.punch)(t[1], a, a + 1.5, y=1080, size=min(170, int(104 * 940 / sb._pil.getlength(t[1])))); todo.remove(t)     # title as big as fits the safe zone
+        assert not todo, f'TITLES never spoken: {todo}'
+        ev += [f"Dialogue: {l},{T(a)},{T(b)},{s},,0,0,0,,{x}" for l, a, b, s, x in sb.ev]
+        fn = sb.font; extra = ''.join(f"Style: {n},{fn},{z},{c},{c},&H00000000,&H90000000,1,0,0,0,100,100,0,0,1,{o},{sh},5,60,60,0,1\n" for n, z, c, o, sh in (('Cap2', sb.size, WHITE, 7, 3), ('Box', sb.size, BOX, 0, 0), ('Title', 150, WHITE, 9, 4), ('Flash', 10, WHITE, 0, 0)))
+        ev = [e.replace(',Cap,,', ',Cap2,,') for e in ev]
     for l in lines:
+        if KEYS is not None and l['text'] not in CARDS: continue
         ws = l['words']; groups, cur = [], []
         for w in ws:
             if cur and (len(cur) == 3 or len(' '.join(x['w'] for x in cur + [w])) > 15): groups.append(cur); cur = []
@@ -155,7 +170,7 @@ def captions(lines, total, m, path):
     st = lambda n, size, col, out, al, v, sp=0: f"Style: {n},Noto Sans Devanagari,{size},{col},{col},&H00000000,&H80000000,1,0,0,0,100,100,{sp},0,1,{out},3,{al},60,60,{v},1\n"
     path.write_text(f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
       + st('Cap', 96, '&H00FFFFFF', 8, 2, 560) + st('Hook', 100, '&H004DD2FF', 8, 8, 250) + st('Top', 44, '&H30FFFFFF', 3, 8, 170, 0) + st('Name', 210, '&H00FFFFFF', 10, 2, 560, 0) + st('Sub', 64, '&H004DD2FF', 6, 2, 480, 0)
-      + "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n" + '\n'.join(ev) + '\n')
+      + extra + "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n" + '\n'.join(ev) + '\n')
 
 
 def main(name, quick=False):

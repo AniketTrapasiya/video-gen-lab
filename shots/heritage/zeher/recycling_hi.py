@@ -3,18 +3,22 @@ Facts as in recycling.py (NPR + PBS Frontline 'Plastic Wars', 2020, from industr
 late 1980s public anger at plastic; the industry funded recycling campaigns and ads; 1988 the Society of the Plastics Industry introduced the resin codes, numbers 1-7 inside chasing arrows,
 printed even on plastics rarely recycled; Larry Thomas (former SPI president): 'If the public thinks that recycling is working, then they are not going to be as concerned about the environment';
 much 'recycled' plastic shipped to Asia; 2018 China stopped taking most of it; only ~9% of all plastic ever made has been recycled (Geyer et al., 2017);
-2024 California's attorney general sued ExxonMobil over recycling claims, Exxon denies it. No logos, no text in pictures."""
+2024 California's attorney general sued ExxonMobil over recycling claims, Exxon denies it. No logos, no text in pictures.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the sea and the honest work of millions of families (lines 1, 2); question = where does the sorted plastic go (line 1); head fake = the arrows were printed even on things almost never recycled (9, real); re-hooks = lines 1, 6, 10, 12."""
 from recycling import STYLE
 EP, TITLE, NEXT = 'प्लास्टिक का सच', 'ज़हर की कहानी', 'ऐसी ही सच्ची कहानियाँ: जल्द आ रही हैं'
 HOOK = 'क्या उन्हें पता था\\Nये नाकाम होगा?'
 CARDS = {}
+KEYS = {'विदेश', 'तीर', 'धोखा', 'रीसाइकल', 'जला', 'सच', 'निशान', 'परसेंट', 'शक', 'प्लास्टिक'}
+TITLES = [('गंभीर', 'गंभीर शक', 'punch'), ('निशान', 'तीन तीरों का निशान', 'slide'), ('चीन', 'चीन ने मना किया', 'slide'), ('नौ', 'सिर्फ़ 9%', 'punch')]
 CTA = 'अभी फ़ॉलो करें'
 ASK = 'क्या आप अब भी अपना प्लास्टिक अलग करते हैं?|कमेंट में बताइए'
 MUSIC = 0
 P = {}
 C = 'recycling/'
 LINES = [
- ("दशकों तक, हमसे कहा गया, कि अपना प्लास्टिक रीसाइकल करो। लेकिन उद्योग के कागज़ात बताते हैं, कि कुछ अंदर के लोगों को ही शक था, कि ये कभी काम करेगा।", [(C + 'hook', 'flash'), (C + 'hook+', '')], 'hook', True),
+ ("दशकों तक, हमसे कहा गया, कि अपना प्लास्टिक रीसाइकल करो। लेकिन उद्योग के कागज़ात बताते हैं, कि कुछ अंदर के लोगों को ही शक था, कि ये कभी काम करेगा।", [(C + 'hookc', 'flash'), (C + 'hookc+', '')], 'hook', True),
+ ("तो वो छांटा हुआ प्लास्टिक, आख़िर जाता कहाँ है?", [(C + 'sort', ''), (C + 'ship', '')], 'tense', True),
  ("बोतलें छांटना, डिब्बे धोना। लाखों परिवार ये रोज़ करते थे, ये मानकर कि इससे मदद मिलती है।", [(C + 'bins', ''), (C + 'bins+', '')], 'mystery', False),
  ("लेकिन उन्नीस सौ चौहत्तर में, उद्योग की एक मीटिंग में, एक वक्ता ने चेताया, कि इस पर गंभीर शक है, कि प्लास्टिक रीसाइकल करना, कभी फ़ायदे का सौदा बन पाएगा।", [(C + 'speech', ''), (C + 'speech+', '')], 'tense', True),
  ("प्लास्टिक को रीसाइकल करना मुश्किल है। इसकी कई क़िस्में हैं। उन्हें मिलाया नहीं जा सकता। और नया प्लास्टिक, सस्ता पड़ता है।", [(C + 'sort@.3', '')], 'tense', False),
@@ -32,5 +36,6 @@ LINES = [
  ("बाक़ी, कूड़े के पहाड़ों में है, जला दिया गया, या हमारे समुद्रों में तैर रहा है।", [(C + 'ocean', ''), (C + 'ocean+', '')], 'sad', False),
  ("दो हज़ार चौबीस में, कैलिफ़ोर्निया ने, सबसे बड़ी तेल कंपनियों में से एक पर मुक़दमा किया, ये आरोप लगाकर कि उसने रीसाइक्लिंग के बारे में लोगों को धोखा दिया। कंपनी इससे इनकार करती है।", [(C + 'court', ''), (C + 'court+', '')], 'tense', False),
  ("हमने अपना काम किया। हमने छांटा। हमने धोया। लेकिन बोतल पर बने वो तीर… कभी पूरी कहानी नहीं थे।", [(C + 'end', 'glow')], 'rise', True),
+ ("क्या आप अब भी, अपना प्लास्टिक अलग करते हैं? कमेंट में बताइए।", [(C + 'hookc', 'glow'), (C + 'bins', '')], 'end', False),
 ]
 TARGET = 130

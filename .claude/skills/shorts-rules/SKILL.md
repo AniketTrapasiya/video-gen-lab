@@ -23,6 +23,17 @@ right after the hook, and a long end card loses the viewers who would have loope
 - The last line is a real question about the story, followed by "Tell us in the comments". No bait such as
   "comment MILK".
 
+## Story loop: check on the script, before pictures or voice
+
+Write one line for each, with its time. If a line is empty, fix the script first.
+
+1. Stakes: who to root for, what they can lose, and the time limit, within about the first 10 seconds.
+2. Big question: one clear question, not answered early.
+3. Head fake: the viewer expects A, then sees B. At least one per film.
+4. Re-hook: when a question is answered, open the next one at once, until the ending.
+
+In true stories the head fake must be a real turn in the history. Never invent or bend a fact to get one.
+
 ## Frame 0 to 2 seconds
 
 - Frame 0 shows the strongest picture of the film: a close-up face with a strong expression, or the

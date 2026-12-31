@@ -7,14 +7,20 @@ reached the government in exile in London in March 1941, radio from smuggled par
 arrest 1947, sham trial, executed 25 May 1948 at Mokotow, exonerated 1990); Jewish Virtual Library (Tomasz Serafinski, information to Britain from 1941, two companions, 25 May 1948, White Eagle 2006);
 ANSA and Polskie Radio (execution 25 May 1948). India link: culture.pl, Smithsonian Magazine, Polish IPN 'Balachadi' (the Jam Saheb of Nawanagar sheltered Polish refugee children at Balachadi near Jamnagar from 1942;
 numbers differ, 600 to 1,000, so said only 'सैकड़ों'; Square of the Good Maharaja in Warsaw).
-Hedged: that almost no one else ever did this ('शायद ही किसी ने'); messages sent by the radio until autumn 1942 ('कहते हैं'); his plan of an uprising from inside ('योजना थी', no claim it was near).
+Hedged: that almost no one else ever did this ('शायद ही किसी ने'); messages sent by the radio until autumn 1942 (line dropped 30 Dec, not spoken now); his plan of an uprising from inside ('योजना थी', no claim it was near).
 Left out because disputed or unverifiable: the exact day of the escape (26 or 27 April, Easter night in another account; said only 'अप्रैल'), the names of his two companions, the five-man cells,
 details of the plan with the Home Army and why it never came, the Gestapo hunt for the network, torture after his 1947 arrest, the name of the executioner, any last words or quotes,
 death numbers in the camp (said only 'बेगुनाह लोगों की हत्या', no number), his wife and children (no children shown or named).
-Pictures: no prisoner suffering, no camp horrors, no children; the camp only as wire, a gate, a candle; his death only as an empty chair in a beam of light."""
+Pictures: no prisoner suffering, no camp horrors, no children; the camp only as wire, a gate, a candle; his death only as an empty chair in a beam of light.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = a man walks into Auschwitz on purpose; if his real name comes out he is lost (lines 0-1);
+question = will he ever get out alive, and will the truth get out (line 1); head fake = the uprising from inside waits for the secret army, the attack never comes (21-22, real);
+second head fake = he escapes, writes his report, fights on; the war ends, but instead of a hero's honour his own new government arrests and shoots him (30-32, real);
+re-hooks = lines 7, 14, 17, 22, 23, 30."""
 EP, TITLE, NEXT = 'अनसुने योद्धा', 'विटोल्ड पिलेत्स्की', 'अगली कहानी के लिए: फ़ॉलो करें'
 HOOK = 'ख़ुद पकड़ा गया\\Nसच के लिए'
 CARDS = {}
+KEYS = {'जानबूझकर', 'आउशवित्ज़', 'नंबर', 'सच', 'रिपोर्ट', 'रेडियो', 'बोल्ट', 'सम्मान', 'गोली', 'बेक़सूर'}
+TITLES = [('नंबर', 'क़ैदी नंबर 4859', 'punch'), ('रिपोर्ट', 'पहली रिपोर्ट बाहर', 'slide'), ('भाग', 'फ़रार', 'punch'), ('मुक़दमा', 'झूठा मुक़दमा', 'punch')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'आप ख़ुद अंदर जाते?|कमेंट में बताइए'
 TARGET = 130
@@ -56,9 +62,10 @@ P = {
  'flowers':  ("present day, red and white flowers and many small candles in front of a grey stone memorial wall, soft morning light, no humans", 7430),
 }
 LINES = [
- ("कोई अपनी मर्ज़ी से, नाज़ी क़ैद में क्यों जाएगा? एक आदमी गया। जानबूझकर।", [('hook', 'glow'), ('wire', 'flash'), ('hook@.5,.36+', 'glow')], 'hook', True),
+ ("कोई अपनी मर्ज़ी से, नाज़ी कैंप में क्यों जाएगा? एक आदमी गया। जानबूझकर।", [('hook', 'glow'), ('wire', 'flash'), ('hook@.5,.36+', 'glow')], 'hook', True),
+ ("असली नाम खुला, तो बचना मुश्किल। और क्या वो, कभी ज़िंदा बाहर आ पाएगा?", [('papers', ''), ('gate', 'hush'), ('hook+', '')], 'tense', True),
  ("ये थे विटोल्ड पिलेत्स्की, पोलैंड की फ़ौज के, एक घुड़सवार अफ़सर।", [('officer', ''), ('officer+', '')], 'history', False),
- ("हमारे लिए ये कहानी क्यों? इसी युद्ध में, जामनगर के महाराजा ने, सैकड़ों पोलिश बच्चों को घर दिया था।", [('palace', 'glow'), ('palace+', ''), ('officer@.5,.3+', '')], 'warm', False),
+ ("हमारे लिए क्यों ख़ास? इसी युद्ध में, जामनगर के महाराजा ने, सैकड़ों पोलिश बच्चों को घर दिया था।", [('palace', 'glow'), ('palace+', ''), ('officer@.5,.3+', '')], 'warm', False),
  ("सितंबर उन्नीस सौ उनतालीस में, हिटलर की जर्मनी ने, पोलैंड पर हमला किया। फिर सोवियत संघ ने भी।", [('invade', 'dust'), ('invade+', '')], 'threat', True),
  ("पोलैंड पर कब्ज़ा हो गया। पिलेत्स्की ने, वारसॉ में, एक गुप्त सेना बनाने में मदद की।", [('warsaw', 'hush'), ('secret', ''), ('secret+', '')], 'tense', False),
  ("उन्हीं दिनों, एक नए कैंप की ख़बरें आने लगीं। नाम था, आउशवित्ज़।", [('wire', ''), ('wire+', 'hush')], 'mystery', True),
@@ -67,29 +74,27 @@ LINES = [
  ("वो ख़ुद पकड़े जाएँगे, कैंप के अंदर जाएँगे, और वहाँ से ख़बरें बाहर भेजेंगे।", [('hook+', ''), ('wire@.5,.4+', ''), ('note', '')], 'rise', False),
  ("उन्नीस सितंबर उन्नीस सौ चालीस। वारसॉ की एक गली में, जर्मन सिपाही, लोगों को पकड़ रहे थे।", [('street', 'dust'), ('street+', '')], 'threat', False),
  ("पिलेत्स्की भागे नहीं। वो जानबूझकर, पकड़े गए लोगों के साथ खड़े रहे।", [('stand', ''), ('stand+', '')], 'tense', True),
- ("उनकी जेब में, एक नक़ली नाम का कागज़ था। तोमाश सेराफ़िन्स्की।", [('papers', ''), ('papers+', '')], 'mystery', False),
+ ("उनकी जेब में, एक नक़ली नाम का कागज़ था। तोमाश सेराफ़िन्स्की।", [('papers+', ''), ('papers@.5,.4+', '')], 'mystery', False),
  ("दो दिन बाद, वो आउशवित्ज़ पहुँचे। अब उनकी पहचान थी, एक नंबर। चार हज़ार आठ सौ उनसठ।", [('train', 'rain'), ('gate@.5,.4+', ''), ('inside', '')], 'sad', True),
  ("वहाँ हर दिन, डर और भूख थी। पर पिलेत्स्की का असली काम, अभी शुरू हुआ था।", [('inside+', 'hush'), ('inside@.5,.3+', '')], 'sad', False),
- ("उन्होंने धीरे धीरे, भरोसे के क़ैदियों को जोड़ा। छोटी छोटी, गुप्त टोलियाँ बनीं।", [('whisper', ''), ('whisper+', '')], 'rise', False),
- ("ये टोलियाँ, एक दूसरे की मदद करतीं, और चुपचाप, ख़बरें जुटातीं।", [('bread', 'glow'), ('whisper@.5,.4+', '')], 'warm', False),
+ ("उन्होंने धीरे धीरे, भरोसे के क़ैदियों की, छोटी गुप्त टोलियाँ बनाईं, जो एक दूसरे की मदद करतीं, और ख़बरें जुटातीं।", [('whisper', ''), ('whisper+', ''), ('bread', 'glow')], 'rise', False),
  ("अक्टूबर उन्नीस सौ चालीस में, उनकी पहली रिपोर्ट, कैंप से बाहर पहुँच गई।", [('note+', 'glow'), ('road', '')], 'rise', True),
  ("कैसे? जो क़ैदी रिहा होते, वो ख़बरें छुपाकर, बाहर ले जाते।", [('note@.5,.5+', ''), ('road+', '')], 'mystery', False),
  ("ये ख़बरें, वारसॉ से होकर, लंदन में बैठी, पोलैंड की सरकार तक पहुँचीं।", [('london', ''), ('london+', '')], 'history', False),
- ("कैंप के अंदर, चोरी छिपे जुटाए पुर्ज़ों से, एक रेडियो भी बनाया गया।", [('radio', 'glow'), ('radio+', '')], 'mystery', True),
- ("कहते हैं, उन्नीस सौ बयालीस की पतझड़ तक, उससे संदेश भेजे गए।", [('radio@.5,.4+', 'sparkle'), ('wire+', '')], 'mystery', False),
- ("धीरे धीरे, सच बाहर आया। कैंप में, बेगुनाह लोगों की हत्या हो रही थी, ज़्यादातर यहूदियों की।", [('candle', 'hush'), ('candle+', ''), ('wire@.5,.5', 'hush')], 'sad', False),
- ("पिलेत्स्की की योजना थी, बाहर की गुप्त सेना आए, तो अंदर से भी विद्रोह हो।", [('plan', ''), ('whisper@.5,.3', '')], 'tense', False),
- ("पर वो हमला, कभी नहीं हुआ। और अंदर, ख़तरा हर दिन बढ़ता गया।", [('gate+', 'hush'), ('plan+', '')], 'tense', False),
- ("करीब ढाई साल बाद, उन्होंने तय किया। अब बाहर जाकर, ख़ुद सच बताना होगा।", [('plan@.5,.3+', 'glow'), ('hook@.5,.3', '')], 'rise', True),
+ ("कैंप के अंदर, चोरी छिपे जुटाए पुर्ज़ों से, एक रेडियो भी बनाया गया।", [('radio', 'glow'), ('radio+', ''), ('radio@.5,.4+', 'sparkle')], 'mystery', True),
+ ("सच बाहर आया। कैंप में, बेगुनाह लोगों की हत्या हो रही थी, ज़्यादातर यहूदियों की।", [('candle', 'hush'), ('candle+', ''), ('wire@.5,.5', 'hush')], 'sad', False),
+ ("पिलेत्स्की की योजना थी, बाहर की गुप्त सेना आए, तो अंदर से भी विद्रोह हो।", [('plan', ''), ('whisper@.5,.3', ''), ('wire+', '')], 'tense', False),
+ ("पर वो हमला, कभी नहीं हुआ। और अंदर, ख़तरा हर दिन बढ़ता गया।", [('gate+', 'hush'), ('plan+', '')], 'tense', True),
+ ("करीब ढाई साल बाद, उन्होंने तय किया, अब बाहर जाकर, ख़ुद सच बताना होगा। पर निकलें कैसे?", [('plan@.5,.3+', 'glow'), ('hook@.5,.3', ''), ('gate@.5,.5+', '')], 'rise', True),
  ("अप्रैल उन्नीस सौ तैंतालीस। रात की पाली में, वो कैंप के बाहर, एक बेकरी में थे।", [('bakery', ''), ('bakery+', '')], 'night', False),
  ("दो साथियों के साथ, उन्होंने चुपचाप, एक भारी दरवाज़े के बोल्ट खोले।", [('door', ''), ('door+', '')], 'tense', True),
  ("टेलीफ़ोन का तार काटा, और अंधेरे में, भाग निकले।", [('wirecut', 'flash'), ('fields', 'speed')], 'tense', True),
  ("करीब एक हफ़्ते तक, खेतों और जंगलों से, पैदल चले। करीब सौ किलोमीटर।", [('fields+', ''), ('road@.5,.4+', '')], 'rise', False),
  ("बाहर आकर, उन्होंने वो सब लिखा, जो अंदर देखा था। आज वो, विटोल्ड की रिपोर्ट कहलाती है।", [('writing', 'glow'), ('writing+', '')], 'warm', False),
  ("उन्नीस सौ चौवालीस में, वो वारसॉ के विद्रोह में भी लड़े।", [('uprising', 'dust'), ('uprising+', '')], 'tense', False),
- ("युद्ध ख़त्म हुआ। पर अब पोलैंड में, एक नई कम्युनिस्ट सरकार थी।", [('warsaw+', 'hush'), ('warsaw@.5,.4+', '')], 'tense', False),
+ ("युद्ध ख़त्म हुआ। क्या अब, हीरो का सम्मान मिला? नहीं। पोलैंड में, अब कम्युनिस्ट सरकार थी।", [('warsaw+', 'hush'), ('warsaw@.5,.4+', ''), ('officer@.5,.3', '')], 'tense', True),
  ("उन्नीस सौ सैंतालीस में, उसी सरकार ने उन्हें गिरफ़्तार किया। झूठा मुक़दमा चला।", [('arrest', ''), ('arrest+', '')], 'threat', True),
  ("पच्चीस मई उन्नीस सौ अड़तालीस को, वारसॉ की एक जेल में, उन्हें गोली मार दी गई। उनकी क़ब्र, आज तक नहीं मिली।", [('chair', 'hush'), ('chair+', ''), ('candle@.5,.5+', 'hush')], 'sad', False),
- ("कम्युनिस्ट राज ख़त्म होने के बाद, पोलैंड ने उन्हें बेक़सूर माना। दो हज़ार छह में, देश का सबसे बड़ा सम्मान दिया।", [('flowers', 'glow'), ('flowers+', ''), ('officer@.5,.3', '')], 'warm', False),
+ ("कम्युनिस्ट राज ख़त्म होने के बाद, पोलैंड ने उन्हें बेक़सूर माना। दो हज़ार छह में, देश का सबसे बड़ा सम्मान दिया।", [('flowers', 'glow'), ('flowers+', ''), ('officer@.5,.3+', '')], 'warm', False),
  ("आप उनकी जगह होते, तो क्या ख़ुद, उस गेट के अंदर जाते? कमेंट में बताइए।", [('hook@.5,.25+', 'glow'), ('hook', 'glow')], 'end', False),
 ]

@@ -1,13 +1,16 @@
-"""English version of kuyili/q2.py: same pictures, English narration (Katha verse 06)."""
+"""English version of kuyili/q2.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the whole plan at the gate (line 1); question = how will Kuyili reach the armoury (1); head fake = the battle starts, but her eyes are somewhere else (5); re-hooks = lines 1, 5, 7, 13."""
 import importlib.util, pathlib, sys
 _d = pathlib.Path(__file__).resolve().parent.parent / 'kuyili'; sys.path.insert(0, str(_d))
 _s = importlib.util.spec_from_file_location('_hi_q2', _d / 'q2.py'); _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m); _HI = _m.LINES
 LANG, PICS = 'en', 'q2'
-EP, TITLE, NEXT = 'Part 2', 'Unsung Warriors: Kuyili', 'Comment: Jai Kuyili'
+EP, TITLE, NEXT = 'Part 2', 'Unsung Warriors: Kuyili', 'Coming next: More unsung warriors'
 HOOK = 'Flower baskets\\NSwords inside'
 CTA = 'Please share this story'
 ASK = 'Why was Kuyili forgotten?|Tell us in the comments'
 CARDS = {}
+KEYS = {'first', 'swords', 'flowers', 'flames', 'lamp', 'folk', 'armoury', 'Kuyili', 'signal', 'blast', 'ash'}
+TITLES = [('signal', 'The signal', 'slide'), ('blast', 'The armoury is gone', 'punch'), ('Seventy', '77 years before Jhansi', 'slide')]
 TARGET = 86
 TEXT = [
  "A festival. Baskets of flowers. And under those flowers... swords.",
@@ -32,3 +35,4 @@ TEXT = [
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI) if t is not None]     # None = line cut (25 Dec)
+LINES.insert(1, ('If one guard looked under them, it was all over. So how would Kuyili reach the armoury?', [(LINES[2][1][0][0], ''), (LINES[4][1][0][0], '')], 'tense', True))

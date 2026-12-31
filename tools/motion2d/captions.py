@@ -39,13 +39,13 @@ def _clean(w):
 
 
 class Subs:
-    def __init__(self, font_size=92, font='Noto Sans Devanagari'):
+    def __init__(self, font_size=92, font='Noto Sans Devanagari', file=DEVA):
         self.size = font_size
         self.font = font
         self.ev = []
-        a, d = ImageFont.truetype(DEVA, font_size).getmetrics()
+        a, d = ImageFont.truetype(file, font_size).getmetrics()
         self._k = font_size / (a + d)          # libass scales the font so ascent+descent = font size
-        self._pil = ImageFont.truetype(DEVA, max(8, round(font_size * self._k)))
+        self._pil = ImageFont.truetype(file, max(8, round(font_size * self._k)))
 
     # ---------- word captions ----------
     def _chunks(self, words):

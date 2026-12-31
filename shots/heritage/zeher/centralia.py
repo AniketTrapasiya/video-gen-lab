@@ -2,13 +2,16 @@
 Facts: coal-mining town, ~1,000+ people in 1981; May 1962 the town burned rubbish in an old strip-mine pit used as a landfill; the fire got into the anthracite mine tunnels beneath; attempts to dig it out and flood it failed;
 smoke and carbon monoxide rose through cracks, gardens warm in winter; Feb 1981 12-year-old Todd Domboski fell into a sinkhole that opened in his grandmother's backyard, held a tree root, his cousin pulled him out,
 the steam was found to carry deadly carbon monoxide; 1983 Congress set aside ~$42 million to move people out; 1992 the state took the buildings by eminent domain; 2002 the ZIP code was withdrawn;
-Route 61 cracked (the closed stretch became 'Graffiti Highway', covered with dirt in 2020); 5 residents in the 2020 census; the fire could burn for another 250 years."""
+Route 61 cracked (the closed stretch became 'Graffiti Highway', covered with dirt in 2020); 5 residents in the 2020 census; the fire could burn for another 250 years.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = about a thousand people live above the fire (line 1); question = why can nobody put it out (1); head fake = warm gardens look harmless (7); re-hooks = lines 1, 8, 12."""
 LANG = 'en'
 STYLE = ("masterpiece, best quality, score_7, safe, anime screencap, sharp lineart, clean cel shading, cinematic lighting, "
          "dramatic shadows, detailed background, pennsylvania, single image, no text, no letters, no writing, no logo")
 EP, TITLE, NEXT = 'Centralia', 'Poison Stories', 'More true stories soon'
 HOOK = 'This town has been\\Nburning since 1962'
 CARDS = {}
+KEYS = {'burning', 'thousand', 'fire', 'harmless', 'poisonous', 'deadly', 'cracked', 'five'}
+TITLES = [('worked', 'Nothing worked', 'punch'), ('opened', 'The ground opened', 'punch'), ('monoxide', 'Deadly gas', 'punch'), ('fifty', '250 more years', 'punch')]
 CTA = 'Follow for more true stories'
 ASK = 'Would you have left Centralia?|Tell us in the comments'
 MUSIC = 2     # score palette (../score.py), set so neighbours in the release order sound different
@@ -33,13 +36,14 @@ P = {
 }
 LINES = [
  ('In nineteen sixty two, a small trash fire started under a town in Pennsylvania. More than sixty years later, it is still burning.', [('hook', 'flash'), ('hook+', '')], 'hook', True),
+ ('About a thousand people lived right above it. So why could nobody put it out?', [('town', ''), ('road', '')], 'tense', True),
  ('Under the town of Centralia lay old mine tunnels, full of coal.', [('mine', '')], 'mystery', False),
  ('In May nineteen sixty two, the town burned its rubbish in an old pit.', [('pit', ''), ('pit+', '')], 'tense', False),
  ('The fire slipped through a gap in the rock... into the coal tunnels below.', [('tunnel', 'shake')], 'threat', True),
  ('They tried to dig it out. They tried to flood it. Nothing worked.', [('dig@.4', ''), ('dig+', '')], 'tense', False),
  ('Slowly, the fire spread under the houses. Smoke rose from cracks in the ground.', [('tunnel+', '')], 'threat', False),
- ('In winter, some gardens had no snow. The ground was warm.', [('garden', 'dust')], 'mystery', False),
- ('Then, in nineteen eighty one, a twelve year old boy was walking in his grandmother\'s backyard.', [('boy', ''), ('boy+', '')], 'mystery', False),
+ ('In winter, some gardens had no snow. The ground was warm. It almost looked harmless.', [('garden', 'dust')], 'mystery', False),
+ ('It was not. In nineteen eighty one, a twelve year old boy was walking in his grandmother\'s backyard.', [('boy', ''), ('boy+', '')], 'mystery', False),
  ('Suddenly, the ground opened under his feet.', [('hole', 'shake')], 'threat', True),
  ('He grabbed a tree root, and hung on. Hot, poisonous steam poured out around him.', [('hole+', '')], 'threat', False),
  ('His cousin pulled him out. Tests found the steam was full of deadly carbon monoxide.', [('cousin', 'flash')], 'threat', True),

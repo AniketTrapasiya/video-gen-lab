@@ -3,13 +3,16 @@ Facts (NPR + PBS Frontline 'Plastic Wars', 2020, from industry documents and int
 late 1980s public anger at plastic; the industry funded recycling campaigns and ads; 1988 the Society of the Plastics Industry introduced the resin codes, numbers 1-7 inside chasing arrows,
 printed even on plastics rarely recycled; Larry Thomas (former SPI president): 'If the public thinks that recycling is working, then they are not going to be as concerned about the environment';
 much 'recycled' plastic shipped to Asia; 2018 China stopped taking most of it; only ~9% of all plastic ever made has been recycled (Geyer et al., 2017); US plastic recycling ~5-6% now;
-2024 California's attorney general sued ExxonMobil over recycling claims, Exxon denies it. No logos, no text in pictures."""
+2024 California's attorney general sued ExxonMobil over recycling claims, Exxon denies it. No logos, no text in pictures.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = what millions of families did every day (line 1); question = who knew, and when (1); head fake = recycling looks like the answer (6); re-hooks = lines 1, 3, 14."""
 LANG = 'en'
 STYLE = ("masterpiece, best quality, score_7, safe, anime screencap, sharp lineart, clean cel shading, cinematic lighting, "
          "dramatic shadows, detailed background, single image, no text, no letters, no writing, no logo")
 EP, TITLE, NEXT = 'The Recycling Myth', 'Poison Stories', 'More true stories soon'
 HOOK = 'Did they know\\Nit would fail?'
 CARDS = {}
+KEYS = {'recycle', 'doubt', 'doubted', 'never', 'arrows', 'dumped', 'nine', 'percent', 'burned', 'truth'}
+TITLES = [('serious', 'Serious doubt', 'punch'), ('arrows', 'Three arrows', 'slide'), ('China', 'China said no', 'slide'), ('nine', 'Only 9%', 'punch')]
 CTA = 'Follow for more true stories'
 ASK = 'Do you still sort your plastic?|Tell us in the comments'
 MUSIC = 0     # score palette (../score.py), set so neighbours in the release order sound different
@@ -32,14 +35,15 @@ P = {
  'end':     ("solo, small child seen from behind standing at the edge of a beach covered in plastic, holding one bottle, sunset, sad and hopeful", 5916),
 }
 LINES = [
- ('For decades, we were told to recycle our plastic. Industry documents show some insiders doubted it would ever work.', [('hook', 'flash'), ('hook+', '')], 'hook', True),
+ ('For decades, we were told to recycle our plastic. Industry documents show some insiders doubted it would ever work.', [('hookc', 'flash'), ('hookc+', '')], 'hook', True),
+ ('So who knew? And where did all that plastic really go?', [('landfill', ''), ('ship', '')], 'tense', True),
  ('Sorting bottles, washing tubs. Millions of families did it every day, believing it helped.', [('bins', ''), ('bins+', '')], 'mystery', False),
  ('But in nineteen seventy four, at an industry meeting, one speaker warned there was serious doubt that recycling plastic would ever be economically viable.', [('speech', ''), ('speech+', '')], 'tense', True),
  ('Plastic is hard to recycle. There are many types. They cannot be mixed. And new plastic is cheaper.', [('sort@.3', '')], 'tense', False),
  ('By the late eighties, the public was angry. Beaches were covered in it. Some places wanted to ban it.', [('beach', ''), ('protest', '')], 'threat', False),
  ('So the industry pushed a new answer. Recycling.', [('ads', 'flash')], 'threat', True),
- ('Ads promoted it. Recycling programmes were funded.', [('ads+', '')], 'tense', False),
- ('In nineteen eighty eight, they introduced a little symbol. A number, inside three chasing arrows.', [('symbol', 'sparkle')], 'mystery', False),
+ ('Ads promoted it. Recycling programmes were funded. The problem seemed solved.', [('ads+', '')], 'tense', False),
+ ('But look closely at the bottle. In nineteen eighty eight, they introduced a little symbol. A number, inside three chasing arrows.', [('symbol', 'sparkle')], 'mystery', False),
  ('It went on almost every plastic item. Even the kinds that were almost never recycled.', [('symbol+', '')], 'threat', True),
  ('Years later, a former head of the industry group told reporters...', [('exec', '')], 'tense', False),
  ('If the public thinks that recycling is working, then they are not going to be as concerned about the environment.', [('exec+', 'flash')], 'threat', True),

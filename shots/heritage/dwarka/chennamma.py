@@ -7,10 +7,15 @@ Hedged: who killed Thackeray (Amatur Balappa, 'कहते हैं'); the ter
 Left out because disputed or unverifiable: her birth year 1778 and her age at marriage, the year of her husband's death (1816), whether she or her dying son adopted Shivalingappa (said only 'गोद लेकर वारिस बनाया गया')
 and the boy's age, the treasure's value ('15 lakh'), the letter to Elphinstone and its words, the exact date of the first battle (22 or 23 October, said only 'अक्टूबर'), number of soldiers and dead,
 the second assault's day and the death of Munro, any speech or quote of the Rani, the cause of her death, Rayanna's capture year (1829 in some sources, April 1830 in others; said only that he was caught),
-the claim that he dreamt of restoring Shivalingappa. The adopted heir is shown only by an empty crown on a cushion (no child drawn)."""
+the claim that he dreamt of restoring Shivalingappa. The adopted heir is shown only by an empty crown on a cushion (no child drawn).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the whole kingdom and its treasury (line 1), the Company's rule that an adopted son cannot reign (5-7); question = can a small kingdom beat the Company (line 0);
+head fake = Kittur wins, Thackeray dies, the hostages are freed on the understanding the fighting stops, it seems won (14-17), then a far bigger army and the fort falls (18-21, real);
+second head fake = the queen is jailed, the story seems over, but Rayanna escaped (22-23, real); re-hooks = lines 6, 11, 18, 22, 27 (how long?), 29 (remember the date) paid off at 31."""
 EP, TITLE, NEXT = 'अनसुने योद्धा', 'रानी चेन्नम्मा', 'अगली कहानी के लिए: फ़ॉलो करें'
 HOOK = 'झाँसी से पहले\\Nरानी की जंग'
 CARDS = {}
+KEYS = {'दरवाज़े', 'ख़ज़ाना', 'वारिस', 'कंपनी', 'तोपें', 'जीत', 'क़ैद', 'रायण्णा', 'फाँसी', 'गणतंत्र'}
+TITLES = [('मुहर', 'ख़ज़ाने पर मुहर', 'punch'), ('धकेल', 'पहली जीत!', 'punch'), ('रुकी', 'कंपनी नहीं रुकी', 'slide'), ('बच', 'रायण्णा बच निकले', 'slide'), ('गणतंत्र', 'आज गणतंत्र दिवस', 'punch')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'आप दरवाज़े बंद करते?|कमेंट में बताइए'
 TARGET = 130
@@ -55,9 +60,9 @@ P = {
  'utsav':    ("present day, an old stone fort lit with many oil lamps and lights at night, festival crowd far below, fireworks, wide shot", 7330),
 }
 LINES = [
- ("रानी ने, अंग्रेज़ों पर, किले के दरवाज़े बंद किए। क्यों? ये कहानी, झाँसी की रानी से, तैंतीस साल पहले की है।", [('hook', 'glow'), ('angry', 'flash'), ('hook@.5,.36+', 'glow')], 'hook', True),
- ("ये हैं रानी चेन्नम्मा। कर्नाटक के एक छोटे से राज्य, कित्तूर की रानी।", [('queen', ''), ('fort', ''), ('queen+', '')], 'history', False),
- ("आज का कित्तूर, बेलगावी ज़िले में है। तब यहाँ, देसाई परिवार का राज था।", [('fort+', ''), ('fort@.5,.4+', '')], 'history', False),
+ ("रानी ने, अंग्रेज़ों पर, किले के दरवाज़े बंद किए। क्या एक छोटा सा राज्य, ईस्ट इंडिया कंपनी को हरा सकता था?", [('hook', 'glow'), ('angry', 'flash'), ('hook@.5,.36+', 'glow')], 'hook', True),
+ ("दाँव पर था, पूरा राज्य, और उसका ख़ज़ाना। और ये जंग, झाँसी की रानी से, तैंतीस साल पहले की है।", [('fort', ''), ('heir', 'glow'), ('angry+', '')], 'tense', True),
+ ("ये हैं रानी चेन्नम्मा। आज के बेलगावी ज़िले में, कित्तूर की रानी।", [('queen', ''), ('fort+', ''), ('queen+', '')], 'history', False),
  ("रानी चेन्नम्मा की शादी, कित्तूर के राजा मल्लसर्ज से हुई थी।", [('king', 'glow'), ('queen@.5,.3+', '')], 'warm', False),
  ("पहले राजा चल बसे। फिर अठारह सौ चौबीस में, उनका बेटा भी नहीं रहा।", [('lamp', 'hush'), ('lamp+', ''), ('prison@.5,.3', '')], 'sad', False),
  ("राज्य का अब कोई वारिस नहीं था। तो एक बच्चे, शिवलिंगप्पा को, गोद लेकर वारिस बनाया गया।", [('heir', 'glow'), ('heir+', '')], 'warm', False),
@@ -72,19 +77,19 @@ LINES = [
  ("कित्तूर के सिपाहियों ने, कंपनी की फ़ौज को, पीछे धकेल दिया।", [('battle+', 'speed'), ('retreat', 'dust')], 'rise', True),
  ("इसी लड़ाई में, कलेक्टर ठाकरे मारा गया। कहते हैं, रानी के सेनानी, अमटूर बालप्पा के हाथों।", [('hat', 'hush'), ('balappa+', ''), ('hat+', '')], 'tense', True),
  ("दो अंग्रेज़ अफ़सर, स्टीवनसन और इलियट, बंदी बना लिए गए।", [('captive', ''), ('captive+', '')], 'tense', False),
- ("रानी ने उन्हें छोड़ दिया, इस समझ पर, कि अब लड़ाई रुकेगी।", [('release', 'glow'), ('release+', '')], 'warm', False),
+ ("रानी ने उन्हें छोड़ दिया, इस समझ पर, कि अब लड़ाई रुकेगी। लगा, कित्तूर जीत गया।", [('release', 'glow'), ('release+', ''), ('fort@.5,.4+', 'glow')], 'warm', False),
  ("पर कंपनी नहीं रुकी। दिसंबर की शुरुआत में, पहले से कहीं बड़ी फ़ौज, किले के बाहर खड़ी थी।", [('army', 'dust'), ('army+', ''), ('angry+', '')], 'threat', True),
  ("बड़ी तोपें, किले की दीवारों पर, गोले बरसाने लगीं।", [('siege', 'shake'), ('siege+', 'dust')], 'threat', False),
  ("कित्तूर के सिपाही, टूटती दीवारों पर भी, डटे रहे।", [('walls', ''), ('walls+', 'dust')], 'rise', False),
  ("पर चार दिसंबर को, कित्तूर का किला, अंग्रेज़ों के हाथ चला गया।", [('fall', 'hush'), ('fall+', '')], 'sad', False),
- ("रानी चेन्नम्मा को पकड़कर, बैलहोंगल के किले में, क़ैद कर दिया गया।", [('prison', ''), ('prison+', '')], 'sad', False),
- ("पर लड़ाई, यहाँ ख़त्म नहीं हुई। रानी के एक सेनानी, संगोल्ली रायण्णा, बच निकले थे।", [('rayanna', 'glow'), ('rayanna+', '')], 'rise', True),
+ ("रानी चेन्नम्मा को पकड़कर, बैलहोंगल के किले में, क़ैद कर दिया गया। तो क्या, कहानी यहीं ख़त्म?", [('prison', ''), ('prison+', '')], 'sad', False),
+ ("नहीं। रानी के एक सेनानी, संगोल्ली रायण्णा, बच निकले थे।", [('rayanna', 'glow'), ('rayanna+', '')], 'rise', True),
  ("रायण्णा ने, गाँव गाँव जाकर, किसानों और नौजवानों की टोली बनाई।", [('band', ''), ('band+', 'glow')], 'rise', False),
  ("वो अचानक, अंग्रेज़ी दफ़्तरों और ख़ज़ानों पर हमला करते, और जंगल में ग़ायब हो जाते।", [('raid', 'speed'), ('forest', ''), ('forest+', '')], 'tense', False),
  ("इसी बीच, इक्कीस फ़रवरी अठारह सौ उनतीस को, बैलहोंगल की क़ैद में, रानी चेन्नम्मा चल बसीं।", [('prison@.5,.3+', 'hush'), ('lamp@.5,.5+', ''), ('prison', 'hush')], 'sad', False),
- ("रायण्णा फिर भी लड़ते रहे। उनके साथ, शिवलिंगप्पा भी थे।", [('rayanna@.5,.3+', ''), ('band@.5,.4+', '')], 'rise', False),
+ ("रायण्णा फिर भी लड़ते रहे। उनके साथ, शिवलिंगप्पा भी थे। पर कब तक?", [('rayanna@.5,.3+', ''), ('band@.5,.4+', '')], 'rise', False),
  ("अप्रैल अठारह सौ तीस में, रायण्णा पकड़े गए। कहा जाता है, कुछ लोगों की मुखबिरी से।", [('forest@.5,.5+', 'hush'), ('rayanna@.5,.3', '')], 'tense', True),
- ("छब्बीस जनवरी अठारह सौ इकतीस को, नंदगढ़ के पास, एक बरगद के पेड़ पर, उन्हें फाँसी दे दी गई।", [('banyan', 'hush'), ('banyan+', '')], 'sad', False),
+ ("छब्बीस जनवरी अठारह सौ इकतीस को, नंदगढ़ के पास, एक बरगद के पेड़ पर, उन्हें फाँसी दे दी गई। ये तारीख़ याद रखिए।", [('banyan', 'hush'), ('banyan+', ''), ('rayanna@.5,.3+', 'hush')], 'sad', False),
  ("कहते हैं, उनके एक साथी ने, उनकी समाधि पर, बरगद का पौधा लगाया। वो पेड़, आज भी वहाँ है।", [('banyan@.5,.6+', 'glow'), ('banyan@.5,.3', '')], 'warm', False),
  ("छब्बीस जनवरी। आज उसी दिन, हम गणतंत्र दिवस मनाते हैं।", [('rayanna@.5,.25+', 'glow'), ('banyan+', '')], 'rise', True),
  ("आज बेंगलुरु का बड़ा रेलवे स्टेशन, क्रांतिवीर संगोल्ली रायण्णा के नाम पर है।", [('rayanna', 'glow'), ('rayanna+', '')], 'warm', False),

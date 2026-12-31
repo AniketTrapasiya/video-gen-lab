@@ -5,10 +5,13 @@ Vishnubhat Godse, Majha Pravas (eyewitness, printed 1907): the Rani rode out wit
 Later tradition, always told with 'कहते हैं' / 'कहानी': her village, family, likeness to the Rani, women's unit, husband Puran, the disguise, the ride to the camp, being recognised, both endings.
 The disguise as told today is in Vrindavan Lal Verma's novel Jhansi Ki Rani (1946; the text was read), where she is freed after a week; neither Rose nor Lowe mentions a false Rani.
 Left out because disputed or unverifiable: birth date 22 November 1830, the tiger and leopard stories, the death dates (4 or 5 April 1857/1858, 1881), Rose's 'one per cent of Indian women' line (it is dialogue in the novel),
-the traitor Dulhaju, how the Rani left the fort (jump on horseback, window), numbers of defenders and dead, and the claim that Godse names Jhalkari as a maid (often repeated; the maid of the escape has no name in the passage read)."""
+the traitor Dulhaju, how the Rani left the fort (jump on horseback, window), numbers of defenders and dead, and the claim that Godse names Jhalkari as a maid (often repeated; the maid of the escape has no name in the passage read).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the life of the besieged Rani (line 2); question = who rode out as the Rani, and is it true (line 0); head fake = the papers of the time never mention a false Rani (20, real); re-hooks = lines 1, 10, 15, 20, 23."""
 EP, TITLE, NEXT = 'पूरी कहानी', 'झलकारी बाई', 'अगली कहानी: कैलाश मंदिर'
 HOOK = 'रानी के वेश में\\Nकौन थी?'
 CARDS = {}
+KEYS = {'काग़ज़', 'असली', 'छावनी', 'रानी', 'वेश', 'पहेली', 'नकली', 'झलकारी', 'नाम'}
+TITLES = [('घेर', 'झाँसी घिर गई', 'punch'), ('शक्ल', 'रानी जैसी शक्ल', 'slide'), ('छावनी', 'सीधे दुश्मन के बीच', 'punch'), ('नकली', 'काग़ज़ चुप हैं', 'slide')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'झलकारी की कहानी सच है?|कमेंट में बताइए'
 MUSIC = 2     # score palette (../score.py), set so neighbours in the release order sound different
@@ -54,6 +57,7 @@ P = {
 LINES = [
  ("झाँसी की रानी बनकर, अंग्रेज़ों के सामने कौन गई? और क्या ये सच है?", [('hook', 'glow'), ('camp', ''), ('hook@.5,.36+', 'glow')], 'hook', True),
  ("लोग कहते हैं, झलकारी बाई। पर इस कहानी में, एक पहेली है।", [('jhal', ''), ('fort', '')], 'mystery', False),
+ ("दाँव पर थी, किले में घिरी, रानी की जान।", [('trapped', ''), ('rani+', '')], 'tense', True),
  ("साल था अठारह सौ अट्ठावन। रानी लक्ष्मीबाई के गोद लिए बेटे को, अंग्रेज़ों ने वारिस नहीं माना था।", [('revolt', 'dust'), ('rani', ''), ('heir', '')], 'history', False),
  ("मार्च में जनरल ह्यूग रोज़ की फ़ौज ने, झाँसी को घेर लिया। कई दिन गोले बरसे, दीवार टूटती, लोग फिर जोड़ देते।", [('siege', 'dust'), ('wall', ''), ('shells', 'shake'), ('repair', 'dust')], 'threat', True),
  ("जनरल रोज़ ने अपनी रिपोर्ट में, एक ख़ास बात लिखी।", [('report', ''), ('rose@.5,.3+', '')], 'mystery', False),
@@ -71,10 +75,10 @@ LINES = [
  ("कहानी में, सिपाहियों ने पूछा, कौन? वो बोलीं, झाँसी की रानी। ताकि असली रानी दूर निकल जाएँ।", [('camp@.5,.3+', 'flash'), ('hook+', 'glow'), ('escape@.4,.4+', 'speed')], 'rise', True),
  ("फिर वो पहचानी गईं। कोई कहता है, वहीं शहीद हुईं। कोई कहता है, उन्हें छोड़ दिया गया।", [('camp+', 'hush'), ('ride@.5,.4+', 'hush')], 'sad', False),
  ("अब उस समय के काग़ज़ देखिए। रिपोर्ट में, रानी के निकलने का हाल है।", [('report@.5,.5', 'flash'), ('trapped+', '')], 'mystery', True),
- ("घुड़सवार पीछे दौड़े। भांडेर में रानी का, अधूरा नाश्ता तक मिला। पर नकली रानी का, कोई ज़िक्र नहीं।", [('meal', ''), ('meal+', ''), ('rose+', '')], 'mystery', False),
+ ("घुड़सवार पीछे दौड़े। भांडेर में रानी का, अधूरा नाश्ता तक मिला। पर नकली रानी का, कोई ज़िक्र नहीं। तो क्या ये कहानी झूठ है?", [('meal', ''), ('meal+', ''), ('rose+', '')], 'mystery', False),
  ("उन दिनों झाँसी में रहे, विष्णुभट गोडसे ने लिखा, रानी के साथ एक दासी भी निकली।", [('priest', ''), ('priest+', 'glow')], 'mystery', False),
  ("वेश बदलने की कहानी, वृंदावनलाल वर्मा के उपन्यास में है। वो छपा, करीब अट्ठासी साल बाद।", [('dress+', ''), ('teller@.5,.4+', '')], 'history', False),
- ("तो क्या ये झूठ है? पक्का नहीं कह सकते। रिपोर्ट में औरतें हैं, पर उनके नाम नहीं।", [('women+', 'hush'), ('gunner+', 'glow')], 'rise', True),
+ ("पक्का नहीं कह सकते। रिपोर्ट में औरतें हैं, पर उनके नाम नहीं।", [('women+', 'hush'), ('gunner+', 'glow')], 'rise', True),
  ("झलकारी की याद, कोरी समाज ने संभाली। दो हज़ार एक में, भारत ने उन पर डाक टिकट निकाला।", [('village+', ''), ('statue', 'sparkle')], 'warm', False),
  ("भोपाल में उनकी मूर्ति है। जो नाम रिपोर्ट में नहीं, वो लोगों को याद है।", [('statue+', 'glow'), ('jhal@.5,.3', 'glow')], 'rise', False),
  ("आपने झलकारी बाई की कहानी, पहली बार किससे सुनी? कमेंट में बताइए।", [('hook@.5,.25+', 'glow'), ('hook', 'glow')], 'end', False),

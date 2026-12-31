@@ -1,4 +1,7 @@
-"""English version of tilka.py: same pictures, English narration (Katha verse 06)."""
+"""English version of tilka.py: same pictures, English narration (Katha verse 06). Facts, sources, hedges and drops are in tilka.py.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the freedom of the hills (line 1) under a Company that taxed even in the famine (3-4); question = arrow or fever (0), never settled (24);
+head fake = will troops climb the hills? No, the young collector chooses friendship (6-9, documented); the folk arrow (18-19) vs papers recording fever and death at sea (20-22, documented);
+Tilka's name is not in the records (12); re-hooks = lines 6, 10, 12, 17, 25."""
 from tilka import LINES as _HI
 LANG, PICS = 'en', 'tilka'
 EP, TITLE, NEXT = 'Unsung Warriors', 'Tilka Manjhi', 'For the next story: Follow'
@@ -6,16 +9,18 @@ HOOK = 'An arrow or a fever?\\NTwo stories'
 CTA = 'Follow for the next story'
 ASK = 'Records or memory: which do you trust?|Tell us in the comments'
 CARDS = {}
+KEYS = {'arrow', 'fever', 'taxes', 'famine', 'friendship', 'legend', 'papers', 'treasure', 'hanged', 'proof'}
+TITLES = [('friendship', 'Not a sword: friendship', 'slide'), ('splits', 'Two stories', 'punch'), ('poisoned', 'A poisoned arrow?', 'punch'), ('month', 'The papers say: fever', 'slide')]
 TARGET = 130
 TEXT = [
  "An arrow, or a fever? One British officer's death has two stories.",
- 'Eighteenth century Bihar. South of the Ganges, the green Rajmahal hills.',
+ 'Eighteenth century Bihar, the green Rajmahal hills. At stake, the freedom of these hills.',
  'Here lived the Paharia people. Forests, bows, and their own freedom.',
  'In seventeen sixty five, the East India Company took the taxes of Bengal and Bihar.',
  'In seventeen seventy, a terrible famine struck. The taxes never stopped.',
  'Between hills and plains, raids kept growing. The Company was worried.',
- 'Then a young collector came to Bhagalpur. Augustus Cleveland.',
- 'Only about twenty five, he chose friendship over fighting.',
+ 'Then a young collector came to Bhagalpur, Augustus Cleveland. Would troops now march into the hills?',
+ 'No. Only about twenty five, he chose friendship over the sword.',
  'Hill chiefs got money, no taxes, and their own assembly.',
  'Young hill men became a corps of archers, later the Bhagalpur Hill Rangers.',
  'Many chiefs agreed. But the folk story says one young man refused.',
@@ -33,7 +38,7 @@ TEXT = [
  'On January thirteenth, seventeen eighty four, he died aboard the ship Atlas, aged twenty nine.',
  'His grave is in Calcutta. Bhagalpur has a monument to him.',
  'So which is true? Arrow, fever, or both? No one knows for sure.',
- 'The folk story goes on. Tilka kept fighting from the forests.',
+ 'And what became of Tilka? The legend says he kept fighting from the forests.',
  'Company troops surrounded the forest and cut off food.',
  'The story says one of his own gave him away. Tilka was captured.',
  'It is said he was tied behind horses and brought to Bhagalpur.',

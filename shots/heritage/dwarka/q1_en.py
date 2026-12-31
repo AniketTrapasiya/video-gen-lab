@@ -1,4 +1,5 @@
-"""English version of kuyili/q1.py: same pictures, English narration (Katha verse 06)."""
+"""English version of kuyili/q1.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = a queen's lost husband and kingdom (line 1); question = who was this girl, what is her plan (1, 18); head fake = the army reaches the fort, but the armoury stands in the way (15); re-hooks = lines 1, 7, 11, 15."""
 import importlib.util, pathlib, sys
 _d = pathlib.Path(__file__).resolve().parent.parent / 'kuyili'; sys.path.insert(0, str(_d))
 _s = importlib.util.spec_from_file_location('_hi_q1', _d / 'q1.py'); _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m); _HI = _m.LINES
@@ -8,6 +9,8 @@ HOOK = 'One girl\\NBecame a torch'
 CTA = 'What happened next? Follow'
 ASK = "What was Kuyili's plan?|Tell us in the comments"
 CARDS = {}
+KEYS = {'oath', 'knife', 'torch', 'armoury', 'silent', 'forests', 'Udaiyal', 'Kuyili', 'life', 'problem', 'queen'}
+TITLES = [('silent', 'She stayed silent', 'slide'), ('oath', "The queen's oath", 'slide'), ('problem', 'One problem', 'punch')]
 TARGET = 92
 TEXT = [
  "Seventeen eighty. A girl blew up a whole British armoury... by turning herself into a living torch.",
@@ -36,3 +39,4 @@ for _i, _j in CUT.items():
 _HI = [tuple(h) for _i, h in enumerate(_L) if _i not in CUT]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI)]
+LINES.insert(1, ('A queen had lost her husband and her kingdom. And that armoury stood in her way. So who was this girl?', [(LINES[4][1][0][0], ''), (LINES[13][1][0][0], '')], 'tense', True))

@@ -1,11 +1,15 @@
-"""English version of adalaj.py: same pictures, English narration (Katha verse 06)."""
-from adalaj import LINES as _HI
+"""English version of adalaj.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the queen's life once the well is finished (line 1, legend); question = who built it, and why would she do that (0, 1); head fake = the inscription names the queen and has no battle, proposal or death (16, 18, real); re-hooks = lines 1, 8, 11, 18."""
+import os, runpy
+_HI = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'old-scripts', 'adalaj-before-loop.py'))['LINES']   # 30 Dec: the Hindi story gained a line; the English text matches the line list before it
 LANG, PICS = 'en', 'adalaj'
 EP, TITLE, NEXT = 'Full Story', 'Adalaj Stepwell', 'Next story: The Curse of Dwarka'
 HOOK = 'Five floors\\NUnder the ground'
 CTA = 'Follow for the next story'
 ASK = 'Do you trust the folk tale?|Tell us in the comments'
 CARDS = {}
+KEYS = {'inscription', 'stone', 'queen', 'unfinished', 'answer', 'Legend', 'Sultan', 'killed', 'condition'}
+TITLES = [('killed', 'Left unfinished', 'punch'), ('condition', "The queen's condition", 'slide'), ('answer', 'The answer is on the wall', 'slide'), ('built', 'Built by the queen', 'punch')]
 TARGET = 105
 TEXT = [
  'This five storey building was built under the ground. Who built it, a sultan, or a queen?',
@@ -36,3 +40,4 @@ TEXT = [
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI)]
+LINES.insert(1, ('Legend says that on the day it was finished, a queen gave her life. Why would she do that?', [(LINES[7][1][0][0], ''), (LINES[8][1][0][0], '')], 'tense', True))

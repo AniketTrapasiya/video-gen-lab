@@ -53,3 +53,32 @@ Scripts: `tools/yt/analytics-deep.mjs`, `tools/yt/niche-winners.mjs`.
 - **Captions**: at most 30 characters per line and 2 lines; change at phrase ends; within 2 frames of the voice.
 - **Audio**: voice about -12 to -14 dB, music about -22 to -26 dB under it; master -14 LUFS, -1 dBTP peak.
 - **Sample first**: render 10-15 s (hook + one middle scene) and check it before the full render.
+
+## Story loop (user, 30 Dec 2026)
+
+The rules above win the opening. These four steps keep people to the end. Every new Hindi and
+English story script follows them; check them on the script, before any picture or voice is made.
+
+1. **Stakes.** Within the first 10 seconds or so the viewer knows who to root for, what they can
+   lose, and the time limit. It need not be life or death, but it must matter to the viewer.
+2. **Big question.** Give just enough for one clear question ("will they reach the fort in
+   time?"). Do not answer it early.
+3. **Head fake.** Lead the viewer to expect A, then show B. At least one per film.
+4. **Re-hook.** When a question is answered, open the next one in the same line or the next.
+   No stretch of the film is without an open question until the ending.
+
+Also useful: plant a detail early and bring it back later.
+
+- **True stories:** the head fake must be a real turn in the history. Never invent or bend a fact
+  to get one; if there is none, order the true facts so the surprise comes late.
+- **No bait:** no "comment WORD to get…", and no promise the film does not keep. End with the
+  usual story question.
+
+Example, Pavan Khind. Stakes: Shivaji Maharaj must reach Vishalgad before the enemy catches him.
+Question: can a few hundred men hold back an army? Head fake: the enemy catches the palanquin,
+but the man inside is Shiva Kashid. Re-hook: now they know, and the chase starts again.
+
+**Script check:** write one line each for stakes, question, head fake and every re-hook with its
+time. If a line is empty, fix the script first.
+
+Source: instagram.com/reel/Dgh0T2_KxNa (many.talks.biz).

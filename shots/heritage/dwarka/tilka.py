@@ -8,10 +8,15 @@ TMBU university history page (renamed 1991). Bengal diwani 1765 and the 1770 fam
 Hedged: the WHOLE Tilka story is told as 'लोककथा / कथा के अनुसार / कहा जाता है'; that he was the Jabra Pahadia of the records ('कुछ लेखक मानते हैं'); the arrow (set against the documented illness at sea, left open);
 the treasury and the sharing; the betrayal, the horses and the banyan tree; 'first adivasi fighter' given as what some say, with historians asking for proof.
 Left out because disputed or unverifiable: birth date 11 February 1750, birthplace Tilakpur, father Sundara Murmu, palm tree or banyan for the ambush, the date of the hanging (1784 or 13 January 1785),
-the 'Mukti Dal', the sal-leaf messages, Eyre Coote leading the attack, the informant's reward, the ten thousand Santals, the Tilapore forest, any words or quotes of Tilka, the claim that the figure was invented in 1970."""
+the 'Mukti Dal', the sal-leaf messages, Eyre Coote leading the attack, the informant's reward, the ten thousand Santals, the Tilapore forest, any words or quotes of Tilka, the claim that the figure was invented in 1970.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the freedom of the hills (line 1) under a Company that took taxes even in the famine (3-4); in the folk story, the archer's life (paid at 27-29); question = arrow or fever, how did the collector die (line 0),
+never settled (24); head fake = a young collector arrives, will troops climb the hills? No, he chooses friendship, pensions and an archer corps (6-9, documented); second = the folk arrow (18-19) vs the British
+papers, which record a month of fever and death at sea (20-22, documented); third = Tilka's name is not in the records at all (12); re-hooks = lines 6, 10, 12, 17, 25."""
 EP, TITLE, NEXT = 'अनसुने योद्धा', 'तिलका माँझी', 'अगली कहानी के लिए: फ़ॉलो करें'
 HOOK = 'एक तीर या बुखार?\\Nदो कहानियाँ'
 CARDS = {}
+KEYS = {'तीर', 'बुखार', 'लगान', 'अकाल', 'दोस्ती', 'लोककथा', 'काग़ज़ों', 'ख़ज़ाना', 'फाँसी', 'सबूत'}
+TITLES = [('दोस्ती', 'तलवार नहीं, दोस्ती', 'slide'), ('बँट', 'दो कहानियाँ', 'punch'), ('ज़हर', 'ज़हरीला तीर?', 'punch'), ('बुखार', 'काग़ज़ों में: बुखार', 'slide')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'काग़ज़ या लोगों की याद, आप किसे मानेंगे?|कमेंट में बताइए'
 TARGET = 130
@@ -57,19 +62,19 @@ P = {
 }
 LINES = [
  ("एक तीर, या एक बुखार? एक अंग्रेज़ अफ़सर की मौत की, दो कहानियाँ हैं।", [('hook', 'glow'), ('cabin', 'flash'), ('hook@.5,.36+', 'glow')], 'hook', True),
- ("अठारहवीं सदी का बिहार। गंगा के दक्षिण में, राजमहल की हरी पहाड़ियाँ।", [('hills', ''), ('hills+', ''), ('village', '')], 'history', False),
+ ("अठारहवीं सदी का बिहार, राजमहल की हरी पहाड़ियाँ। दाँव पर थी, इन पहाड़ों की आज़ादी।", [('hills', ''), ('hills+', ''), ('village', '')], 'history', False),
  ("इन पहाड़ों में, पहाड़िया लोग रहते थे। जंगल, तीर कमान, और अपनी आज़ादी।", [('hillmen', ''), ('village+', ''), ('hillmen+', 'glow')], 'history', False),
  ("सत्रह सौ पैंसठ में, बंगाल और बिहार का लगान वसूलने का हक़, ईस्ट इंडिया कंपनी को मिल गया।", [('ledger', ''), ('ledger+', ''), ('hills@.5,.6+', '')], 'history', False),
  ("सत्रह सौ सत्तर में, भयानक अकाल पड़ा। पर कंपनी का लगान नहीं रुका।", [('famine', 'hush'), ('famine+', ''), ('ledger@.4,.5+', '')], 'sad', True),
  ("पहाड़ और मैदान के बीच, झगड़े और हमले बढ़ते गए। कंपनी परेशान थी।", [('raid', 'dust'), ('raid+', 'speed')], 'tense', False),
- ("फिर भागलपुर में आया, एक जवान अंग्रेज़ कलेक्टर। नाम, ऑगस्टस क्लीवलैंड।", [('clev', 'flash'), ('clev@.5,.3+', '')], 'threat', True),
- ("उम्र, बस पच्चीस के आसपास। उसने लड़ने के बजाय, दोस्ती का रास्ता चुना।", [('clev+', ''), ('assembly', 'glow')], 'warm', False),
+ ("फिर भागलपुर में आया, एक जवान अंग्रेज़ कलेक्टर, ऑगस्टस क्लीवलैंड। तो क्या अब, पहाड़ों पर फ़ौज चढ़ेगी?", [('clev', 'flash'), ('clev@.5,.3+', '')], 'threat', True),
+ ("नहीं। उम्र बस पच्चीस के आसपास, पर उसने तलवार के बजाय, दोस्ती का रास्ता चुना।", [('clev+', ''), ('assembly', 'glow')], 'warm', False),
  ("पहाड़ी सरदारों को हर साल पैसा, लगान से छूट, और पहाड़ों में अपनी सभा।", [('coins', 'glow'), ('assembly+', ''), ('coins+', '')], 'warm', False),
  ("पहाड़ी नौजवानों से, तीरंदाज़ों की एक पलटन बनी। आगे चलकर, भागलपुर हिल रेंजर्स।", [('rangers', 'dust'), ('rangers+', '')], 'warm', False),
  ("बहुत से सरदार मान गए। पर लोककथा कहती है, एक नौजवान नहीं माना।", [('assembly@.5,.4+', ''), ('tilka', 'flash'), ('tilka@.5,.25+', '')], 'rise', True),
  ("उसका नाम था, तिलका माँझी। कोई उन्हें संथाल बताता है, कोई पहाड़िया।", [('tilka+', 'glow'), ('hook', '')], 'rise', False),
  ("उस दौर के अंग्रेज़ी काग़ज़ों में, ये नाम नहीं मिलता। कुछ लेखक मानते हैं, वहाँ लिखा जाबरा पहाड़िया, यही थे।", [('records', ''), ('records+', 'hush'), ('tilka@.5,.3+', '')], 'mystery', True),
- ("इसलिए उनकी कहानी, ज़्यादातर लोगों की यादों, गीतों, और बाद की किताबों से आई है।", [('fire', 'glow'), ('fire+', '')], 'mystery', False),
+ ("इसलिए उनकी कहानी, लोगों की यादों, गीतों, और बाद की किताबों से आई है।", [('fire', 'glow'), ('fire+', '')], 'mystery', False),
  ("कथा के अनुसार, तिलका को ये तरीक़ा, लोगों को बाँटने वाला लगा। कुछ सरदारों को पैसा, बाकी को कुछ नहीं।", [('coins@.5,.5+', ''), ('refuse', ''), ('refuse+', '')], 'tense', False),
  ("वो मानते थे, ये ज़मीन और जंगल, पहाड़ के लोगों के हैं, किसी कंपनी के नहीं।", [('forest', 'glow'), ('forest+', ''), ('tilka+', '')], 'rise', False),
  ("लोककथा कहती है, उन्होंने कंपनी का ख़ज़ाना लूटा, और भूखे लोगों में बाँट दिया।", [('chest', 'flash'), ('share', 'glow'), ('share+', '')], 'rise', True),
@@ -77,11 +82,11 @@ LINES = [
  ("पहली कहानी, लोगों की। तिलका एक ऊँचे पेड़ पर छिपे थे। नीचे से, क्लीवलैंड गुज़रा।", [('hook@.5,.3+', ''), ('ambush', ''), ('ambush+', '')], 'tense', False),
  ("एक ज़हर बुझा तीर चला। और अंग्रेज़ कलेक्टर, घायल हो गया।", [('arrow', 'speed'), ('hook', 'flash')], 'threat', True),
  ("अब दूसरी कहानी, अंग्रेज़ी काग़ज़ों की। उनमें, कोई तीर नहीं लिखा।", [('records@.5,.5+', 'hush'), ('split@.5,.4+', '')], 'mystery', False),
- ("उनमें लिखा है, क्लीवलैंड करीब एक महीना बुखार में रहा, और सेहत के लिए, जहाज़ से समुद्र के रास्ते निकला।", [('cabin', ''), ('ship', ''), ('cabin+', '')], 'sad', False),
- ("तेरह जनवरी सत्रह सौ चौरासी को, एटलस नाम के जहाज़ पर, उसकी मौत हो गई। उम्र, सिर्फ़ उनतीस।", [('ship+', 'hush'), ('cabin@.5,.4+', ''), ('ship@.5,.6+', '')], 'sad', False),
+ ("उनमें लिखा है, क्लीवलैंड करीब एक महीना बुखार में रहा, और सेहत के लिए, जहाज़ से निकला।", [('cabin', ''), ('ship', ''), ('cabin+', '')], 'sad', False),
+ ("तेरह जनवरी सत्रह सौ चौरासी को, एटलस जहाज़ पर, उसकी मौत हो गई। उम्र, सिर्फ़ उनतीस।", [('ship+', 'hush'), ('cabin@.5,.4+', ''), ('ship@.5,.6+', '')], 'sad', False),
  ("कलकत्ता में उसकी क़ब्र है। और भागलपुर में, उसकी याद में एक स्मारक।", [('grave', ''), ('grave+', '')], 'sad', False),
  ("तो सच क्या है? तीर, या बुखार? या तीर का घाव, और फिर बुखार? पक्का, कोई नहीं जानता।", [('split', 'flash'), ('arrow', ''), ('split+', 'hush')], 'mystery', True),
- ("लोककथा आगे चलती है। तिलका, पहाड़ों और जंगलों में छिपकर, लड़ते रहे।", [('jungle', 'speed'), ('jungle+', ''), ('forest@.5,.5+', '')], 'rise', False),
+ ("और तिलका का क्या हुआ? लोककथा कहती है, वो जंगलों में छिपकर, लड़ते रहे।", [('jungle', 'speed'), ('jungle+', ''), ('forest@.5,.5+', '')], 'rise', False),
  ("कंपनी की फ़ौज ने, जंगल को घेर लिया। खाने का रास्ता काट दिया गया।", [('siege', 'dust'), ('siege+', '')], 'threat', False),
  ("कथा के अनुसार, अपने ही किसी आदमी ने भेद दे दिया। और तिलका पकड़े गए।", [('betray', ''), ('betray+', 'hush')], 'night', True),
  ("कहा जाता है, उन्हें घोड़ों के पीछे बाँधकर, भागलपुर लाया गया।", [('rope', 'hush'), ('rope+', '')], 'sad', False),

@@ -2,13 +2,16 @@
 Facts: unfinished canal; 1942-1953 Hooker Chemical buried ~21,800 tons of chemical waste in it, capped with clay; 1953 sold to the school board for $1 with a deed warning about the chemicals;
 99th Street School opened 1955, homes built around; 1970s heavy rain/snow, barrels and chemicals surfaced, sludge in basements, children burned playing; Lois Gibbs (son sick) organised the homeowners;
 reported miscarriages and birth defects; Aug 1978 President Carter declared a federal health emergency, the first for a man-made disaster; hundreds then 800+ families relocated;
-led to the Superfund law (1980); 1995 Occidental (Hooker's owner) agreed to pay $129 million. Respectful pictures, no injured children shown."""
+led to the Superfund law (1980); 1995 Occidental (Hooker's owner) agreed to pay $129 million. Respectful pictures, no injured children shown.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = children and 800+ families (lines 0, 1); question = who knew, and who will make them listen (1); head fake = a new school and quiet green streets (7); re-hooks = lines 1, 8, 11."""
 LANG = 'en'
 STYLE = ("masterpiece, best quality, score_7, safe, anime screencap, sharp lineart, clean cel shading, cinematic lighting, "
          "dramatic shadows, detailed background, 1970s america, single image, no text, no letters, no writing, no logo")
 EP, TITLE, NEXT = 'Love Canal', 'Poison Stories', 'More true stories soon'
 HOOK = 'A school built\\Non a toxic dump'
 CARDS = {}
+KEYS = {'chemical', 'toxic', 'sick', 'warned', 'dollar', 'poison', 'burns', 'emergency', 'million'}
+TITLES = [('dollar', 'For just $1', 'punch'), ('warned', 'The deed warned them', 'punch'), ('mother', 'One mother stood up', 'slide'), ('declared', 'Emergency declared', 'punch')]
 CTA = 'Follow for more true stories'
 ASK = 'Would you send your kids to that school?|Tell us in the comments'
 MUSIC = 3     # score palette (../score.py), set so neighbours in the release order sound different
@@ -33,13 +36,14 @@ P = {
 }
 LINES = [
  ('In the nineteen fifties, an American town built a school on top of twenty thousand tons of buried chemical waste. Then the children got sick.', [('hook', 'flash'), ('hook+', '')], 'hook', True),
+ ('There was a warning. So why did nobody stop it? And who finally made them listen?', [('school', ''), ('mom', '')], 'tense', True),
  ('In the forties, a chemical company turned an old canal near Niagara Falls into a dump.', [('dump', ''), ('dump+', '')], 'tense', False),
  ('For eleven years, it buried barrels of toxic waste there. Around twenty one thousand tons.', [('dump@.3', 'shake')], 'threat', True),
  ('Then it covered the pit with clay.', [('clay', '')], 'tense', False),
  ('The town was growing, and needed a school. So the company sold the land to the school board. For one dollar.', [('deal', ''), ('deal+', '')], 'tense', True),
  ('The deed even warned there were chemicals underground. The school was built anyway.', [('school', ''), ('school+', '')], 'tense', False),
- ('Then came hundreds of homes. Young families, who had no idea what was under their lawns.', [('street@.4', ''), ('street+', '')], 'mystery', False),
- ('In the nineteen seventies, heavy rain and snow pushed the buried barrels up to the surface.', [('rain', 'shake')], 'threat', True),
+ ('Then came hundreds of homes. Young families, who had no idea what was under their lawns. For years, it looked like a perfect place to grow up.', [('street@.4', ''), ('street+', '')], 'mystery', False),
+ ('Then the ground gave its secret back. In the nineteen seventies, heavy rain and snow pushed the buried barrels up to the surface.', [('rain', 'shake')], 'threat', True),
  ('Black sludge seeped into basements. A chemical smell hung in the air.', [('basement', ''), ('basement+', '')], 'threat', False),
  ('Children playing outside came home with burns. Families reported miscarriages, and birth defects.', [('puddle', '')], 'sad', False),
  ('One mother, whose son kept getting sick, started knocking on every door. Her name was Lois Gibbs.', [('mom', ''), ('mom+', '')], 'tense', False),

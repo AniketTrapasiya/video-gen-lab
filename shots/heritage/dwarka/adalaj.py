@@ -1,10 +1,14 @@
 """अडालज की वाव (रूडाबाई नी वाव), गांधीनगर, गुजरात. Same LINES/P format as d1.py.
 Sources: the well's Sanskrit inscription (Burgess and Cousens 1897; K. H. Dhruva in Commissariat, A History of Gujarat, 1938), Burgess 1874 and 1905, Forbes's Ras Mala 1856, Bombay Gazetteer 1879, Gujarat Tourism, IANS.
 Hedged with 'कहते हैं' / 'लोककथा के अनुसार': Veer Singh began the well; the battle with the sultan's army and his death; the sultan's marriage proposal; the queen's condition; her death in the well; the six graves said to be the masons'.
-Left out because disputed: the 1498 date and any start-of-building date, the overseer's name (Maham or Marana), the purpose clause (for all / for her husband), the rupee value of the tankas, the meaning of 'Begada', exact storey, pillar and degree figures, the missing dome, the killing of the masons, the queen's spirit."""
+Left out because disputed: the 1498 date and any start-of-building date, the overseer's name (Maham or Marana), the purpose clause (for all / for her husband), the rupee value of the tankas, the meaning of 'Begada', exact storey, pillar and degree figures, the missing dome, the killing of the masons, the queen's spirit.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the queen's life once the well is finished (line 1, legend); question = who built it, sultan or queen (line 0);
+head fake = the inscription names the queen and has no battle, proposal or death (lines 15, 17, real); re-hooks = lines 6, 8, 11, 17."""
 EP, TITLE, NEXT = 'पूरी कहानी', 'अडालज की वाव', 'अगली कहानी: द्वारका का श्राप'
 HOOK = 'पाँच मंज़िलें\\Nज़मीन के नीचे'
 CARDS = {}
+KEYS = {'सुल्तान', 'रानी', 'जान', 'दाँव', 'शर्त', 'अधूरा', 'लेख', 'जवाब', 'लोककथा'}
+TITLES = [('मारे', 'वाव अधूरी', 'punch'), ('शर्त', 'रानी की शर्त', 'slide'), ('जवाब', 'जवाब दीवार पर', 'slide'), ('बनवाई', 'रानी ने बनवाई', 'punch')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'लोककथा सच या शिलालेख?|कमेंट में बताइए'
 TARGET = 105
@@ -46,13 +50,14 @@ P = {
 }
 LINES = [
  ("ये पाँच मंज़िला इमारत, ज़मीन के नीचे बनी है। इसे किसने बनवाया, सुल्तान ने, या रानी ने?", [('hook', 'glow'), ('down', ''), ('hook@.5,.25+', 'glow')], 'hook', True),
+ ("लोककथा में, इसी वाव के लिए, एक रानी की जान दाँव पर थी। वाव पूरी होते ही, उसे सुल्तान से शादी करनी थी।", [('cond@.5,.25+', 'flash'), ('ask+', ''), ('cond', '')], 'tense', True),
  ("ये है गांधीनगर के पास, अडालज की वाव। अहमदाबाद से करीब अठारह किलोमीटर उत्तर।", [('plain', 'dust'), ('plain+', 'dust')], 'mystery', False),
  ("वाव, यानी सीढ़ियों वाला कुआँ। सूखे गुजरात में, यहीं पीने का पानी मिलता था, और मुसाफ़िरों को छाँव।", [('water', ''), ('down+', ''), ('rest', '')], 'mystery', False),
  ("साल था चौदह सौ निन्यानवे, सुल्तान महमूद बेगड़ा का राज। दंडाही के सरदार थे वीर सिंह वाघेला, और रानी रूडाबाई।", [('sultan', 'glow'), ('veer', ''), ('veer+', '')], 'history', False),
  ("लोककथा के अनुसार, वीर सिंह ने प्यासी प्रजा के लिए, ये वाव शुरू करवाई।", [('dig', 'dust'), ('dig+', 'dust')], 'warm', False),
- ("कहते हैं, काम अधूरा था, तभी सुल्तान की फ़ौज से लड़ते हुए, वीर सिंह मारे गए।", [('battle', 'flash'), ('battle+', 'dust')], 'threat', True),
+ ("कहते हैं, काम अधूरा था, तभी सुल्तान की फ़ौज से लड़ते हुए, वीर सिंह मारे गए। अब वाव का क्या होगा?", [('battle', 'flash'), ('battle+', 'dust'), ('dig@.5,.4+', 'hush')], 'threat', True),
  ("कहते हैं, फिर सुल्तान ने रानी को, शादी का प्रस्ताव दिया।", [('ask', ''), ('ask+', '')], 'tense', False),
- ("रानी ने शर्त रखी, पहले मेरे पति की वाव पूरी करवाइए।", [('cond', ''), ('cond@.5,.25+', '')], 'tense', False),
+ ("रानी ने शर्त रखी, पहले मेरे पति की वाव पूरी करवाइए। पर रानी के मन में कुछ और था।", [('cond', ''), ('cond@.5,.25+', '')], 'tense', False),
  ("कहते हैं, वाव पूरी हुई, और रानी ने उसी के पानी में, जान दे दी।", [('built', ''), ('still', 'hush')], 'sad', True),
  ("ये भी कहते हैं, पास की छह कब्रें, वाव के कारीगरों की हैं।", [('graves', 'hush'), ('graves+', '')], 'sad', False),
  ("पर क्या सच में ऐसा हुआ? जवाब, इसी वाव की दीवार पर है।", [('slab', 'flash'), ('slab+', 'glow')], 'mystery', True),
@@ -61,7 +66,7 @@ LINES = [
  ("बुधवार, सोलह जनवरी चौदह सौ निन्यानवे। आज इसी तिथि को, वसंत पंचमी मनाते हैं।", [('queen', 'sparkle'), ('queen@.5,.3+', '')], 'mystery', False),
  ("लेख कहता है, ये वाव रानी रूडाबाई ने बनवाई, वीर सिंह की पत्नी ने।", [('hook+', 'flash'), ('built+', 'glow')], 'rise', True),
  ("खर्च, पाँच लाख एक सौ ग्यारह टंके, शाही ख़ज़ाने से। और समय, बादशाह महमूद का विजयी राज।", [('coins', 'sparkle'), ('coins+', 'sparkle'), ('beard+', '')], 'rise', False),
- ("लेख में न लड़ाई है, न शादी की बात, न शर्त, न रानी की मौत।", [('battle@.5,.4+', 'hush'), ('still+', 'hush')], 'rise', True),
+ ("लेख में न लड़ाई है, न शादी की बात, न शर्त, न रानी की मौत। तो ये दीवारें और क्या बताती हैं?", [('battle@.5,.4+', 'hush'), ('still+', 'hush'), ('built@.5,.4+', 'glow')], 'rise', True),
  ("वाव करीब पचहत्तर मीटर लंबी है, बलुआ पत्थर की, सिर्फ़ खंभों और बीमों पर टिकी।", [('built@.5,.35', 'zoom'), ('down@.5,.4+', '')], 'history', True),
  ("तीन तरफ़ से सीढ़ियाँ, एक चबूतरे पर मिलती हैं। ऊपर आठ खंभों के बीच, खुला आसमान।", [('landing', ''), ('landing+', 'glow')], 'history', False),
  ("आख़िर में आठ कोनों वाला कुआँ है, तल तक करीब सोलह मीटर गहरा।", [('shaft', ''), ('shaft@.5,.6+', '')], 'history', False),

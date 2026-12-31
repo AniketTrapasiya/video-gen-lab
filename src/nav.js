@@ -5,12 +5,13 @@ const LINKS = [
   { href: '/manga.html', label: 'Manga Studio', icon: '📖' },
   { href: '/src/library/library.html', label: 'Video Library', icon: '🎞️' },
   { href: '/src/publish/publish.html', label: 'Publish', icon: '🚀' },
+  { href: '/src/song/song.html', label: 'Song preview', icon: '🎵' },
   { href: '/src/channel/channel.html', label: 'Channel', icon: '📊' },
   { href: '/src/schedule/schedule.html', label: 'Schedule', icon: '🗓️' },
 ];
 const EXTRA = [{ href: '/shots/rank-zero/audition.html', label: 'Voice auditions' }];
 // Screens that not every copy of the project includes: their link is removed when the page is absent.
-const OPTIONAL = new Set(['/manga.html', '/src/schedule/schedule.html', ...EXTRA.map((e) => e.href)]);
+const OPTIONAL = new Set(['/manga.html', '/src/song/song.html', '/src/schedule/schedule.html', ...EXTRA.map((e) => e.href)]);
 const HEIGHT = 44;
 
 const here = location.pathname === '/index.html' ? '/' : location.pathname;

@@ -1,11 +1,15 @@
-"""English version of lepakshi2.py: same pictures, English narration (Katha verse 06)."""
-from lepakshi2 import LINES as _HI
+"""English version of lepakshi2.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the builder's sight against a king's gold (line 1, legend); question = whose eyes, and is it true (0, 1); head fake = no inscription mentions a punishment (19, real); re-hooks = lines 1, 7, 15, 22."""
+import os, runpy
+_HI = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'old-scripts', 'lepakshi2-before-loop.py'))['LINES']   # 30 Dec: the Hindi story gained a line; the English text matches the line list before it
 LANG, PICS = 'en', 'lepakshi2'
 EP, TITLE, NEXT = 'Story 2', 'Secrets of Lepakshi', 'Next story: The Adalaj Stepwell'
 HOOK = 'Whose eyes are\\Non this wall?'
 CTA = 'Follow for the next story'
 ASK = 'Were those really his eyes?|Tell us in the comments'
 CARDS = {}
+KEYS = {'stones', 'punishment', 'tale', 'roof', 'blind', 'treasury', 'crying', 'eyes', 'Virupanna'}
+TITLES = [('empty', 'The treasury was empty', 'punch'), ('stones', 'What the stones say', 'slide'), ('history', 'Made up?', 'punch')]
 TARGET = 105
 TEXT = [
  "This wall has two red marks. It is said they are someone's eyes. Whose?",
@@ -37,3 +41,4 @@ TEXT = [
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI)]
+LINES.insert(1, ("The story says the man who built this temple lost them over a king's gold. But is it even true?", [(LINES[6][1][0][0], ''), (LINES[4][1][0][0], '')], 'tense', True))

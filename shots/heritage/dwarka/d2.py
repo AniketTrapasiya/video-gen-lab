@@ -5,11 +5,15 @@ Told as scripture ('कथा के अनुसार', 'भागवत प�
 The powder growing into reeds and the piece swallowed by a fish come from the Bhagavata and Vishnu Purana; the Mausala Parva only says the powder was thrown into the sea.
 Left out because the texts differ or it is not needed: where the prank happened (Dwarka in the Mahabharata, Pindaraka in the Puranas), who told the king, Krishna himself taking up the grass,
 the deaths of Satyaki, Kritavarma and Pradyumna by name, the death penalty for making wine, any number of dead or calendar date, 'no one survived' (women, children, old people and Vajra did),
-Balarama's and Krishna's departure and the sinking (d8, d3)."""
+Balarama's and Krishna's departure and the sinking (d8, d3).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = Krishna's whole clan, 36 years (line 5); question = will the curse come true (lines 0, 6); head fake = the iron is ground up, danger seems over (17);
+re-hooks = lines 6, 11, 17, 19, 26."""
 from cast_d import KRISHNA, DWARKA
 EP, TITLE, NEXT = 'कहानी 4', 'द्वारका के रहस्य', 'अगली कहानी: झलकारी बाई'
 HOOK = 'एक माँ का श्राप\\Nकृष्ण को'
 CARDS = {}
+KEYS = {'श्राप', 'छत्तीसवें', 'छत्तीसवाँ', 'छत्तीस', 'मूसल', 'घमंड', 'ख़तरा', 'घास', 'लोहे', 'मछली'}
+TITLES = [('छत्तीसवें', '36 साल बाद', 'punch'), ('मूसल', 'लोहे का मूसल', 'punch'), ('ख़तरा', 'ख़तरा टल गया?', 'slide'), ('छत्तीसवाँ', '36वाँ साल', 'punch')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'कृष्ण ने श्राप क्यों माना?|कमेंट में बताइए'
 MUSIC = 4     # score palette (../score.py), set so neighbours in the release order sound different
@@ -53,7 +57,7 @@ LINES = [
  ("उनके सामने खड़े थे श्रीकृष्ण, द्वारका के स्वामी, जो पांडवों के साथ थे।", [('krishna', ''), ('krishna+', '')], 'tense', False),
  ("गांधारी ने पूछा, आप ये युद्ध रोक सकते थे। फिर रोका क्यों नहीं?", [('ask', ''), ('ask+', '')], 'tense', False),
  ("और श्राप दिया, आज से छत्तीसवें साल, आपका कुल भी, आपस में लड़कर मिट जाएगा।", [('curse', 'flash'), ('curse+', 'flash'), ('hook+', '')], 'threat', True),
- ("श्रीकृष्ण हल्का सा मुस्कुराए। बोले, मेरा कुल आपस में ही लड़कर मिटेगा।", [('smile', 'glow'), ('smile+', 'glow'), ('krishna@.5,.25', '')], 'mystery', False),
+ ("श्रीकृष्ण हल्का सा मुस्कुराए। बोले, मेरा कुल आपस में ही लड़कर मिटेगा। तो क्या ये श्राप टल सकता था?", [('smile', 'glow'), ('smile+', 'glow'), ('krishna@.5,.25', '')], 'mystery', False),
  ("साल बीतते गए। समुद्र किनारे सोने की द्वारका, सुख से भरी थी।", [('city', 'sparkle'), ('city+', '')], 'warm', False),
  ("वहाँ रहता था श्रीकृष्ण का कुल, यादव। पर अब उनमें, घमंड बढ़ने लगा था।", [('city@.5,.6+', ''), ('proud', ''), ('proud+', '')], 'tense', False),
  ("एक दिन, बड़े बड़े ऋषि आए। उनमें थे विश्वामित्र, कण्व और नारद।", [('sages', ''), ('sages+', '')], 'mystery', False),

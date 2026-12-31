@@ -1,4 +1,5 @@
-"""English version of d1.py: same pictures, English narration (Katha verse 06)."""
+"""English version of d1.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = all of Krishna's people (line 1); question = why leave, and what happened to the city (0, 1); head fake = the golden city is safe and rich (14); re-hooks = lines 1, 16, 21. Told as a legend."""
 from d1 import LINES as _HI
 LANG, PICS = 'en', 'd1'
 EP, TITLE, NEXT = 'Story 2', 'Secrets of Dwarka', "Next story: Rukmini's Curse"
@@ -6,6 +7,8 @@ HOOK = 'Golden city\\Nfrom the sea'
 CTA = 'Follow for the next story'
 ASK = 'What would you have done?|Tell us in the comments'
 CARDS = {}
+KEYS = {'gold', 'golden', 'sea', 'seventeen', 'Kalayavana', 'burned', 'ashes', 'end', 'swallowed', 'debated'}
+TITLES = [('seventeen', '17 attacks', 'punch'), ('single', 'In one night', 'slide'), ('look', 'Burned to ashes', 'punch'), ('swallowed', 'The sea took it back', 'punch')]
 TARGET = 105
 TEXT = [
  "The sea pulled back and gave up its land. And on it rose a city of gold. But why?",
@@ -36,3 +39,4 @@ TEXT = [
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI)]
+LINES.insert(1, ('An enemy no warrior could kill was coming for his people. And one day, the sea would want its land back.', [(LINES[3][1][0][0], ''), (LINES[22][1][0][0], '')], 'tense', True))

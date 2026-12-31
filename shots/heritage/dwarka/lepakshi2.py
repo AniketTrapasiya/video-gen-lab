@@ -4,10 +4,14 @@ Hedged with 'कहते हैं' / 'लोककथा के अनुस�
 the stains as his eyes, 'Virupanna is weeping', the blind man wandering, the wedding of Shiva and Parvati on this spot, work stopping after him,
 the village name coming from the eyes.
 Left out because disputed: a building year (only 'the 1530s'), the king's coronation day, the name of the punishing king, Virupanna as 'treasurer' or 'governor',
-any test of the stains, the exact pillar count (only 'about forty'), the 'largest painting' claim, the exact wall."""
+any test of the stains, the exact pillar count (only 'about forty'), the 'largest painting' claim, the exact wall.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = Virupanna's eyes against the king's treasury (line 3, legend); question = whose eyes are these, and is it true (lines 0, 3);
+head fake = the inscriptions never mention a punishment (line 15, real); re-hooks = lines 6, 13, 19, 21."""
 EP, TITLE, NEXT = 'कहानी 2', 'लेपाक्षी के रहस्य', 'अगली कहानी: अडालज की वाव'
 HOOK = 'दीवार पर\\Nकिसकी आँखें?'
 CARDS = {}
+KEYS = {'आँखें', 'ख़ज़ाना', 'विरुपन्ना', 'दाँव', 'हुक्म', 'शिलालेख', 'सज़ा', 'मनगढ़ंत', 'छत', 'राजा'}
+TITLES = [('विरुपन्ना', 'विरुपन्ना', 'slide'), ('खाली', 'ख़ज़ाना खाली', 'punch'), ('पत्थर', 'पत्थर क्या कहते हैं?', 'slide'), ('मनगढ़ंत', 'मनगढ़ंत?', 'punch')]
 TARGET = 105
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'आँखों की कथा सच है या नहीं?|कमेंट में बताइए'
@@ -49,9 +53,10 @@ LINES = [
  ("इस दीवार पर दो लाल निशान हैं। कहते हैं, ये किसी की आँखें हैं। किसकी?", [('hook', 'glow'), ('marks', ''), ('hook@.5,.3+', 'glow')], 'hook', True),
  ("ये है आंध्र प्रदेश का लेपाक्षी मंदिर। वही, लटकते खंभे वाला।", [('temple', ''), ('temple+', '')], 'history', False),
  ("पेनुकोंडा में, राजा अच्युत देव राय के अधिकारी थे, विरुपन्ना।", [('virup', ''), ('virup@.5,.25+', '')], 'history', False),
+ ("कथा में, इनकी आँखें दाँव पर लगने वाली थीं। राजा के लौटने तक का ही वक़्त था।", [('virup@.5,.3+', ''), ('king', '')], 'tense', True),
  ("पहाड़ी पर शिव मंदिर पहले से था। पंद्रह सौ तीस के दशक में, विरुपन्ना ने उसे विशाल मंदिर बना दिया।", [('shrine', 'glow'), ('build', 'dust'), ('build+', 'dust')], 'history', False),
  ("लोककथा के अनुसार, राजा राजधानी में थे, और विरुपन्ना ने ख़ज़ाना मंदिर में लगाया।", [('coins', 'sparkle'), ('build@.3,.4+', 'dust')], 'tense', True),
- ("कहते हैं, राजा लौटे तो ख़ज़ाना खाली था। तब कल्याण मंडप बन रहा था।", [('empty', ''), ('build@.7,.4+', 'dust')], 'tense', False),
+ ("कहते हैं, राजा लौटे तो ख़ज़ाना खाली था। तब कल्याण मंडप बन रहा था। अब क्या होगा?", [('empty', ''), ('build@.7,.4+', 'dust')], 'tense', False),
  ("कथा में राजा का हुक्म आया, इसकी आँखें निकाल दो।", [('order', 'flash'), ('order@.5,.3+', '')], 'threat', True),
  ("कहते हैं, विरुपन्ना ने ख़ुद, अपनी आँखें दीवार पर दे मारीं।", [('shadow', 'shake'), ('marks+', '')], 'threat', True),
  ("कल्याण मंडप के पास, दो लाल धब्बे आज भी दिखाए जाते हैं। आँखों जितने पास।", [('mandapa@.3,.4+', ''), ('marks@.5,.35+', 'glow')], 'sad', False),
@@ -59,12 +64,12 @@ LINES = [
  ("कहते हैं, अंधे विरुपन्ना अधूरे मंदिर में भटकते रहे।", [('wander', 'hush'), ('wander@.5,.3+', 'hush')], 'sad', False),
  ("कल्याण मंडप के करीब चालीस विशाल खंभे, खुले आसमान के नीचे हैं। छत नहीं।", [('mandapa', ''), ('mandapa+', 'dust')], 'mystery', False),
  ("खंभों पर विष्णु, ब्रह्मा और इंद्र आदमकद बने हैं। शिव पार्वती के विवाह के मेहमान।", [('gods', ''), ('wedding', 'glow')], 'mystery', False),
- ("मान्यता है, विवाह यहीं हुआ। कथा कहती है, विरुपन्ना के बाद काम रुका।", [('wedding+', 'glow'), ('sky', '')], 'mystery', False),
- ("पर पत्थर कुछ और कहते हैं। दीवारों पर, करीब बीस शिलालेख खुदे हैं।", [('inscr@.5,.4+', 'flash'), ('inscr+', '')], 'rise', True),
+ ("मान्यता है, विवाह यहीं हुआ। कथा कहती है, विरुपन्ना के बाद काम रुका। पर क्या ये सच है?", [('wedding+', 'glow'), ('sky', '')], 'mystery', False),
+ ("पर रुकिए, पत्थर कुछ और कहते हैं। दीवारों पर, करीब बीस शिलालेख खुदे हैं।", [('inscr@.5,.4+', 'flash'), ('inscr+', '')], 'rise', True),
  ("पंद्रह सौ इकतीस में, विरुपन्ना के कहने पर, राजा ने चेलविंडला गाँव मंदिर को दिया।", [('grant', ''), ('grant+', '')], 'rise', False),
  ("पंद्रह सौ अड़तीस में विरुपन्ना ने, एक सौ आठ सोने के सिक्कों से आधा गाँव ख़रीदकर, भगवान को चढ़ाया।", [('pay', ''), ('coins+', 'sparkle'), ('village', '')], 'rise', False),
  ("पंद्रह सौ इकतालीस में भी, राजा ने उन्हीं के कहने पर, रथ उत्सव के लिए गाँव दिया।", [('chariot', 'dust'), ('chariot+', 'dust')], 'rise', False),
- ("राजा की मौत से, करीब साल भर पहले। किसी शिलालेख में सज़ा का ज़िक्र नहीं।", [('king+', ''), ('inscr@.3,.6+', '')], 'rise', False),
+ ("राजा की मौत से, करीब साल भर पहले। किसी शिलालेख में सज़ा का ज़िक्र नहीं। तो कथा आई कहाँ से?", [('king+', ''), ('inscr@.3,.6+', '')], 'rise', False),
  ("ये कथा, उन्नीस सौ पाँच की सरकारी किताब में मिलती है। करीब तीन सौ साठ साल बाद।", [('book', ''), ('marks@.5,.4+', ''), ('book+', '')], 'rise', True),
  ("शोध करने वाले दो विद्वान, इसे इतिहास नहीं मानते। एक ने इसे मनगढ़ंत कहा।", [('scholar', ''), ('scholar@.5,.3+', '')], 'rise', False),
  ("तो छत क्यों नहीं? कोई नहीं जानता। एक विद्वान कहते हैं काम छूटा, दूसरे, मंडप बाद में टूटा।", [('sky+', ''), ('mandapa@.5,.3+', ''), ('sky@.5,.7+', 'dust')], 'mystery', True),

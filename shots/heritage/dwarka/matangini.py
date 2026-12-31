@@ -5,10 +5,13 @@ Banglapedia (Sonia Amin); Wikipedia (Matangini Hazra, Tamralipta Jatiya Sarkar);
 Hedged: her words to the soldiers ('साथियों की किताब', indirect speech only); her age ('सत्तर पार', sources say 71, 72 or 73); birth year ('के आसपास'); first statue of a woman in Kolkata after independence ('कहते हैं'); why she held on ('शायद').
 Left out because disputed or unverifiable: the size of her procession (6,000 in many articles, not in the workers' book), 'mostly women', the number of dead that day, the year of her salt arrest (1930 or 1932),
 the number of bullets, 'Vande Mataram' as her last words, the husband's age, the officers' names, a soldier kicking the flag. Two boys killed near her are not told or shown.
-Pictures: the firing and the death are shown only by the flag, the crowd and a lamp; no wound, no fall, no body."""
+Pictures: the firing and the death are shown only by the flag, the crowd and a lamp; no wound, no fall, no body.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = her life against the guns (lines 0, 12); question = why did she not let go of the flag (0, 15, 24); head fake = both arms are hit and the flag still does not fall (17); re-hooks = lines 7, 15, 19."""
 EP, TITLE, NEXT = 'पूरी कहानी', 'मातंगिनी हाज़रा', 'अगली कहानी: हम्पी'
 HOOK = 'सामने बंदूकें\\Nहाथ में झंडा'
 CARDS = {}
+KEYS = {'गोलियाँ', 'जेल', 'नमक', 'मातंगिनी', 'तिरंगा', 'झंडा', 'बंदूकें', 'आगे', 'गोली'}
+TITLES = [('चेचक', 'गांधी बूढ़ी', 'slide'), ('पाँच', '5 जुलूस, 5 दिशाएँ', 'slide'), ('दोनों', 'झंडा नहीं गिरा', 'punch'), ('सरकार', 'अपनी सरकार', 'slide')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'आप होते तो आगे बढ़ते?|कमेंट में बताइए'
 TARGET = 105
@@ -58,7 +61,7 @@ LINES = [
  ("तब ख़ुद नमक बनाना भी, जुर्म था। मातंगिनी ने, आलिनान गाँव में नमक बनाया।", [('salt', 'glow'), ('salt+', '')], 'rise', False),
  ("पुलिस ने पकड़ा, दूर तक पैदल चलाया, फिर छोड़ दिया।", [('road', 'dust'), ('road+', '')], 'tense', False),
  ("फिर उन्होंने गवर्नर के सामने नारा लगाया, वापस जाओ। सज़ा मिली, छह महीने की जेल।", [('slogan', 'flash'), ('jail', 'hush')], 'tense', True),
- ("लौटकर वो चरखा चलातीं, और चेचक के मरीज़ों की सेवा करतीं। लोग कहने लगे, गांधी बूढ़ी।", [('charkha', 'glow'), ('nurse', ''), ('charkha@.5,.3+', 'glow')], 'warm', False),
+ ("लौटकर वो चरखा चलातीं, और चेचक के मरीज़ों की सेवा करतीं। लोग कहने लगे, गांधी बूढ़ी। पर असली इम्तिहान, अभी बाक़ी था।", [('charkha', 'glow'), ('nurse', ''), ('charkha@.5,.3+', 'glow')], 'warm', False),
  ("अगस्त उन्नीस सौ बयालीस। भारत छोड़ो आंदोलन शुरू हुआ, और बड़े नेता जेल भेज दिए गए।", [('quit', 'flash'), ('quit+', ''), ('jail+', '')], 'threat', True),
  ("तमलुक के लोगों ने तय किया, उनतीस सितंबर को, थाने और दफ़्तरों पर तिरंगा फहराएँगे।", [('plan', 'glow'), ('plan+', '')], 'night', False),
  ("एक रात पहले, सड़कों पर पेड़ गिराए गए, तार काटे गए, ताकि फ़ौज न पहुँच सके।", [('trees', ''), ('trees+', 'dust')], 'night', False),

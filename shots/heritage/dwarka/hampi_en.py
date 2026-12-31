@@ -1,4 +1,5 @@
-"""English version of hampi.py: same pictures, English narration (Katha verse 06)."""
+"""English version of hampi.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = one of the richest cities of its time (lines 1, 3); question = why did it empty and never rise again (0, 1); head fake = old books say all was destroyed, new research says otherwise (19, 20, real); re-hooks = lines 1, 12, 15, 19."""
 from hampi import LINES as _HI
 LANG, PICS = 'en', 'hampi'
 EP, TITLE, NEXT = 'Full Story', 'Hampi', 'Next story: Gopi Lake'
@@ -6,6 +7,8 @@ HOOK = 'A city like Rome\\NWhy did it empty?'
 CTA = 'Follow for the next story'
 ASK = 'Why do you think it emptied?|Tell us in the comments'
 CARDS = {}
+KEYS = {'sultans', 'diamonds', 'killed', 'empty', 'cannons', 'captured', 'city', 'Rome', 'power', 'treasure', 'capital', 'fire'}
+TITLES = [('Rome', 'As big as Rome', 'slide'), ('joined', 'Four against one', 'punch'), ('captured', 'The king is killed', 'punch'), ('houses', 'Empty houses', 'slide')]
 TARGET = 105
 TEXT = [
  "Why did a city as big as Rome suddenly go empty? The answer is not so simple.",
@@ -38,3 +41,4 @@ TEXT = [
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI) if t is not None]     # None = line cut (25 Dec), English only
+LINES.insert(1, ('It had diamonds in its markets. Then came months of fire. Why did it never rise again?', [(LINES[5][1][0][0], ''), (LINES[17][1][0][0], '')], 'tense', True))

@@ -1,4 +1,5 @@
-"""English version of d8.py: same pictures, English narration (Katha verse 06)."""
+"""English version of d8.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = Krishna's last day (line 1); question = accident or curse, and what is the arrow's secret (0, 1); head fake = it was no deer (14), and the hunter is forgiven (17); re-hooks = lines 1, 5, 14, 18."""
 from d8 import LINES as _HI
 LANG, PICS = 'en', 'd8'
 EP, TITLE, NEXT = 'Story 8', 'Secrets of Dwarka', 'Next story: New stories'
@@ -6,6 +7,8 @@ HOOK = "Krishna's\\Nlast day"
 CTA = 'Follow for the next story'
 ASK = 'Could you forgive like that?|Tell us in the comments'
 CARDS = {}
+KEYS = {'iron', 'secret', 'Jara', 'curse', 'Krishna', 'fish', 'heaven', 'God', 'deer', 'afraid', 'arrow', 'club'}
+TITLES = [('left', 'One piece was left', 'slide'), ('God', 'It was no deer', 'punch'), ('swallowed', 'The secret of the arrow', 'punch')]
 TARGET = 105
 TEXT = [
  "How was Lord Krishna hit by a hunter's arrow? And what secret did that arrow hold?",
@@ -38,3 +41,4 @@ TEXT = [
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI) if t is not None]     # None = line cut (25 Dec), English only
+LINES.insert(1, ("It ended Krishna's time on earth. So was it an accident, or an old curse coming true?", [(LINES[12][1][0][0], ''), (LINES[3][1][0][0], '')], 'tense', True))

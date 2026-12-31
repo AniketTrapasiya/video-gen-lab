@@ -8,10 +8,15 @@ Hedged: the warnings sent to the police before a raid ('कहते हैं')
 Left out because disputed or unverifiable: exact birth year (1897 or 1898) and place (Pandrangi, Mogallu or Bhimavaram), so only 'about 1897'; the name Sita from a girl he loved; the exact arms seized
 (26 muskets and 2,500 rounds for three stations, or 11 guns and 1,390 cartridges at Chintapalli); the number of men (300 or 500, said only 'hundreds'); the day of the ghat ambush (23 or 24 September) and the officers' spelling;
 the chili post (arrow with green chillies) and the signed lists of weapons left behind (one source each); the earlier reward of Rs 1,500; the place of the shooting (Koyyuru or Mampa) and whether there was a court martial;
-Gandhi's homage and the Nehru and Bose quotes (not found in a second source); the 60 acres offered to him; Gantam Dora's death and Mallu Dora's later life; the airport and the Parliament statue; age at death given only as 'not even twenty seven'."""
+Gandhi's homage and the Nehru and Bose quotes (not found in a second source); the 60 acres offered to him; Gantam Dora's death and Mallu Dora's later life; the airport and the Parliament statue; age at death given only as 'not even twenty seven'.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the tribes' forest, their home and food, and Raju's own life (line 1, paid at 24 and 31); question = why was a monk raiding British police stations (line 0),
+answered step by step until 12, then: how long can bows hold against an empire (11, 24); head fake = the holy man does not take up arms first, he tries Gandhi's way, khadi, temperance, panchayats (8, real),
+then decides petitions will not win the forest (9, real); second = he warns the police before a raid, yet the stations fall (16-17, hedged as in the sources); re-hooks = lines 8, 12, 16, 24 (will someone sell him?), 30."""
 EP, TITLE, NEXT = 'अनसुने योद्धा', 'अल्लूरी सीताराम राजू', 'अगली कहानी के लिए: फ़ॉलो करें'
 HOOK = 'संन्यासी ने लूटे\\Nअंग्रेज़ी थाने'
 CARDS = {}
+KEYS = {'संन्यासी', 'थाने', 'जंगल', 'पोडू', 'बंदूकें', 'हथियार', 'इनाम', 'गोली', 'हक़', 'पंचायत'}
+TITLES = [('पंचायत', 'पहले गांधी का रास्ता', 'slide'), ('चिंतापल्ली', 'पहला थाना', 'punch'), ('मन्यम', 'जंगल का वीर', 'slide'), ('इनाम', 'दस हज़ार का इनाम', 'punch')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'जंगल पर पहला हक़ किसका?|कमेंट में बताइए'
 TARGET = 130
@@ -60,17 +65,17 @@ P = {
 }
 LINES = [
  ("एक संन्यासी, अंग्रेज़ों के थाने क्यों लूट रहा था? जवाब, आंध्र के जंगलों में है।", [('hook', 'glow'), ('station', 'flash'), ('hook@.5,.36+', 'glow')], 'hook', True),
- ("ये हैं अल्लूरी सीताराम राजू। सौ साल पहले, आंध्र प्रदेश के पूर्वी घाट के पहाड़ों में।", [('alluri@.5,.2', ''), ('ghats', ''), ('alluri+', '')], 'history', False),
- ("जन्म, क़रीब अठारह सौ सत्तानवे में। पढ़ाई छोड़ी, और अठारह साल की उम्र में संन्यास ले लिया।", [('sadhu', ''), ('sadhu+', ''), ('ghats+', '')], 'history', False),
+ ("ये हैं अल्लूरी सीताराम राजू। दाँव पर था, आदिवासियों का जंगल, और ख़ुद राजू की जान।", [('alluri@.5,.2', ''), ('ghats', ''), ('alluri+', '')], 'tense', True),
+ ("क़रीब अठारह सौ सत्तानवे में जन्म। अठारह की उम्र में, संन्यास ले लिया।", [('sadhu', ''), ('sadhu+', ''), ('ghats+', '')], 'history', False),
  ("जड़ी बूटियों से बीमारों का इलाज किया। आदिवासी उन पर, आँख मूँदकर भरोसा करते।", [('herbs', 'glow'), ('tribe', ''), ('herbs+', '')], 'warm', False),
- ("इन पहाड़ों में कोया और कोंडा दोरा आदिवासी रहते थे। जंगल ही उनका घर था, और रोटी भी।", [('forest@.5,.5', ''), ('tribe+', ''), ('ghats@.3,.5+', '')], 'warm', False),
+ ("पूर्वी घाट के इन पहाड़ों में, कोया और कोंडा दोरा आदिवासी रहते थे। जंगल ही उनका घर था, और रोटी भी।", [('forest@.5,.5', ''), ('tribe+', ''), ('ghats@.3,.5+', '')], 'warm', False),
  ("वो जंगल का एक टुकड़ा जलाकर, खेती करते थे। इसे पोडू खेती कहते हैं।", [('podu', 'dust'), ('podu+', '')], 'history', False),
  ("पर अंग्रेज़ों के जंगल क़ानून ने, पोडू पर रोक लगा दी। लकड़ी, चराई, सब पर पाबंदी और टैक्स।", [('guard', ''), ('guard+', ''), ('podu@.5,.4+', 'hush')], 'threat', True),
  ("पेट भरने के लिए, उन्हें सड़क बनाने की, कम पैसे वाली मज़दूरी में धकेला गया।", [('road', 'dust'), ('road+', '')], 'sad', False),
- ("राजू ने पहले गांधी जी का रास्ता आज़माया। खादी, नशाबंदी, और अंग्रेज़ी अदालत की जगह पंचायत।", [('khadi', ''), ('khadi+', ''), ('tribe@.5,.3+', '')], 'warm', False),
+ ("तो क्या संन्यासी ने, सीधे हथियार उठाए? नहीं। पहले गांधी जी का रास्ता। खादी, नशाबंदी, और अंग्रेज़ी अदालत की जगह पंचायत।", [('sadhu@.5,.4+', ''), ('khadi', ''), ('tribe@.5,.3+', '')], 'warm', False),
  ("पर उन्हें लगा, जंगल का हक़ अर्ज़ियों से नहीं मिलेगा। उन्होंने हथियार उठाने का फ़ैसला किया।", [('decide', 'flash'), ('decide+', ''), ('decide@.5,.4', '')], 'tense', True),
  ("दो कोया भाई, गाम गंटम दोरा और गाम मल्लू दोरा, उनके सेनापति बने।", [('brothers', ''), ('brothers+', '')], 'rise', False),
- ("मुश्किल ये थी। अंग्रेज़ों के पास बंदूकें थीं, और आदिवासियों के पास, तीर, धनुष और भाले।", [('bows', ''), ('rifles', ''), ('bows+', '')], 'tense', False),
+ ("पर अंग्रेज़ों के पास बंदूकें थीं। आदिवासियों के पास, बस तीर और भाले।", [('bows', ''), ('rifles', ''), ('bows+', '')], 'tense', False),
  ("तो राजू ने सोचा, बंदूकें वहीं से लेंगे, जहाँ रखी हैं। पुलिस के थानों से।", [('decide@.5,.3+', ''), ('rifles+', 'glow'), ('station+', '')], 'mystery', True),
  ("बाईस अगस्त उन्नीस सौ बाईस। सैकड़ों आदिवासियों के साथ, राजू ने चिंतापल्ली थाने पर धावा बोला।", [('march', 'dust'), ('attack', 'shake'), ('march+', '')], 'threat', True),
  ("थाने से बंदूकें और गोलियाँ उठा ली गईं। यहीं से शुरू हुई, रंपा की बग़ावत।", [('loot', 'flash'), ('loot+', ''), ('attack+', 'dust')], 'rise', False),
@@ -81,11 +86,11 @@ LINES = [
  ("बग़ावत पहाड़ों में फैलती गई। अद्दतीगला जैसे, दूसरे थानों पर भी हमले हुए।", [('march@.5,.4+', 'dust'), ('attack@.5,.4+', '')], 'rise', False),
  ("राजू के लड़ाके, गुरिल्ला लड़ाई लड़ते थे। अचानक हमला, फिर घने जंगल में ग़ायब।", [('jungle', 'speed'), ('jungle+', '')], 'tense', False),
  ("गाँव वाले उन्हें छिपाते, खाना देते, ख़बरें पहुँचाते।", [('shelter', ''), ('shelter+', 'glow'), ('jungle@.4,.3', '')], 'warm', False),
- ("अंग्रेज़ों ने जंगल की लड़ाई के लिए, ख़ास मालाबार स्पेशल पुलिस बुलाई।", [('assam@.5,.3', 'rain'), ('assam@.5,.6+', '')], 'threat', False),
+ ("अंग्रेज़ों ने, मालाबार स्पेशल पुलिस बुलाई।", [('assam@.5,.3', 'rain'), ('assam@.5,.6+', '')], 'threat', False),
  ("फिर आई असम राइफ़ल्स। सैकड़ों सिपाही राजू को ढूँढने लगे।", [('assam', 'dust'), ('assam+', ''), ('ghats@.5,.4+', '')], 'threat', False),
- ("राजू के सिर पर, दस हज़ार रुपये का इनाम रखा गया।", [('coins', 'glow'), ('coins+', ''), ('alluri@.5,.3+', '')], 'tense', True),
+ ("राजू के सिर पर, दस हज़ार रुपये का इनाम रखा गया। क्या कोई अपना, उन्हें बेच देगा?", [('coins', 'glow'), ('coins+', ''), ('alluri@.5,.3+', '')], 'tense', True),
  ("गाँव वालों को लालच भी दिया गया, और सज़ा भी। फिर भी ज़्यादातर ने, उन्हें नहीं सौंपा।", [('burnt', 'hush'), ('tribe@.5,.4+', ''), ('burnt+', '')], 'sad', False),
- ("क़रीब दो साल तक ये लड़ाई चली। अंग्रेज़ों का ख़र्च, चालीस लाख रुपये से भी ज़्यादा।", [('jungle@.5,.4+', ''), ('coins@.5,.4+', '')], 'rise', False),
+ ("क़रीब दो साल लड़ाई चली। अंग्रेज़ों का ख़र्च, चालीस लाख रुपये से भी ज़्यादा।", [('jungle@.5,.4+', ''), ('coins@.5,.4+', '')], 'rise', False),
  ("अप्रैल उन्नीस सौ चौबीस में, नया अफ़सर रदरफ़ोर्ड आया। उसने गाँव वालों पर ज़ुल्म किए।", [('officer', ''), ('officer+', ''), ('burnt@.5,.4+', 'hush')], 'threat', True),
  ("मक़सद एक था, राजू का पता। पहाड़ों पर घेरा कसता गया।", [('capture', ''), ('capture+', '')], 'tense', False),
  ("मई उन्नीस सौ चौबीस। चिंतापल्ली के जंगलों में, राजू अंग्रेज़ों के हाथ आ गए।", [('capture@.5,.4+', 'hush'), ('decide+', '')], 'sad', True),

@@ -1,4 +1,5 @@
-"""English version of d2.py: same pictures, English narration (Katha verse 06)."""
+"""English version of d2.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = Krishna's whole clan (line 1); question = can the curse be stopped (0, 1); head fake = the iron is ground up, the danger seems over (18); re-hooks = lines 1, 12, 18, 20, 27."""
 from d2 import LINES as _HI
 LANG, PICS = 'en', 'd2'
 EP, TITLE, NEXT = 'Story 4', 'Secrets of Dwarka', 'Next story: Jhalkari Bai'
@@ -6,6 +7,8 @@ HOOK = "A mother's curse\\Non Krishna"
 CTA = 'Follow for the next story'
 ASK = "Why didn't Krishna stop it?|Tell us in the comments"
 CARDS = {}
+KEYS = {'curses', 'iron', 'club', 'powder', 'pride', 'curse', 'grass', 'clan', 'cursed', 'danger', 'fish'}
+TITLES = [('today', '36 years later', 'punch'), ('iron', 'An iron club', 'punch'), ('danger', 'Danger over?', 'slide'), ('sixth', 'The 36th year', 'punch')]
 TARGET = 105
 TEXT = [
  "Why did a mother curse Lord Krishna? And did the curse come true?",
@@ -39,3 +42,4 @@ TEXT = [
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI)]
+LINES.insert(1, ('If it did, his whole clan would be destroyed. Could even Krishna stop it?', [(LINES[5][1][0][0], ''), (LINES[24][1][0][0], '')], 'tense', True))

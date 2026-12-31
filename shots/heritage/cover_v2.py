@@ -107,6 +107,8 @@ C = {
  'hi-pilecki':   ('pilecki', D / 'pilecki/hook', 'ख़ुद पकड़ा गया|*सच के लिए*', 'अनसुने योद्धा · विटोल्ड पिलेकी', dict(pos='bottom', hi=True)),
  'hi-asantewaa': ('asantewaa', D / 'asantewaa/hook', 'सोने की एक चौकी|*और एक रानी*', 'अनसुने योद्धा · या असांतेवा', dict(pos='bottom', hi=True)),
  'hi-onoda':     ('onoda', D / 'onoda/hook', 'युद्ध ख़त्म,|*फिर भी उनतीस साल*', 'अनसुने योद्धा · हिरू ओनोडा', dict(pos='bottom', hi=True)),
+ 'leprosy':   ('en-leprosy-kv', D / 'leprosy/hook', 'EVEN FAMILY LEFT.|*BUT WHY?*', 'LEPROSY · TRUE STORY', dict(pos='bottom')),
+ 'hi-leprosy': ('leprosy', D / 'leprosy/hook', 'अपनों ने भी छोड़ा|*पर क्यों?*', 'सच्ची कहानी · कुष्ठ रोग', dict(pos='bottom', hi=True)),
 }
 def crop(p, z=1.0, cx=.5, cy=.5):
     p = Path(p); up = p.parent / 'up' / (p.name + '.png')                 # prefer the 4x upscaled picture (sharp)

@@ -1,4 +1,5 @@
-"""English version of konark/k1.py: same pictures, English narration (Katha verse 06)."""
+"""English version of konark/k1.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = 1200 lives (line 0); question = can a boy do what 1200 masters could not (1); head fake = the temple is almost done, Bishu can almost go home (8); re-hooks = lines 7, 9, 17. Told as a legend."""
 import importlib.util, pathlib, sys
 _d = pathlib.Path(__file__).resolve().parent.parent / 'konark'; sys.path.insert(0, str(_d))
 _s = importlib.util.spec_from_file_location('_hi_k1', _d / 'k1.py'); _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m); _HI = _m.LINES
@@ -8,6 +9,8 @@ HOOK = 'One boy\\N1200 lives'
 CTA = 'What happened next? Follow'
 ASK = 'Could one boy save them all?|Tell us in the comments'
 CARDS = {}
+KEYS = {'legend', 'sunrise', 'slipped', 'heads', 'fear', 'Dharmapada', 'crown', 'lives'}
+TITLES = [('slipped', 'It slipped!', 'punch'), ('lose', '1200 heads', 'punch'), ('Father', 'Just one night', 'slide')]
 TARGET = 95
 TEXT = [
  'A twelve year old boy. One night. And twelve hundred lives in his hands.',
@@ -16,8 +19,8 @@ TEXT = [
  'Twelve hundred craftsmen were called. And their leader was the great sculptor, Bishu Maharana.',
  'The morning Bishu left home, his wife was expecting a baby. Bishu promised... I will come back the day the temple is done.',
  'But stone rose upon stone, and the years went by. One... five... ten... twelve years.',
- "Bishu never once saw his son's face.",
- 'At last the temple was almost finished. Just one job was left. The final stone on top... the crown stone.',
+ "Bishu never once saw his son's face. But one day, that son would come looking for him.",
+ 'At last the temple was almost finished. After twelve years, Bishu could almost go home. Just one job was left. The final stone on top... the crown stone.',
  'But that heavy stone would not stay. Every time, it slipped.',
  'The king lost his patience. He gave an order...',
  'If the crown stone is not in place by sunrise, all twelve hundred craftsmen will lose their heads.',
@@ -35,3 +38,4 @@ for _i, _j in CUT.items():
 _HI = [tuple(h) for _i, h in enumerate(_L) if _i not in CUT]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI)]
+LINES.insert(1, ('By sunrise, he must do what twelve hundred masters could not. Can he? This is the legend of Konark.', [('swords', ''), ('lookup', '')], 'mystery', True))

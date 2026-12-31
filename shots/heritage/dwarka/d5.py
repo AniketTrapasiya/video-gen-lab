@@ -5,11 +5,15 @@ the gift of rice to temple Brahmins in Sudama's memory. Spoken words are short p
 The verses call him only 'a certain brahmana'; the name Sudama is from the commentaries and popular tradition (said in the caption). His gift there is four handfuls of flat rice (चिवड़ा); Krishna eats one handful.
 Left out because disputed or not in the Purana: the childhood lie about the chickpeas, the wife's name Sushila, Krishna running barefoot, the three handfuls and three worlds, Porbandar as his birthplace,
 'bet' = 'gift' as the origin of the name (it also simply means island), the conch-demon Shankhasura, who founded the temple and its age, 'Krishna's own palace', the exact distance and length of the bridge,
-the age of the undersea finds (told in d3)."""
+the age of the undersea finds (told in d3).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = a hungry family, and the shame of a poor friend at a golden palace (lines 3, 8); question = will Krishna know him, what will he give (8, 15);
+head fake = he goes home with nothing, and the hut is gone (19-21); re-hooks = lines 6, 8, 13, 19, 21."""
 from cast_d import KRISHNA
 EP, TITLE, NEXT = 'कहानी 5', 'द्वारका के रहस्य', 'अगली कहानी: मातंगिनी हाज़रा'
 HOOK = 'मुट्ठी भर चावल\\Nसोने का महल'
 CARDS = {}
+KEYS = {'सुदामा', 'गरीब', 'ख़ाली', 'चिवड़ा', 'मुट्ठी', 'झोपड़ी', 'महल', 'ग़ायब', 'गले', 'मित्र'}
+TITLES = [('गरीब', 'राजा और गरीब', 'slide'), ('चिवड़ा', 'चार मुट्ठी चिवड़ा', 'slide'), ('ग़ायब', 'झोपड़ी ग़ायब!', 'punch')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'आप होते तो कुछ माँगते?|कमेंट में बताइए'
 TARGET = 105
@@ -65,9 +69,9 @@ LINES = [
  ("सुदामा ने शर्म से सिर झुका लिया। सोने के महल में, वो चिवड़ा कैसे दिखाते?", [('hide', ''), ('hide+', '')], 'sad', False),
  ("पर कृष्ण ने पोटली खींच ली। और एक मुट्ठी चिवड़ा, बड़े प्यार से खा लिया।", [('bundle+', 'flash'), ('eat', 'glow')], 'rise', True),
  ("दूसरी मुट्ठी उठाई, तो रुक्मिणी ने हाथ रोक लिया। बोलीं, बस, इतना ही बहुत है।", [('eat+', ''), ('stop', ''), ('stop+', 'sparkle')], 'mystery', False),
- ("सुबह सुदामा घर चले। न उन्होंने कुछ माँगा, न कृष्ण ने कुछ बताया।", [('leave', ''), ('leave+', '')], 'mystery', False),
- ("वो ख़ाली हाथ थे, पर ख़ुश थे। मित्र ने गले जो लगाया था।", [('leave@.5,.35+', ''), ('hug@.5,.3+', 'glow')], 'warm', False),
- ("पर घर पहुँचे, तो झोपड़ी ग़ायब थी। वहाँ जगमगाता महल था।", [('hook@.5,.3+', 'flash'), ('palace', 'sparkle')], 'rise', True),
+ ("सुबह सुदामा घर चले। न उन्होंने कुछ माँगा, न कृष्ण ने कुछ बताया। क्या वो ख़ाली हाथ लौट रहे थे?", [('leave', ''), ('leave+', '')], 'mystery', False),
+ ("लगा तो यही। फिर भी सुदामा ख़ुश थे। मित्र ने गले जो लगाया था।", [('leave@.5,.35+', ''), ('hug@.5,.3+', 'glow')], 'warm', False),
+ ("पर घर पहुँचे, तो झोपड़ी ग़ायब थी। वहाँ जगमगाता महल था। पर पत्नी कहाँ थीं?", [('hook@.5,.3+', 'flash'), ('palace', 'sparkle')], 'rise', True),
  ("अंदर से, गहनों में सजी, उनकी पत्नी बाहर आईं।", [('wife2', 'glow'), ('wife2+', '')], 'rise', False),
  ("अब सुदामा समझे। जो उन्होंने माँगा नहीं, मित्र ने, चुपचाप दे दिया था।", [('palace+', 'glow'), ('lord@.5,.3+', 'glow')], 'rise', True),
  ("भागवत कहती है, महल में भी सुदामा सादगी से रहे, और कृष्ण को कभी नहीं भूले।", [('think@.5,.35+', ''), ('palace@.5,.6+', '')], 'warm', False),

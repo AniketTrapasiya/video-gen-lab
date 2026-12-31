@@ -1,11 +1,15 @@
-"""English version of kailasa.py: same pictures, English narration (Katha verse 06)."""
-from kailasa import LINES as _HI
+"""English version of kailasa.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the fasting queen's life (line 1, legend); question = how was it built without joining a stone, and in time (0, 1); head fake = it was started from the top (12); re-hooks = lines 1, 10, 12, 17."""
+import os, runpy
+_HI = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'old-scripts', 'kailasa-before-loop.py'))['LINES']   # 30 Dec: the Hindi story gained a line; the English text matches the line list before it
 LANG, PICS = 'en', 'kailasa'
 EP, TITLE, NEXT = 'Full Story', 'Kailasa Temple, Ellora', "Next story: Sudama's Rice"
 HOOK = 'One single rock\\NOne whole temple'
 CTA = 'Follow for the next story'
 ASK = 'Could anyone build this today?|Tell us in the comments'
 CARDS = {}
+KEYS = {'wrong', 'temple', 'mountain', 'tower', 'top', 'vow', 'stone', 'hungry', 'rock', 'queen', 'legend'}
+TITLES = [('vow', "The queen's vow", 'slide'), ('top', 'Start from the top!', 'punch'), ('wrong', 'One wrong strike', 'punch'), ('tons', '200,000 tons', 'slide')]
 TARGET = 105
 TEXT = [
  "How was this temple built without joining a single stone? No bricks. No mortar.",
@@ -38,3 +42,4 @@ TEXT = [
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI) if t is not None]     # None = line cut (25 Dec), English only
+LINES.insert(1, ('And in the legend, a queen could starve before its tower was ready. So how did they do it?', [(LINES[9][1][0][0], ''), (LINES[14][1][0][0], '')], 'tense', True))

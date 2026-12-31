@@ -6,14 +6,20 @@ Two of these agree on: born 19 March 1922; sent to Lubang December 1944; guerril
 three companions; leaflet of October 1945 ('the war ended on 15 August, come down from the mountains'); Yamashita leaflets; family letters and photos 1952; Akatsu left 1949 and surrendered 1950; Shimada killed 1954;
 Kozuka killed October 1972 while burning villagers' rice; about 30 islanders killed (Wikipedia 'allegedly up to 30', History Hit 'about 30'); Suzuki found him 20 February 1974 after four days; Taniguchi, by then a bookseller,
 relieved him on 9 March 1974; he handed over sword, rifle and 500 rounds; Marcos pardoned him; back in Japan 12 March 1974; Brazil, then a nature camp for young people; died 16 January 2014, aged 91.
-Hedged: 'we will come back for you' (his own memoir, told as 'उनकी किताब के मुताबिक़'); the panda and snowman remark ('कहते हैं'); the death toll ('लुबांग के लोगों के मुताबिक़, क़रीब तीस');
+Hedged: 'we will come back for you' (his own memoir, told as 'उनकी किताब के मुताबिक़'); the panda and snowman remark ('कहते हैं'; line dropped 30 Dec, not spoken now); the death toll ('लुबांग के लोगों के मुताबिक़, क़रीब तीस');
 the doubts about his story (said only that many later questioned it).
 Left out because disputed, single-source or unfit: the exact Taniguchi quote ('three years, five years'); the cruelty described in some victim accounts; the 1996 protest and the compensation for seven families
 (one source; said only that the pardon was not easy for many families); Trefalt's point about his radio and newspapers and Tsuda Shin's claims; the declaration of death in 1959; the date of surrender (10 or 11 March);
-the knife from his mother; the 8,000 people at the airport; his wife's later politics. The why-care line for Indian viewers is the one about fake news."""
+the knife from his mother; the 8,000 people at the airport; his wife's later politics. The why-care line for Indian viewers is the one about fake news.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the war is over, yet he fights on for 29 years and islanders lose their lives (lines 0-1);
+question = who could stop him (line 1), reopened 'will Onoda accept it?' (7) and 'will he stop now?' (21); head fake = a leaflet says the war is over, he calls it a trick, and then his family's letters too (8-10, real);
+second head fake = Suzuki finds him and tells him, but he refuses without his officer's order (21-22, real); answer = his old major, now a bookseller, reads him the order (23-25);
+re-hooks = lines 7, 14, 18, 21, 29."""
 EP, TITLE, NEXT = 'अनसुने योद्धा', 'हिरू ओनोदा', 'अगली कहानी के लिए: फ़ॉलो करें'
 HOOK = 'युद्ध ख़त्म\\Nफिर भी उनतीस साल'
 CARDS = {}
+KEYS = {'हुक्म', 'पर्चा', 'चाल', 'धोखा', 'मारे', 'तीस', 'अकेले', 'सुज़ुकी', 'तानिगुची', 'माफ़ी'}
+TITLES = [('हुक्म', 'हथियार कभी मत डालना', 'slide'), ('चाल', 'दुश्मन की चाल?', 'punch'), ('अकेले', 'अब बिल्कुल अकेले', 'punch'), ('पढ़कर', 'लड़ाई बंद', 'punch')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'वफ़ादारी थी या ज़िद?|कमेंट में बताइए'
 TARGET = 130
@@ -61,29 +67,28 @@ P = {
  'sunset':   ("present day, a calm beach of lubang island at sunset, a single lit candle on a rock, palm trees, no humans", 7832),
 }
 LINES = [
- ("ये सिपाही, युद्ध के बाद उनतीस साल क्यों लड़ा? जवाब, एक हुक्म में है।", [('hook', 'glow'), ('leaflet', 'flash'), ('hook@.5,.36+', 'glow')], 'hook', True),
+ ("युद्ध ख़त्म हो चुका था। पर ये सिपाही, उनतीस साल जंगल में लड़ता रहा। क्यों?", [('hook', 'glow'), ('leaflet', 'flash'), ('hook@.5,.36+', 'glow')], 'hook', True),
+ ("इस बीच, द्वीप के आम लोगों की जानें गईं। हर पर्चा, हर चिट्ठी, उन्हें झूठ लगी। तो उन्हें, कौन रोक पाया?", [('candles', 'hush'), ('letters', ''), ('hook+', '')], 'tense', True),
  ("ये हैं हिरू ओनोदा, जापानी फ़ौज के लेफ़्टिनेंट। जगह, फ़िलिपींस का लुबांग द्वीप।", [('onoda@.5,.2', ''), ('island', ''), ('onoda+', '')], 'history', False),
- ("दूसरा विश्व युद्ध। दिसंबर उन्नीस सौ चवालीस में, बाईस साल के ओनोदा यहाँ भेजे गए।", [('boat', ''), ('boat+', ''), ('island+', '')], 'history', False),
- ("छापामार लड़ाई में माहिर। काम था, दुश्मन को द्वीप पर उतरने से रोकना।", [('onoda@.5,.3+', ''), ('island@.5,.5+', '')], 'history', False),
+ ("दिसंबर उन्नीस सौ चवालीस में, बाईस साल के ओनोदा यहाँ भेजे गए। काम था, दुश्मन को द्वीप पर उतरने से रोकना।", [('boat', ''), ('boat+', ''), ('onoda@.5,.3+', '')], 'history', False),
  ("हुक्म साफ़ था। हथियार कभी मत डालना, और अपनी जान भी मत लेना।", [('major', 'flash'), ('major+', '')], 'tense', True),
  ("उनकी किताब के मुताबिक़, मेजर तानिगुची ने कहा था, चाहे कितने साल लगें, हम लौटकर आएँगे।", [('major@.5,.3+', ''), ('onoda@.5,.25+', 'glow'), ('major@.5,.4', '')], 'mystery', False),
  ("फ़रवरी उन्नीस सौ पैंतालीस में, अमेरिकी फ़ौज उतरी। ओनोदा तीन साथियों के साथ, जंगल में छिप गए।", [('landing', 'dust'), ('hide', ''), ('hide+', '')], 'threat', True),
- ("पंद्रह अगस्त उन्नीस सौ पैंतालीस। जापान ने हार मानी। युद्ध ख़त्म।", [('quiet', 'hush'), ('quiet+', '')], 'sad', False),
+ ("पंद्रह अगस्त उन्नीस सौ पैंतालीस। जापान ने हार मानी। युद्ध ख़त्म। पर क्या ओनोदा मानेंगे?", [('quiet', 'hush'), ('quiet+', ''), ('island@.5,.5+', '')], 'sad', True),
  ("अक्टूबर में उन्हें एक पर्चा मिला। लिखा था, युद्ध पंद्रह अगस्त को ख़त्म हुआ, पहाड़ों से नीचे आओ।", [('leaflet+', ''), ('read', ''), ('read+', '')], 'mystery', True),
  ("ओनोदा ने सोचा, ये दुश्मन की चाल है। हवाई जहाज़ से गिराए पर्चे भी, नकली माने।", [('read@.5,.3+', ''), ('plane', ''), ('plane+', '')], 'tense', False),
  ("उन्नीस सौ बावन में, घरवालों की चिट्ठियाँ और फ़ोटो गिराए गए। ये भी धोखा लगा।", [('letters', 'hush'), ('letters+', '')], 'sad', False),
  ("वो केले, नारियल, और गाँव वालों से छीने चावल और मवेशियों पर जीते रहे।", [('food', ''), ('jungle', 'rain'), ('food+', '')], 'night', False),
- ("और ये सच साफ़ कहना होगा। उनके छापों में, लुबांग के आम लोग मारे गए।", [('village', ''), ('farmer', ''), ('village+', 'hush')], 'sad', True),
+ ("ये सच साफ़ कहना होगा। उनके छापों में, लुबांग के आम लोग मारे गए।", [('village', ''), ('farmer', ''), ('village+', 'hush')], 'sad', True),
  ("किसान, मछुआरे, गाँव वाले। लुबांग के लोगों के मुताबिक़, क़रीब तीस लोगों की जान गई।", [('candles', 'hush'), ('candles+', ''), ('empty', '')], 'sad', False),
  ("उनके लिए, जंगल बरसों का डर बन गया।", [('farmer+', ''), ('empty+', 'hush')], 'sad', False),
  ("उन्नीस सौ उनचास में, एक साथी, अकात्सु, अलग हो गया। अगले साल उसने हथियार डाल दिए।", [('akatsu', ''), ('akatsu+', '')], 'history', False),
  ("उन्नीस सौ चौवन में, दूसरा साथी, शिमादा, एक मुठभेड़ में मारा गया।", [('cap', 'hush'), ('cap+', '')], 'sad', False),
  ("अक्टूबर उन्नीस सौ बहत्तर में, आख़िरी साथी कोज़ुका भी, पुलिस की गोली से मारा गया।", [('rice', 'flash'), ('cap@.5,.4+', '')], 'threat', True),
  ("तब वो, किसानों के चावल के ढेर जला रहे थे। अब ओनोदा अकेले थे।", [('rice+', ''), ('alone', ''), ('alone+', '')], 'night', False),
- ("जापान बदल चुका था। पर ओनोदा के लिए, अब भी उन्नीस सौ चवालीस ही चल रहा था।", [('tokyo', ''), ('tokyo+', ''), ('jungle+', '')], 'mystery', False),
- ("फ़रवरी उन्नीस सौ चौहत्तर में, एक अजीब मेहमान आया। नोरियो सुज़ुकी, एक नौजवान जापानी घुमक्कड़।", [('suzuki', ''), ('suzuki+', ''), ('suzuki@.5,.3+', '')], 'warm', True),
- ("कहते हैं, उसने दोस्तों से कहा था, मैं ढूँढूँगा, ओनोदा, एक पांडा, और हिममानव, इसी क्रम में।", [('suzuki@.5,.25', 'sparkle'), ('island@.5,.4', '')], 'warm', False),
- ("बीस फ़रवरी को, चार दिन की खोज के बाद, दोनों आमने सामने थे।", [('jungle@.5,.3+', 'flash'), ('meet', ''), ('meet+', '')], 'tense', True),
+ ("जापान बदल चुका था। पर ओनोदा के लिए, उन्नीस सौ चवालीस ही चल रहा था।", [('tokyo', ''), ('tokyo+', ''), ('jungle+', '')], 'mystery', False),
+ ("फ़रवरी उन्नीस सौ चौहत्तर में, एक अजीब मेहमान आया। नोरियो सुज़ुकी, एक नौजवान जापानी घुमक्कड़।", [('suzuki', ''), ('suzuki+', ''), ('island@.5,.4', '')], 'warm', True),
+ ("बीस फ़रवरी को, चार दिन की खोज के बाद, दोनों आमने सामने थे। क्या अब, ओनोदा रुकेंगे?", [('jungle@.5,.3+', 'flash'), ('meet', ''), ('meet+', '')], 'tense', True),
  ("सुज़ुकी ने बताया, युद्ध कब का ख़त्म है। ओनोदा बोले, अपने अफ़सर के हुक्म के बिना, नहीं रुकूँगा।", [('meet@.5,.4+', ''), ('hook+', ''), ('meet@.3,.4', '')], 'mystery', False),
  ("सुज़ुकी फ़ोटो लेकर जापान लौटा। मेजर तानिगुची को ढूँढा गया। वो अब किताबें बेचते थे।", [('tokyo@.5,.5+', ''), ('books', ''), ('books+', '')], 'warm', False),
  ("नौ मार्च उन्नीस सौ चौहत्तर। बूढ़े तानिगुची, लुबांग के जंगल में पहुँचे।", [('tani', 'glow'), ('tani+', '')], 'rise', True),
@@ -94,7 +99,7 @@ LINES = [
  ("पर लुबांग के कई परिवारों के लिए, ये माफ़ी आसान नहीं थी।", [('candles@.5,.4+', 'hush'), ('empty@.5,.4+', '')], 'sad', True),
  ("जापान में हीरो जैसा स्वागत हुआ। पर बाद में, कई लोगों ने उनकी कहानी पर सवाल उठाए।", [('tokyo@.5,.3', ''), ('alone@.5,.3+', '')], 'mystery', False),
  ("फ़ेक न्यूज़ के ज़माने में, ये कहानी हमारी भी है। सच सामने हो, फिर भी न मानना, कितना महँगा पड़ता है।", [('phone', 'glow'), ('phone+', ''), ('leaflet@.5,.4+', '')], 'tense', True),
- ("ओनोदा बाद में ब्राज़ील गए। फिर जापान में नौजवानों को जंगल में जीना सिखाने वाला कैंप खोला।", [('camp', ''), ('camp+', '')], 'warm', False),
+ ("बाद में ओनोदा ब्राज़ील गए, फिर जापान में नौजवानों के लिए जंगल कैंप खोला।", [('camp', ''), ('camp+', '')], 'warm', False),
  ("सोलह जनवरी दो हज़ार चौदह को, इक्यानवे साल की उम्र में, उनका निधन हुआ।", [('sunset', 'hush'), ('sunset+', '')], 'sad', False),
  ("आपकी नज़र में, ओनोदा वफ़ादार थे, या ज़िद में अंधे? कमेंट में बताइए।", [('hook@.5,.25+', 'glow'), ('hook', 'glow')], 'end', False),
 ]

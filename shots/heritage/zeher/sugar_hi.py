@@ -3,19 +3,24 @@ Facts as in sugar.py: 1950s-60s heart disease top US killer; British scientist J
 Harvard scientists ~$6,500 (~$50,000 today) for a review, set its aim and saw drafts; published 1967 in the New England Journal of Medicine: fat is the problem, sugar played down, funding not disclosed;
 one of them, Mark Hegsted, became head of nutrition at the USDA in 1977 and helped draft federal dietary advice; low-fat boom: fat taken out, sugar added; 1968 'Project 259' rat study hinting sugar
 harm stopped before it finished; documents found by Cristin Kearns, published JAMA Internal Medicine 2016; Sugar Association: should have been more transparent;
-US adult obesity ~13% (early 1960s) -> over 40%; WHO: 800+ million adults with diabetes. No logos, no text in pictures."""
+US adult obesity ~13% (early 1960s) -> over 40%; WHO: 800+ million adults with diabetes. No logos, no text in pictures.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the health of a whole country (line 1); question = who paid, how did it come out (line 1); head fake = fat blamed, sugar added instead (12); re-hooks = lines 1, 3, 9, 14."""
 from sugar import STYLE
 EP, TITLE, NEXT = 'चीनी का सच', 'ज़हर की कहानी', 'ऐसी ही सच्ची कहानियाँ: जल्द आ रही हैं'
 HOOK = 'चीनी बचाने के लिए\\Nफ़ैट को फँसाया'
 CARDS = {}
+KEYS = {'फ़ैट', 'चीनी', 'डायबिटीज़', 'पैसे', 'समस्या', 'मोटापा', 'सौदा', 'चिट्ठियाँ', 'मज़ाक'}
+LOW = (0, -2, -1)
+TITLES = [('सौदा', 'एक गुप्त सौदा', 'slide'), ('फ़ैसला', 'दोषी: फ़ैट', 'punch'), ('चिट्ठियाँ', 'चिट्ठियाँ मिल गईं', 'punch'), ('डायबिटीज़', '80 करोड़ लोग', 'punch')]
 CTA = 'अभी फ़ॉलो करें'
 ASK = 'क्या आप भी लो फ़ैट खाना खाकर बड़े हुए?|कमेंट में बताइए'
 P = {}
 C = 'sugar/'
 LINES = [
  ("उन्नीस सौ साठ के दशक में, चीनी उद्योग ने चुपके से हार्वर्ड के वैज्ञानिकों को पैसे दिए, ताकि दिल की बीमारी का दोष, फ़ैट पर डाला जाए। और ये चाल, पचास साल तक चली।", [(C + 'hook', 'flash'), (C + 'hook+', '')], 'hook', True),
+ ("इसकी क़ीमत किसने चुकाई? और ये राज़ खुला कैसे?", [(C + 'heart', ''), (C + 'meeting+', '')], 'tense', True),
  ("अमेरिका में, दिल की बीमारी सबसे ज़्यादा जानें ले रही थी। एक ब्रिटिश वैज्ञानिक, जॉन यूडकिन ने, इसका दोष चीनी पर डाला।", [(C + 'heart', 'shake')], 'mystery', False),
- ("बाक़ी वैज्ञानिकों ने फ़ैट को दोषी बताया। यूडकिन का मज़ाक उड़ाया गया, और उन्हें किनारे कर दिया गया।", [(C + 'laugh@.5', '')], 'sad', False),
+ ("बाक़ी वैज्ञानिकों ने फ़ैट को दोषी बताया। यूडकिन का मज़ाक उड़ाया गया, और उन्हें किनारे कर दिया गया। पर क्यों?", [(C + 'laugh@.5', '')], 'sad', False),
  ("चीनी उद्योग परेशान था। तो उन्नीस सौ पैंसठ में, उनके रिसर्च ग्रुप ने एक सौदा किया।", [(C + 'meeting@.4', ''), (C + 'meeting+', '')], 'tense', False),
  ("उन्होंने हार्वर्ड के तीन वैज्ञानिकों को, लगभग साढ़े छह हज़ार डॉलर दिए। आज के हिसाब से, क़रीब पचास हज़ार।", [(C + 'cheque', 'sparkle')], 'tense', True),
  ("काम क्या था? दिल की बीमारी पर हुई रिसर्च का एक रिव्यू लिखना। उद्योग ने उन्हें मक़सद बताया, और ड्राफ़्ट भी पढ़े।", [(C + 'study', ''), (C + 'study+', '')], 'tense', False),
@@ -33,5 +38,6 @@ LINES = [
  ("बच्चे, चारों तरफ़ चीनी के बीच बड़े हुए।", [(C + 'kid', '')], 'sad', False),
  ("और आज, दुनिया भर में, अस्सी करोड़ से ज़्यादा बड़े लोग, डायबिटीज़ के साथ जी रहे हैं।", [(C + 'insulin', ''), (C + 'insulin+', '')], 'sad', True),
  ("कुछ हज़ार डॉलर, कुछ वैज्ञानिक… और पूरी दुनिया ने अपना खाना बदल दिया।", [(C + 'hook@.5', 'glow')], 'rise', True),
+ ("क्या आप पैकेट पर, चीनी की मात्रा देखते हैं? कमेंट में बताइए।", [(C + 'hook', 'glow'), (C + 'hook+', '')], 'end', False),
 ]
 TARGET = 130

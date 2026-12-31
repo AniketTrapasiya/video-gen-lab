@@ -9,6 +9,8 @@ CARDS = {'roblox-dream': ('star', GOLD, [('You still', 116, WHITE), ('remember h
          'roblox-zero': ('0', (120, 240, 150), [('Would YOU give up', 92, WHITE), ('magic to save', 118, WHITE), ('the world?', 158, GOLD)]),
          'roblox-dark': ('bulb', GOLD, [('Do you sleep', 124, WHITE), ('with the light', 124, WHITE), ('ON or OFF?', 154, GOLD)]),
          'roblox-undying': ('star', GOLD, [('Keep only', 128, WHITE), ('ONE MEMORY.', 112, GOLD), ('Which one?', 116, WHITE)]),
+         'roblox-undying2': ('star', GOLD, [('If you forgot', 110, WHITE), ('everything, who', 110, WHITE), ('should REMIND', 112, GOLD), ('you?', 140, GOLD)]),
+         'cringe': ('star', GOLD, [('What is the', 118, WHITE), ('CRINGIEST thing', 108, GOLD), ('you ever said?', 108, WHITE)]),
          'roblox-logout': ('on', (110, 235, 150), [('Who is', 140, WHITE), ('PLAYER 5?', 164, GOLD), ('Your guess?', 116, WHITE)]),
          'roblox-swap': ('star', GOLD, [('Switched', 150, WHITE), ('at birth?', 150, GOLD), ('Your guess?', 116, WHITE)])}
 icon, col, lines = CARDS[F]; font = lambda s: ImageFont.truetype('/usr/share/fonts/truetype/lato/Lato-Black.ttf', s)
@@ -37,7 +39,7 @@ btn = sprite(840, 160, lambda d, k: (d.rounded_rectangle((0, 14 * k, 840 * k - 1
 T = [words(*l) for l in lines]; r = random.Random(4); B = [(r.uniform(40, W - 40), r.uniform(0, HH + 200), r.randint(22, 58), r.uniform(70, 190), r.uniform(-50, 50), r.choice([(58, 50, 120), (70, 58, 140), (46, 60, 120), tuple(int(v * .45 + 20) for v in col)])) for _ in range(34)]
 BS = [sprite(b[2], b[2], lambda d, k, b=b: d.rounded_rectangle((0, 0, b[2] * k - 1, b[2] * k - 1), b[2] * k // 6, fill=b[5])) for b in B]
 base = Image.new('RGBA', (1, HH)); [base.putpixel((0, y), (int(24 - 8 * y / HH), int(20 - 6 * y / HH), int(58 - 18 * y / HH), 255)) for y in range(HH)]; base = base.resize((W, HH))
-if F == 'roblox-undying':   # light film: sky-blue to peach card, pastel cubes
+if F.startswith('roblox-undying'):   # light film: sky-blue to peach card, pastel cubes
     base = Image.new('RGBA', (1, HH)); [base.putpixel((0, y), (int(90 + 165 * y / HH), int(170 + 40 * y / HH), int(255 - 70 * y / HH), 255)) for y in range(HH)]; base = base.resize((W, HH))
     BS = [sprite(b[2], b[2], lambda d, k, b=b, c=c: d.rounded_rectangle((0, 0, b[2] * k - 1, b[2] * k - 1), b[2] * k // 6, fill=c)) for b, c in zip(B, [(255, 255, 255), (255, 214, 90), (255, 150, 190), (150, 240, 200)] * 9)]
 LY = (820, 960, 1105, 1245) if len(T) == 4 else (770, 945, 1140)

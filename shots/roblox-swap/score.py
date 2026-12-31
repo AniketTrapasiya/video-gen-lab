@@ -1,10 +1,10 @@
 """Sound for I Wished For His Life (read by ../roblox-short/sound.py). One narrator; bouncy comedy score, warm in the middle."""
-CAST = dict(N=1.0); HOOK = "HE WISHED FOR\\NHIS LIFE"
+CAST = dict(N=1.0); HOOK = "SAME BIRTHDAY.\\NSAME WISH."
 WET = {}; LOUD = {}
 FX = '''
 def cut(ids, v=.25): [seq(i, [(0, whoosh(.3, 400, 5000), v)]) for i in ids.split()]
 cut('1B 1C 1D 1E 1F 2B 2C 2D 2E 3B 3C 3D 4B 5B 5C 5D 5E 6B 6C 6D 7B 7C')
-birds('1A', 6); birds('1B', 4); birds('1D', 5); birds('5D', 5); birds('5E', 4); birds('6D', 6); birds('7C', 3)
+sparkle('0A', 0, 4.5, 14, .04); seq('0A', [(2.4, whoosh(.5, 400, 4000), .3)]); birds('1A', 6); birds('1B', 4); birds('1D', 5); birds('5D', 5); birds('5E', 4); birds('6D', 6); birds('7C', 3)
 steps('1A', .5, 3.5, 4, .08); seq('1C', [(.2, whoosh(2.8, 150, 1400), .4), (2.6, ping(1319, 1.2, 4), .15)]); sparkle('1C', 0, 3, 10, .04)
 seq('1E', [(1.6, ping(988, .8, 6), .12), (2.0, ping(988, .8, 6), .12)]); sparkle('1E', .2, 3.5, 12, .04)
 seq('1G', [(.3, whoosh(1.2, 300, 2600), .3), (2.6, whoosh(.9, 300, 2600), .35)]); seq('1H', [(.1, boom(2.4, 40), .9), (.2, cubes(2.0, 50, 200, 900), .3)]); sparkle('1H', 0, 3.5, 40, .06)
@@ -29,7 +29,7 @@ def bounce(a, z, v=1.0, ch=(C, G, Am, F), bar=2.0):
         if bar / 2 < d: n('bass', root[c] + 7, t + bar / 2, bar / 2 * .8, 62 * v)
         if k % 2 and bar * .75 < d: n('box', c[2] + 24, t + bar * .75, .3, 46 * v)
     run(a, z, ch, bar, f)
-bounce(0, End('1D'), .9); wonder(Z('1E'), End('1F'), .8, (F, C, Dm, Bb), 2.2); rise(Z('1G'), End('1G'), .8); hit(Z('1H', .1), Am, 105); tension(Z('1H', .4), End('1H'), .6)
+drone(0, End('0A'), .8); rise(Z('0A', 2.2), End('0A'), .7); bounce(Z('1A'), End('1D'), .9); wonder(Z('1E'), End('1F'), .8, (F, C, Dm, Bb), 2.2); rise(Z('1G'), End('1G'), .8); hit(Z('1H', .1), Am, 105); tension(Z('1H', .4), End('1H'), .6)
 bounce(Z('2A'), End('2E'), 1.0, (C, F, G, C), 1.7); bounce(Z('3A'), End('3D'), .9, (Am, F, C, G), 1.8)
 sad(Z('4A'), End('4C'), .9, (Dm, Am, F, C)); tender(Z('4D'), End('4E'), 1.0, (F, C, Dm, Bb), 2.4)
 tender(Z('5A'), End('5C'), .9, (C, G, Am, F), 2.4); bounce(Z('5D'), End('5E'), 1.1, (C, G, Am, F), 1.6)

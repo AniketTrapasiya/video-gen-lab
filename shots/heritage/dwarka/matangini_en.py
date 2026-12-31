@@ -1,4 +1,5 @@
-"""English version of matangini.py: same pictures, English narration (Katha verse 06)."""
+"""English version of matangini.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = her life against the guns (lines 0, 1); question = what made her keep walking (0, 1, 24); head fake = both hands are hit and the flag still does not fall (17); re-hooks = lines 1, 15, 19."""
 from matangini import LINES as _HI
 LANG, PICS = 'en', 'matangini'
 EP, TITLE, NEXT = 'Full Story', 'Matangini Hazra', 'Next story: Hampi'
@@ -6,6 +7,8 @@ HOOK = 'Guns ahead\\NFlag in hand'
 CTA = 'Follow for the next story'
 ASK = 'What gave her that courage?|Tell us in the comments'
 CARDS = {}
+KEYS = {'Matangini', 'forward', 'salt', 'Guns', 'tricolour', 'weapons', 'bullet', 'fall', 'flag', 'guns', 'jail'}
+TITLES = [('salt', 'Salt was a crime', 'slide'), ('weapons', 'No weapons', 'slide'), ('Shots', 'Both hands hit', 'punch'), ('formed', 'Their own government', 'slide')]
 TARGET = 105
 TEXT = [
  "Guns were pointed at her. So why did this old grandmother not let go of the flag?",
@@ -37,3 +40,4 @@ TEXT = [
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI) if t is not None]     # None = line cut (25 Dec), English only
+LINES.insert(1, ('Every step forward could be her last. So what made her keep walking?', [(LINES[13][1][0][0], ''), (LINES[11][1][0][0], '')], 'tense', True))

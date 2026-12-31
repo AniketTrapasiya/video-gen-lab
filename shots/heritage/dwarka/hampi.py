@@ -5,10 +5,13 @@ Hedged with 'माना जाता है' / 'लिखते हैं' / '
 five or six months of looting (sources differ); the uneven damage (Lycett and Morrison; older books say the whole city was destroyed).
 Travellers' words are given in short paraphrase: Razzaq 'the eye has never seen a place like it', Paes 'as large as Rome', Federici 'the houses stand still, but empty'.
 Left out because disputed or unverifiable: army sizes and the count of the dead, population figures, 'second largest city in the world', Rama Raya's exact age (about 80 or 96), who killed him, the two Muslim commanders said to have changed sides,
-the exact battlefield, the names of the communities Couto blames for looting, the outrages each side is accused of, the hen's-egg diamond, the claim that gold was sold in heaps on the street."""
+the exact battlefield, the names of the communities Couto blames for looting, the outrages each side is accused of, the hen's-egg diamond, the claim that gold was sold in heaps on the street.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = one of the richest cities of its time (line 2); question = why did it go empty (line 0), who will save it (14); head fake = the old books say all was destroyed, new finds say otherwise (19, real); re-hooks = lines 2, 8, 14, 18."""
 EP, TITLE, NEXT = 'पूरी कहानी', 'हम्पी', 'अगली कहानी: गोपी तालाब'
 HOOK = 'रोम जैसा शहर\\Nखाली क्यों हुआ?'
 CARDS = {}
+KEYS = {'खाली', 'आग', 'तोपें', 'ख़ज़ाना', 'लूट', 'राजधानी', 'सत्ता', 'शहर', 'रोम', 'सुल्तानों'}
+TITLES = [('रोम', 'रोम जितना बड़ा', 'slide'), ('मिला', '4 सुल्तान एक साथ', 'punch'), ('पकड़े', 'राम राय पकड़े गए', 'punch'), ('खोज', 'नई खोज क्या कहती है?', 'slide')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'आपके हिसाब से असली वजह क्या?|कमेंट में बताइए'
 TARGET = 105
@@ -52,7 +55,7 @@ P = {
 LINES = [
  ("रोम जितना बड़ा शहर, अचानक खाली क्यों हो गया? जवाब इतना सीधा नहीं है।", [('hook', 'glow'), ('ruins', 'dust'), ('hook@.5,.42+', 'glow')], 'hook', True),
  ("ये है हम्पी। कर्नाटक में, तुंगभद्रा नदी के किनारे।", [('river', ''), ('river+', '')], 'mystery', False),
- ("पाँच सौ साल पहले, यहाँ विजयनगर साम्राज्य की राजधानी थी। माना जाता है, अपने समय के सबसे अमीर शहरों में।", [('city', 'glow'), ('city+', ''), ('market', '')], 'history', False),
+ ("पाँच सौ साल पहले, यहाँ विजयनगर साम्राज्य की राजधानी थी। माना जाता है, अपने समय के सबसे अमीर शहरों में। फिर एक लड़ाई ने, सब बदल दिया।", [('city', 'glow'), ('city+', ''), ('market', '')], 'history', False),
  ("चौदह सौ तैंतालीस में, फ़ारस के दूत ने लिखा, ऐसा शहर न आँखों ने देखा, न कानों ने सुना।", [('gate', 'dust'), ('gate+', 'dust'), ('market+', 'glow')], 'history', False),
  ("फिर पुर्तगाली यात्री पाएस ने, पहाड़ी से देखकर लिखा, ये रोम जितना बड़ा लगा।", [('paes', ''), ('paes+', '')], 'warm', False),
  ("बाज़ार में हीरे, माणिक और मोती बिकते थे। और हिंदू, जैन, मुसलमान, सब यहाँ रहते थे।", [('gems', 'sparkle'), ('faiths', 'glow'), ('guard', '')], 'warm', False),
@@ -64,14 +67,14 @@ LINES = [
  ("राम राय का दबदबा बढ़ता गया। आख़िर चार सुल्तानों ने हाथ मिला लिया।", [('league', ''), ('league+', '')], 'threat', False),
  ("तेईस जनवरी, पंद्रह सौ पैंसठ। कृष्णा नदी के पास, तालीकोटा की लड़ाई हुई।", [('army', 'dust'), ('army+', 'dust')], 'threat', True),
  ("राम राय बहुत बूढ़े थे, फिर भी ख़ुद मैदान में उतरे।", [('hook+', ''), ('army@.5,.4+', 'dust')], 'threat', False),
- ("पर सुल्तानों की तोपें भारी पड़ीं। राम राय पकड़े गए, और मार दिए गए।", [('cannon', 'flash'), ('flag', 'hush')], 'sad', True),
+ ("पर सुल्तानों की तोपें भारी पड़ीं। राम राय पकड़े गए, और मार दिए गए। अब शहर को कौन बचाता?", [('cannon', 'flash'), ('flag', 'hush')], 'sad', True),
  ("शाही परिवार, ख़ज़ाना लेकर निकल गया। कहते हैं, साढ़े पाँच सौ हाथियों पर।", [('flee', ''), ('flee@.5,.8+', '')], 'night', False),
  ("पीछे रह गया शहर। एक पुर्तगाली लेखक के अनुसार, पहले आसपास के लुटेरे आए।", [('gate@.5,.3+', 'hush'), ('torches', ''), ('torches+', '')], 'night', False),
  ("फिर पहुँची, सुल्तानों की फ़ौज। लूट और आग, महीनों चली।", [('fire', 'flash'), ('fire+', 'glow')], 'threat', True),
  ("तो क्या पूरा शहर मिटा दिया गया? पुरानी किताबें कहती हैं, हाँ।", [('ruins@.5,.4', ''), ('ruins+', 'dust')], 'mystery', False),
  ("पर नई खोज कहती है, तबाही हर जगह एक जैसी नहीं थी। ज़्यादा निशाना, शाही इमारतें बनीं।", [('study', ''), ('study+', 'dust'), ('base', '')], 'mystery', True),
  ("दो साल बाद, एक इतालवी यात्री ने लिखा, घर खड़े हैं, पर खाली हैं।", [('empty', 'hush'), ('empty+', 'hush')], 'sad', False),
- ("नए शासक ने शहर बसाना चाहा, पर बसा नहीं। दरबार दक्षिण में, पेनुकोंडा चला गया।", [('crown+', 'hush'), ('flee@.5,.4', '')], 'sad', False),
+ ("नए शासक ने शहर बसाना चाहा, पर बसा नहीं। दरबार दक्षिण में, पेनुकोंडा चला गया।", [('crown@.5,.85+', 'hush'), ('flee@.5,.4', '')], 'sad', False),
  ("यानी सिर्फ़ आग नहीं। राजधानी भी चली गई, और रौनक फिर नहीं लौटी।", [('base+', 'dust'), ('flag+', 'hush')], 'sad', True),
  ("फिर भी हम्पी ज़िंदा है। विरुपाक्ष मंदिर में, आज भी पूजा होती है।", [('temple', 'glow'), ('temple+', '')], 'rise', True),
  ("और विट्ठल मंदिर में, पत्थर का रथ आज भी खड़ा है।", [('chariot', 'glow'), ('chariot+', 'glow')], 'rise', False),

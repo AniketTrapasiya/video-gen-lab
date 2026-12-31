@@ -61,7 +61,7 @@ brand/
 !/generated/cat-chasing-mouse-mxd4tew7.js
 !/generated/ramayana-final-battle.js
 
-# ---------- app screens kept local: Manga Studio and the Schedule page ----------
+# ---------- app screens kept local: Manga Studio, the Schedule page and the Song preview ----------
 # The app runs without them (server/config.js optionalModule, src/nav.js OPTIONAL).
 # face.js, hair.js and pen.js stay: the film draws its faces with them.
 /manga.html
@@ -74,6 +74,7 @@ brand/
 /server/manga-prompt.txt
 /tests/unit/manga.test.js
 /src/schedule/
+/src/song/
 /server/publish/schedule.js
 
 # ---------- vendored 3D libraries: only used by film folders that are not published ----------

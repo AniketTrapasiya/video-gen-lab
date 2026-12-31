@@ -1,4 +1,5 @@
-"""English version of d6.py: same pictures, English narration (Katha verse 06)."""
+"""English version of d6.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the gopis may never see Krishna again (line 1); question = will he come, and did they turn to clay (0, 1); head fake = it is not Krishna in the chariot (6), and the scripture says they went home (20); re-hooks = lines 1, 6, 11, 17."""
 from d6 import LINES as _HI
 LANG, PICS = 'en', 'd6'
 EP, TITLE, NEXT = 'Story 6', 'Secrets of Dwarka', 'Next story: Tirot Singh'
@@ -6,6 +7,8 @@ HOOK = 'Gopis turned\\Ninto yellow clay?'
 CTA = 'Follow for the next story'
 ASK = 'Which version do you believe?|Tell us in the comments'
 CARDS = {}
+KEYS = {'gopis', 'love', 'clay', 'waiting', 'lake', 'Radha', 'tilak', 'Krishna', 'Uddhava'}
+TITLES = [('dressed', 'Not Krishna!', 'punch'), ('Sarovar', 'Gopi Sarovar', 'slide'), ('sank', 'They became clay', 'punch'), ('goodbye', 'The scripture disagrees', 'slide')]
 TARGET = 105
 TEXT = [
  "Legend says the gopis turned into clay right here. But why? And do the old scriptures agree?",
@@ -36,3 +39,4 @@ TEXT = [
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI) if t is not None]     # None = line cut (25 Dec), English only
+LINES.insert(1, ('Krishna had left them behind. Would they ever see him again? And what happened to them here?', [(LINES[3][1][0][0], ''), (LINES[7][1][0][0], '')], 'tense', True))

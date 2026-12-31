@@ -1,4 +1,5 @@
-"""English version of gaidinliu.py: same pictures, English narration (Katha verse 06)."""
+"""English version of gaidinliu.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = her freedom at sixteen (lines 0, 1); question = why was an empire afraid of a girl, how long can she hold out (0, 1); head fake = the movement was thought finished, then she steps forward (8, real); re-hooks = lines 1, 8, 13, 22."""
 from gaidinliu import LINES as _HI
 LANG, PICS = 'en', 'gaidinliu'
 EP, TITLE, NEXT = 'Full Story', 'Rani Gaidinliu', "Next story: Krishna's Last Day"
@@ -6,6 +7,8 @@ HOOK = 'A girl of sixteen\\NJailed for life'
 CTA = 'Follow for the next story'
 ASK = 'Why did the British fear her?|Tell us in the comments'
 CARDS = {}
+KEYS = {'captured', 'sixteen', 'hanged', 'prison', 'freed', 'hunt', 'tax', 'Rani', 'taxes', 'afraid', 'goddess', 'jail'}
+TITLES = [('hanged', 'Her leader was hanged', 'punch'), ('hunt', 'The hunt begins', 'punch'), ('suddenly', 'Captured', 'punch'), ('fourteen', '14 years later', 'slide')]
 TARGET = 105
 TEXT = [
  "Why was the British government afraid of a sixteen year old girl? So afraid, they jailed her for life.",
@@ -39,3 +42,4 @@ TEXT = [
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI) if t is not None]     # None = line cut (25 Dec), English only
+LINES.insert(1, ('She had no crown and no kingdom. Only the hills to hide in. So how long could she hold out?', [(LINES[11][1][0][0], ''), (LINES[12][1][0][0], '')], 'tense', True))

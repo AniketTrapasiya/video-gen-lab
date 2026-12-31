@@ -6,11 +6,14 @@ Where the texts differ: Krishna sits under a peepal with his left foot on his th
 are in the Bhagavata and Vishnu Purana, not in the Mausala Parva; the white serpent is in the Mahabharata and Vishnu Purana.
 Left out because disputed or not in these texts: the date 3102 BCE, his age, Jara as the reborn Bali, the name Bhalka from 'arrow', the peepal at the temple being the same tree, the soles as his only weak spot
 (a translator's footnote), bathing at the Triveni, an exact distance (sources say 4 or 5 km), the cremation, Arjuna's journey and the sinking in detail (d3).
-The wave over the city is the finished picture d3/wave."""
+The wave over the city is the finished picture d3/wave.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the last day of Krishna (line 1); question = how did the arrow hit him, what is its secret (0, 4); head fake = it was no deer (14), and the hunter is forgiven (17); re-hooks = lines 4, 8, 14, 18."""
 from cast_d import KRISHNA
 EP, TITLE, NEXT = 'कहानी 8', 'द्वारका के रहस्य', 'अगली कहानी: नई कहानियाँ'
 HOOK = 'कृष्ण का\\Nआख़िरी दिन'
 CARDS = {}
+KEYS = {'शिकारी', 'तीर', 'कृष्ण', 'मछली', 'टुकड़ा', 'राज़', 'श्रीकृष्ण', 'माफ़', 'जरा', 'श्राप', 'मूसल', 'हिरण'}
+TITLES = [('टुकड़ा', 'एक टुकड़ा बच गया', 'slide'), ('लगा', 'हिरण?', 'slide'), ('भगवान', 'हिरण नहीं, भगवान', 'punch'), ('राज़', 'तीर का राज़', 'slide')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'श्राप सच हुआ या संयोग?|कमेंट में बताइए'
 TARGET = 105
@@ -55,7 +58,7 @@ LINES = [
  ("लड़ाई के बाद, श्रीकृष्ण के बड़े भाई बलराम, ध्यान में बैठ गए।", [('bala', ''), ('bala+', 'glow')], 'sad', False),
  ("महाभारत में लिखा है, उनके भीतर से, एक विशाल सफ़ेद नाग निकला, और समुद्र में चला गया।", [('bala@.5,.3+', 'glow'), ('serpent', 'glow'), ('serpent@.5,.12+', '')], 'mystery', True),
  ("बलराम को, शेषनाग का अवतार माना जाता है। वो अपने धाम लौट गए।", [('serpent@.5,.2', ''), ('shore@.5,.4', 'hush')], 'sad', False),
- ("श्रीकृष्ण समझ गए, अब उनके जाने का समय भी आ गया है।", [('hook+', ''), ('alone', '')], 'sad', False),
+ ("श्रीकृष्ण समझ गए, अब उनके जाने का समय भी आ गया है। पर कैसे?", [('hook+', ''), ('alone', '')], 'sad', False),
  ("भागवत पुराण में है, वो चुपचाप, एक पीपल के नीचे जा बैठे।", [('alone+', ''), ('tree', 'glow')], 'mystery', False),
  ("एक पैर, दूसरी जाँघ पर रखा। उनका तलवा, कमल जैसा लाल था।", [('tree+', ''), ('calm', 'glow')], 'mystery', False),
  ("उसी जंगल में, एक शिकारी हिरण ढूँढ रहा था। उसका नाम था, जरा।", [('jara', ''), ('jara+', '')], 'tense', False),

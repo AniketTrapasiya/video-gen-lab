@@ -9,10 +9,15 @@ Hedged: the flag hoisted on the police station the same day by another young man
 Left out because disputed or unverifiable: the size of the procession ('nearly 5,000', one report only), her reply 'you do your duty, I'll do mine', her refusal by the Azad Hind Fauj, that she led the women's wing,
 who founded the Mrityu Bahini (Jyoti Prasad Agarwala or Pushpalata Das), the officer's name and who fired, 'point-blank' and a scuffle, the year of the Coast Guard ship (1997 or 2020), her last words, the time of day.
 Pictures: she is always a young adult woman (17), never a child; her childhood is shown only by objects. Her death is shown only by the flag leaving her hand and being caught by another hand; no wound, fall or body.
-The flag carried in 1942 is the Congress tricolour with a spinning wheel in the middle (not the chakra), and the text says so."""
+The flag carried in 1942 is the Congress tricolour with a spinning wheel in the middle (not the chakra), and the text says so.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = her life against the guns (line 0), on one day, at one police station (1, 12); question = why did she keep walking, and will the flag go up on the station (lines 0-1),
+answered only at line 29; head fake = the flag slips from her hand, it seems over, but Mukunda catches it before it falls (25-26, real); second = the 1942 tricolour had a spinning wheel, not the chakra (14, real);
+re-hooks = lines 11 (no weapons, how to fight?), 13, 22 (who goes on?), 26, 28 (did the flag go up?)."""
 EP, TITLE, NEXT = 'अनसुने योद्धा', 'कनकलता बरुआ', 'अगली कहानी के लिए: फ़ॉलो करें'
 HOOK = 'सत्रह साल की\\Nहाथ में तिरंगा'
 CARDS = {}
+KEYS = {'झंडा', 'तिरंगा', 'सत्रह', 'थाने', 'बंदूकों', 'गोली', 'चरखा', 'मुकुंद', 'शहीद', 'आज़ादी'}
+TITLES = [('मृत्यु', 'मौत की सेना', 'slide'), ('चरखा', 'चक्र नहीं, चरखा', 'punch'), ('थाम', 'मुकुंद ने थामा', 'punch'), ('फहरा', 'कहते हैं, तिरंगा फहरा', 'slide')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'सत्रह की उम्र में आप आगे बढ़ते?|कमेंट में बताइए'
 TARGET = 130
@@ -57,7 +62,7 @@ P = {
 }
 LINES = [
  ("सामने बंदूकें थीं, हाथ में झंडा। सत्रह साल की ये युवती, फिर भी आगे क्यों बढ़ी?", [('hook', 'glow'), ('police', ''), ('hook@.5,.36+', 'glow')], 'hook', True),
- ("ये हैं कनकलता बरुआ। असम के गोहपुर की, एक अनसुनी योद्धा, जिनका नाम बहुत कम लोग जानते हैं।", [('kanak', ''), ('kanak@.5,.25+', '')], 'history', False),
+ ("ये हैं कनकलता बरुआ, असम के गोहपुर की। दाँव पर थी उनकी जान। और सवाल था, क्या थाने पर, तिरंगा फहरेगा?", [('kanak', ''), ('thana', 'flash'), ('kanak@.5,.25+', '')], 'tense', True),
  ("जन्म, बाईस दिसंबर उन्नीस सौ चौबीस को। गाँव बरंगाबाड़ी, ब्रह्मपुत्र के उत्तर वाले किनारे पर।", [('village', ''), ('river', ''), ('river+', '')], 'history', False),
  ("पाँच साल की थीं, तब माँ चल बसीं। करीब तेरह की हुईं, तो पिता भी नहीं रहे।", [('mother', 'hush'), ('mother+', 'hush')], 'sad', False),
  ("तीसरी कक्षा के बाद, स्कूल छूट गया। छोटे भाई बहनों को, उन्होंने ही संभाला।", [('slate', ''), ('chores', ''), ('chores+', '')], 'sad', False),
@@ -67,7 +72,7 @@ LINES = [
  ("अब आंदोलन, गाँवों के आम लोगों के हाथ में था। किसान, छात्र, और औरतें।", [('meeting+', ''), ('march@.5,.4+', 'dust')], 'rise', False),
  ("असम के दरंग ज़िले में, नौजवानों ने एक दल बनाया। नाम था, मृत्यु बाहिनी।", [('bahini', 'flash'), ('bahini+', '')], 'rise', True),
  ("यानी, मौत की सेना। पर उनके पास हथियार नहीं थे, सिर्फ़ झंडा।", [('flagc', 'glow'), ('bahini@.5,.3+', '')], 'rise', False),
- ("कनकलता भी उसमें शामिल हुईं। उम्र, सिर्फ़ सत्रह साल।", [('pledge', 'glow'), ('pledge+', '')], 'rise', False),
+ ("कनकलता भी उसमें शामिल हुईं। उम्र, सिर्फ़ सत्रह साल। पर बिना हथियार, लड़ाई कैसी?", [('pledge', 'glow'), ('pledge+', '')], 'rise', False),
  ("योजना बनी, बीस सितंबर को, गोहपुर के पुलिस थाने पर, सबके सामने, तिरंगा फहराया जाएगा।", [('thana', ''), ('meeting@.5,.3+', '')], 'night', False),
  ("थाना, यानी अंग्रेज़ी राज की ताक़त। वहाँ झंडा, यानी एलान, ये ज़मीन हमारी है।", [('thana+', ''), ('flagc+', 'glow')], 'night', True),
  ("पर उस तिरंगे के बीच में, अशोक चक्र नहीं था। तब बीच में था, गांधी जी का चरखा।", [('flagc@.5,.5+', 'glow'), ('pole', ''), ('pole+', '')], 'mystery', True),
@@ -84,7 +89,7 @@ LINES = [
  ("गोलियाँ चलीं। और झंडा, कनकलता के हाथ से छूट गया।", [('fall', 'shake'), ('fall+', 'dust')], 'sad', True),
  ("पर ज़मीन पर नहीं गिरा। पीछे से, मुकुंद काकोती ने, उसे थाम लिया।", [('hands', 'flash'), ('mukunda', 'glow')], 'rise', True),
  ("फिर गोली चली। मुकुंद काकोती भी, उसी दिन शहीद हुए।", [('mukunda+', 'shake'), ('fall@.5,.4+', 'hush')], 'sad', False),
- ("और कनकलता, सत्रह साल की उम्र में, वहीं शहीद हो गईं।", [('hands+', 'hush'), ('flagc@.5,.3+', 'hush')], 'sad', False),
+ ("और कनकलता, सत्रह साल की उम्र में, वहीं शहीद हो गईं। तो क्या थाने पर, झंडा चढ़ा?", [('hands+', 'hush'), ('flagc@.5,.3+', 'hush')], 'sad', False),
  ("कहते हैं, उसी दिन, एक और नौजवान थाने पर चढ़ा, और तिरंगा फहरा दिया।", [('roof', 'glow'), ('roof+', 'glow')], 'rise', True),
  ("पाँच साल बाद, देश आज़ाद हुआ। पर वो दिन देखने के लिए, वो दोनों नहीं थे।", [('lamp', 'hush'), ('lamp+', 'hush')], 'sad', False),
  ("आज गोहपुर थाने के सामने, कनकलता और मुकुंद की मूर्तियाँ खड़ी हैं।", [('statue', 'sparkle'), ('statue@.5,.25+', '')], 'warm', False),

@@ -1,11 +1,15 @@
-"""English version of tirot.py: same pictures, English narration (Katha verse 06)."""
-from tirot import LINES as _HI
+"""English version of tirot.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = his people's freedom (line 1); question = why the salt, and will the promise hold (0, 1); head fake = the oath saves his life but not his freedom (23); re-hooks = lines 1, 9, 18, 22."""
+import os, runpy
+_HI = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'old-scripts', 'tirot-before-loop.py'))['LINES']   # 30 Dec: the Hindi story gained a line; the English text matches the line list before it
 LANG, PICS = 'en', 'tirot'
 EP, TITLE, NEXT = 'Full Story', 'Tirot Sing', 'Next story: The Flag of Dwarkadhish'
 HOOK = 'Salt on a sword\\NAnd a promise'
 CTA = 'Follow for the next story'
 ASK = 'Should he have trusted the oath?|Tell us in the comments'
 CARDS = {}
+KEYS = {'taxed', 'refused', 'salt', 'sword', 'reward', 'promise', 'oath', 'trickery', 'freedom', 'road', 'council', 'Trust'}
+TITLES = [('taxed', 'Trust broken', 'punch'), ('guns', 'Guns against arrows', 'punch'), ('oath', 'The salt oath', 'slide'), ('spared', 'But never free', 'punch')]
 TARGET = 105
 TEXT = [
  "Why did a British officer lick salt off a sword? The answer lies in this hill king's story.",
@@ -38,3 +42,4 @@ TEXT = [
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI) if t is not None]     # None = line cut (25 Dec), English only
+LINES.insert(1, ("His people's freedom hung on that promise. Would it be kept?", [(LINES[18][1][0][0], ''), (LINES[12][1][0][0], '')], 'tense', True))

@@ -2,11 +2,14 @@
 Facts as in lovecanal.py: unfinished canal; 1942-1953 Hooker Chemical buried ~21,800 tons of chemical waste in it, capped with clay; 1953 sold to the school board for $1 with a deed warning about the chemicals;
 99th Street School opened 1955, homes built around; 1970s heavy rain/snow, barrels and chemicals surfaced, sludge in basements, children burned playing; Lois Gibbs (son sick) organised the homeowners;
 reported miscarriages and birth defects; Aug 1978 President Carter declared a federal health emergency, the first for a man-made disaster; 800+ families relocated;
-led to the Superfund law (1980); 1995 Occidental (Hooker's owner) agreed to pay $129 million. Respectful pictures, no injured children shown."""
+led to the Superfund law (1980); 1995 Occidental (Hooker's owner) agreed to pay $129 million. Respectful pictures, no injured children shown.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the children of the school and the families above the dump (lines 0, 7); question = did anyone know, who brought out the truth (line 1); head fake = the danger was written in the deed and they built anyway (6, real); re-hooks = lines 1, 7, 10, 11."""
 from lovecanal import STYLE
 EP, TITLE, NEXT = 'लव कैनाल', 'ज़हर की कहानी', 'ऐसी ही सच्ची कहानियाँ: जल्द आ रही हैं'
 HOOK = 'ज़हरीले कचरे पर\\Nबना एक स्कूल'
 CARDS = {}
+KEYS = {'डॉलर', 'ज़हरीले', 'चेतावनी', 'ड्रम', 'केमिकल', 'कीचड़', 'माँ', 'स्कूल', 'बच्चे', 'ज़हर'}
+TITLES = [('डॉलर', 'सिर्फ़ 1 डॉलर', 'punch'), ('चेतावनी', 'चेतावनी लिखी थी', 'punch'), ('लोइस', 'एक माँ आगे आई', 'slide'), ('आपातकाल', 'आपातकाल घोषित', 'punch')]
 CTA = 'अभी फ़ॉलो करें'
 ASK = 'क्या आप अपने बच्चों को उस स्कूल में भेजते?|कमेंट में बताइए'
 MUSIC = 3
@@ -14,6 +17,7 @@ P = {}
 C = 'lovecanal/'
 LINES = [
  ("उन्नीस सौ पचास के दशक में, अमेरिका के एक शहर ने, बीस हज़ार टन दबे हुए केमिकल कचरे के ऊपर, एक स्कूल बना दिया। फिर बच्चे बीमार पड़ने लगे।", [(C + 'hook', 'flash'), (C + 'hook+', '')], 'hook', True),
+ ("क्या किसी को पता था? और सच सामने कौन लाया?", [(C + 'school', ''), (C + 'mom', '')], 'tense', True),
  ("उन्नीस सौ चालीस के दशक में, एक केमिकल कंपनी ने, नायग्रा फ़ॉल्स के पास की एक पुरानी नहर को, कूड़ाघर बना दिया।", [(C + 'dump', ''), (C + 'dump+', '')], 'tense', False),
  ("ग्यारह साल तक, वो वहाँ ज़हरीले कचरे के ड्रम दबाती रही। लगभग इक्कीस हज़ार टन।", [(C + 'dump@.3', 'shake')], 'threat', True),
  ("फिर उसने उस गड्ढे को, चिकनी मिट्टी से ढक दिया।", [(C + 'clay', '')], 'tense', False),
@@ -30,5 +34,6 @@ LINES = [
  ("इसी हादसे के बाद, अमेरिका ने सुपरफ़ंड क़ानून बनाया, ताकि पूरे देश में ज़हरीली जगहों की सफ़ाई हो सके।", [(C + 'capitol+', '')], 'rise', False),
  ("सालों बाद, कंपनी की मालिक कंपनी, एक सौ उनतीस मिलियन डॉलर देने पर राज़ी हुई।", [(C + 'deal@.3', '')], 'tense', False),
  ("एक स्कूल। एक खेल का मैदान। सैकड़ों घर। सब ज़हर के ऊपर, एक डॉलर में बेच दिए गए।", [(C + 'empty', 'glow')], 'sad', True),
+ ("क्या आप उस मोहल्ले में घर ख़रीदते? कमेंट में बताइए।", [(C + 'hook', 'glow'), (C + 'street', '')], 'end', False),
 ]
 TARGET = 130

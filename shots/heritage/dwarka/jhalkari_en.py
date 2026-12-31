@@ -1,11 +1,15 @@
-"""English version of jhalkari.py: same pictures, English narration (Katha verse 06)."""
-from jhalkari import LINES as _HI
+"""English version of jhalkari.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the real queen's life (line 1); question = who rode out as the queen, and is it true (0, 1); head fake = the papers of the time never mention a fake queen (20, real); re-hooks = lines 1, 11, 16, 20, 23."""
+import os, runpy
+_HI = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'old-scripts', 'jhalkari-before-loop.py'))['LINES']   # 30 Dec: the Hindi story gained a line; the English text matches the line list before it
 LANG, PICS = 'en', 'jhalkari'
 EP, TITLE, NEXT = 'Full Story', 'Jhalkari Bai', 'Next story: Kailasa Temple'
 HOOK = 'Dressed as queen\\NWho was she?'
 CTA = 'Follow for the next story'
 ASK = 'Do you believe the disguise?|Tell us in the comments'
 CARDS = {}
+KEYS = {'Queen', 'false', 'puzzle', 'cannons', 'names', 'novel', 'fake', 'queen', 'report', 'trapped', 'escaped', 'Jhalkari'}
+TITLES = [('puzzle', 'A puzzle', 'slide'), ('trapped', 'The queen was trapped', 'punch'), ('camp', 'Into the enemy camp', 'punch'), ('fake', 'No fake queen?', 'slide')]
 TARGET = 105
 TEXT = [
  "Who faced the British dressed as the Queen of Jhansi? And is it even true?",
@@ -37,3 +41,4 @@ TEXT = [
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI) if t is not None]     # None = line cut (25 Dec), English only
+LINES.insert(1, ('If the real queen was caught, it was all over. So did someone else ride out in her place?', [(LINES[9][1][0][0], ''), (LINES[15][1][0][0], '')], 'tense', True))

@@ -4,10 +4,13 @@ Ages hedged with 'करीब': the usual accounts say 13 when she joined and 1
 Hedged: Jadonang's guilt (convicted over the deaths of four traders, his supporters say falsely); her own charge (murder and abetment, she denied a part in the attack on the post and in building the fort); followers seeing a goddess in her.
 Left out because disputed or unverifiable: the other birth date (26 October 1915), the 500 rupee reward, 'tortured in jail', her speeches in quotation marks, who led the Hangrum attack, the killing of the Kuki watchman and the tension with Kukis,
 numbers of fighters and of executed followers, exact release day (1946 or 1947), her stand on conversion and the later religious and party disputes about her, the prophecies and magic stories, the 2010 date for the ship.
-She is a minor until the jail years: always fully clothed in shawl and long skirt, never hurt or handled by anyone in a picture; arrest, trial and jail are shown by lanterns, doors, hills and letters."""
+She is a minor until the jail years: always fully clothed in shawl and long skirt, never hurt or handled by anyone in a picture; arrest, trial and jail are shown by lanterns, doors, hills and letters.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = her freedom at sixteen (line 0); question = why was the empire afraid of a girl (line 0), how long can she hide (13); head fake = the movement was thought finished, then she steps forward (8, real); re-hooks = lines 8, 13, 18, 22."""
 EP, TITLE, NEXT = 'पूरी कहानी', 'रानी गाइदिन्ल्यू', 'अगली कहानी: कृष्ण का आख़िरी दिन'
 HOOK = 'सोलह साल की लड़की\\Nऔर उम्रक़ैद'
 CARDS = {}
+KEYS = {'नेहरू', 'फाँसी', 'उम्रक़ैद', 'जेल', 'आज़ादी', 'रानी', 'गाइदिन्ल्यू', 'टैक्स', 'क़िला'}
+TITLES = [('लगा', 'आंदोलन ख़त्म?', 'slide'), ('माफ़', '10 साल का टैक्स माफ़', 'slide'), ('पकड़ी', 'पकड़ी गईं!', 'punch'), ('नेहरू', 'नेहरू मिलने आए', 'slide')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'अंग्रेज़ उनसे क्यों डरे?|कमेंट में बताइए'
 TARGET = 105
@@ -61,12 +64,12 @@ LINES = [
  ("कई गाँव उनके साथ खड़े हो गए। कुछ लोग उनमें, देवी का रूप देखते थे।", [('gather+', 'glow'), ('lead@.5,.3+', 'glow')], 'rise', False),
  ("अब सरकार ने खोज शुरू की। असम राइफल्स के जवान, पहाड़ों में भेजे गए।", [('search', ''), ('search+', '')], 'threat', True),
  ("ऐलान हुआ, जो गाँव उनका पता देगा, उसका दस साल का टैक्स माफ़।", [('notice', 'rain'), ('notice+', 'rain')], 'threat', False),
- ("पर वो गाँव गाँव घूमती रहीं, आज के असम, नागालैंड और मणिपुर में।", [('path', ''), ('shelter', 'glow'), ('shelter+', '')], 'night', False),
+ ("पर वो गाँव गाँव घूमती रहीं, आज के असम, नागालैंड और मणिपुर में। पर कब तक?", [('path', ''), ('shelter', 'glow'), ('shelter+', '')], 'night', False),
  ("उन्नीस सौ बत्तीस में, उनके साथियों और असम राइफल्स के बीच, दो बार टक्कर हुई।", [('post', 'flash'), ('post+', 'dust')], 'threat', False),
  ("अक्टूबर में वो पुलोमी गाँव पहुँचीं। वहाँ साथी, लकड़ी का क़िला बना रहे थे।", [('fort', ''), ('fort+', '')], 'tense', False),
  ("क़िला अधूरा था। सत्रह अक्टूबर को, फ़ौज अचानक आ पहुँची, और गाइदिन्ल्यू पकड़ी गईं।", [('dawn', ''), ('dawn+', ''), ('fort@.5,.4+', 'hush')], 'threat', True),
  ("इंफाल में, करीब दस महीने मुक़दमा चला। आरोप था, हत्या में मदद का। सज़ा मिली, उम्रक़ैद।", [('court@.5,.4+', ''), ('door+', 'hush'), ('door@.5,.4', 'hush')], 'sad', True),
- ("गुवाहाटी, शिलांग, आइज़ोल, तुरा। जेलें बदलती रहीं, और साल गुज़रते रहे।", [('window', ''), ('window+', '')], 'sad', False),
+ ("गुवाहाटी, शिलांग, आइज़ोल, तुरा। जेलें बदलती रहीं, और साल गुज़रते रहे। क्या दुनिया उन्हें भूल गई थी?", [('window', ''), ('window+', '')], 'sad', False),
  ("उन्नीस सौ सैंतीस में, जवाहरलाल नेहरू, शिलांग जेल में उनसे मिले।", [('nehru', ''), ('nehru@.5,.2+', '')], 'warm', False),
  ("नेहरू ने उन्हें पहाड़ों की बेटी कहा, और नाम दिया, रानी।", [('girl@.5,.3+', 'glow'), ('hook@.5,.45+', 'glow')], 'rise', True),
  ("उनकी रिहाई के लिए, नेहरू ने ब्रिटेन की एक सांसद को चिट्ठी लिखी।", [('letter', ''), ('letter+', '')], 'warm', False),

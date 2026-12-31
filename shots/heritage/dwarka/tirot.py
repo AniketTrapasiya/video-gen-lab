@@ -4,10 +4,13 @@ Memoir of the late David Scott (Calcutta 1832, with an eyewitness account of the
 Wikipedia, Live History India and ETV Bharat (13 January 1833, 17 July 1835, D. R. Syiemlieh's research), ThePrint and India Today NE (17 July holiday).
 Hedged: the capture by a trick ('खासी लोककथा'); the offer to rule again and his refusal ('कहते हैं', no quote); the cave (told only as the name people use, Krem Tirot).
 Left out because disputed or unverifiable: birth year (1785 or about 1802), that he himself ordered the officers' deaths, the wound, the chief bribed with gold, the quarrel over the duars with Balaram Singh, the number of dead,
-'better to die as an independent king' (from a play and later writers), the cause of death and the poison story, an older death date of January 1834, jail or house at the end (said only: a house later), the farewell of Bor Manik."""
+'better to die as an independent king' (from a play and later writers), the cause of death and the poison story, an older death date of January 1834, jail or house at the end (said only: a house later), the farewell of Bor Manik.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the freedom and land of his people (line 2); question = why did the officer lick salt off a sword (line 0); head fake = the oath saves his life but not his freedom (23); re-hooks = lines 8, 10, 18, 22."""
 EP, TITLE, NEXT = 'पूरी कहानी', 'तिरोत सिंह', 'अगली कहानी: द्वारकाधीश का झंडा'
 HOOK = 'तलवार पर नमक\\Nऔर एक क़सम'
 CARDS = {}
+KEYS = {'सड़क', 'नमक', 'आज़ादी', 'क़सम', 'क़ैद', 'शर्त', 'धोखे', 'भरोसा', 'तलवार', 'इनाम'}
+TITLES = [('भरोसा', 'भरोसा टूट गया', 'punch'), ('इनाम', 'सिर पर इनाम', 'slide'), ('क़सम', 'नमक की क़सम', 'slide'), ('क़ैद', 'उम्र भर की क़ैद', 'punch')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'तिरोत सिंह ने सही किया?|कमेंट में बताइए'
 TARGET = 105
@@ -52,12 +55,13 @@ P = {
 LINES = [
  ("एक अंग्रेज़ अफ़सर ने, तलवार से नमक क्यों चाटा? जवाब, इस पहाड़ी राजा की कहानी में।", [('hook', 'glow'), ('salt', 'flash'), ('hook@.5,.36+', 'glow')], 'hook', True),
  ("ये थे तिरोत सिंह, आज के मेघालय में, नोंगख्लाव के राजा। पर बड़े फ़ैसले, सभा करती थी।", [('tirot@.5,.2', ''), ('hills', ''), ('village', '')], 'history', False),
+ ("दाँव पर थी, उनके लोगों की आज़ादी, और उनके पहाड़।", [('hills', ''), ('tirot', '')], 'tense', True),
  ("अठारह सौ छब्बीस में, पहाड़ों के दोनों तरफ़ अंग्रेज़ थे। अफ़सर डेविड स्कॉट को, बीच से सड़क चाहिए थी।", [('plains', ''), ('scott', ''), ('hills+', '')], 'history', False),
  ("बदले में तिरोत सिंह को, मैदान में, पुरखों वाली ज़मीन किराए पर मिलनी थी।", [('fields', 'glow'), ('tirot@.5,.25+', '')], 'history', False),
  ("सभा बुलाई गई। पाँच छह सौ योद्धा, तलवारें और धनुष लेकर जुटे।", [('gather', 'dust'), ('gather+', '')], 'rise', True),
  ("बहस लंबी चली। स्कॉट ने, जल्दी फ़ैसले के लिए, शराब की बोतलें भेजीं।", [('debate', ''), ('bottles', '')], 'warm', False),
  ("सभा ने बोतलें लौटा दीं। कहा, फ़ैसले से पहले नहीं पिएँगे।", [('bottles+', ''), ('debate+', 'glow')], 'warm', False),
- ("दूसरे दिन, आधी रात को, सड़क को हाँ मिली। डेढ़ साल, सब ठीक चला।", [('road', 'dust'), ('road+', '')], 'warm', False),
+ ("दूसरे दिन, आधी रात को, सड़क को हाँ मिली। डेढ़ साल, सब ठीक चला। फिर क्या बिगड़ा?", [('road', 'dust'), ('road+', '')], 'warm', False),
  ("फिर एक सरकारी चपरासी ने, झगड़े में धमकी दी, पहाड़ों पर भी टैक्स लगेगा।", [('peon', 'flash'), ('peon@.5,.3+', '')], 'threat', True),
  ("भरोसा टूट गया। शक हुआ, सड़क के पीछे, अंग्रेज़ी राज भी आ रहा है।", [('doubt', ''), ('road@.5,.4+', 'hush')], 'tense', False),
  ("चार अप्रैल अठारह सौ उनतीस को, नोंगख्लाव में हमला हुआ। दो अंग्रेज़ अफ़सर, और उनके कई लोग, मारे गए।", [('attack', 'shake'), ('attack+', 'dust'), ('village+', 'hush')], 'threat', True),

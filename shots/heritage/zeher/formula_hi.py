@@ -2,17 +2,21 @@
 Facts as in formula.py: formula pushed in poor countries in the 1960s-70s; saleswomen dressed as nurses ('milk nurses'); free samples in maternity wards until the mother's own milk dried up; tins expensive so
 formula was watered down, mixed with unsafe water, bottles hard to sterilise -> diarrhoea, malnutrition; 1974 War on Want report 'The Baby Killer'; Swiss group's translation 'Nestle kills babies';
 Nestle sued for libel, won in 1976 on the title, the judge told it to change its marketing; 1977 US boycott (INFACT); 1981 WHO Code on marketing breast-milk substitutes,
-118 votes to 1 (USA against); Lancet 2016: better breastfeeding could save ~820,000 young children a year. Respectful pictures, no sick babies."""
+118 votes to 1 (USA against); Lancet 2016: better breastfeeding could save ~820,000 young children a year. Respectful pictures, no sick babies.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = babies of the poorest mothers (line 0); question = how can milk kill, what happened to the company (line 1); head fake = the company wins the case, but the judge tells it to change (15, 16); re-hooks = lines 1, 7, 10, 15."""
 from formula import STYLE
 EP, TITLE, NEXT = 'बच्चों का दूध', 'ज़हर की कहानी', 'ऐसी ही सच्ची कहानियाँ: जल्द आ रही हैं'
 HOOK = 'बच्चों का दूध\\Nजो जान ले गया'
 CARDS = {}
+KEYS = {'पानी', 'नर्सें', 'मुक़दमा', 'फ़ॉर्मूला', 'दूध', 'मुफ़्त', 'अमेरिका', 'बहिष्कार', 'जीत', 'जज'}
+TITLES = [('नर्सें', 'मिल्क नर्सें', 'slide'), ('पानी', 'ढेर सारा पानी', 'slide'), ('जीत', 'केस जीत गई?', 'punch'), ('बहिष्कार', 'बहिष्कार शुरू', 'punch')]
 CTA = 'अभी फ़ॉलो करें'
 ASK = 'क्या इन कंपनियों को सज़ा मिलनी चाहिए थी?|कमेंट में बताइए'
 P = {}
 C = 'formula/'
 LINES = [
  ("उन्नीस सौ सत्तर के दशक में, दुनिया की सबसे ग़रीब माँओं को बेचा गया एक डिब्बे का दूध, बच्चों की मौतों से जुड़ गया।", [(C + 'hook', 'flash'), (C + 'hook+', '')], 'hook', True),
+ ("दूध से जान कैसे जा सकती है? और कंपनियों का क्या हुआ?", [(C + 'hook@.5', ''), (C + 'hook+', '')], 'tense', True),
  ("अमीर देशों में, बच्चे कम पैदा हो रहे थे। तो फ़ॉर्मूला दूध की कंपनियों ने, अफ़्रीका, एशिया, और लैटिन अमेरिका का रुख़ किया।", [(C + 'hq', '')], 'mystery', False),
  ("बड़े बड़े होर्डिंग्स पर, गोल मटोल, खुश बच्चे दिखते थे। संदेश सीधा था। मॉडर्न माँएं, फ़ॉर्मूला दूध देती हैं।", [(C + 'ad+', '')], 'tense', False),
  ("फिर आईं, मिल्क नर्सें। नर्स की वर्दी पहने हुए, सेल्स वाली औरतें।", [(C + 'nurse', ''), (C + 'nurse+', '')], 'threat', True),
@@ -33,5 +37,6 @@ LINES = [
  ("कार्यकर्ता कहते हैं, कि आज भी, कई देशों में ये नियम तोड़े जाते हैं।", [(C + 'hq+', '')], 'tense', False),
  ("आज डॉक्टरों का अनुमान है, कि अगर ज़्यादा माँएं स्तनपान कराएं, तो हर साल आठ लाख से ज़्यादा छोटे बच्चों की जान बच सकती है।", [(C + 'mother@.5', 'glow')], 'sad', False),
  ("इसे मॉडर्न बताकर बेचा गया। सेहतमंद बताकर। पर दुनिया के लाखों सबसे ग़रीब बच्चों के लिए… ये दोनों में से कुछ भी नहीं था।", [(C + 'hope', 'glow')], 'rise', True),
+ ("क्या ऐसे विज्ञापनों पर रोक लगनी चाहिए? कमेंट में बताइए।", [(C + 'hook', 'glow'), (C + 'hook+', '')], 'end', False),
 ]
 TARGET = 130

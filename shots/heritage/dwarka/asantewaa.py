@@ -10,12 +10,17 @@ Hedged: her challenge to the chiefs ('कहा जाता है', paraphrase
 that she was the only woman ever chosen to lead an Asante war (said only as 'a woman at the head of the war').
 Left out because disputed or unverifiable: exact birth year and age, the day of Hodgson's speech (often 28 March) and his exact words, the size of either army, the number of dead,
 the date and manner of her capture (betrayed, surrendered, 1900 or 1901), the day of her death (5 or 17 October 1921), her baptism, her grandson Kofi Tene and his exile, the fake stool, the 1921 finders of the stool, the museum fire.
-Why an Indian viewer should care: one line comparing it with India under the same empire (line 2) and Ghana's freedom ten years after India's (line 34).
+Why an Indian viewer should care: one line comparing it with India under the same empire (line 3) and Ghana's freedom ten years after India's (line 34).
 Respect: the Golden Stool is never shown with anyone sitting on it or touching it; no British soldier is shown harming anyone; war is shown by forest, smoke, the fort and marching, no dead.
-Pictures: west african people with dark brown skin, kente cloth and gold, asante buildings; Yaa Asantewaa as a generic painted likeness of a queen mother about sixty."""
+Pictures: west african people with dark brown skin, kente cloth and gold, asante buildings; Yaa Asantewaa as a generic painted likeness of a queen mother about sixty.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = a British governor wants to sit on the stool that holds the nation's soul, a queen mother goes to war to save it (lines 0-1);
+question = could the British take the stool (line 2), reopened when the fort is relieved (27); head fake = the governor, trapped in the fort, slips out at night and an army relieves it (26-27, real);
+second head fake = the chiefs give in, she is captured and exiled, the Asante lose the war, yet the British never got the stool (29-33, real); re-hooks = lines 12, 15, 21, 27, 33."""
 EP, TITLE, NEXT = 'अनसुने योद्धा', 'या असांतेवा', 'अगली कहानी के लिए: फ़ॉलो करें'
 HOOK = 'सोने की चौकी\\Nऔर एक रानी'
 CARDS = {}
+KEYS = {'चौकी', 'आत्मा', 'राजमाता', 'गवर्नर', 'बैठने', 'लड़ेंगी', 'अगुआ', 'किला', 'सेशेल्स', 'आज़ाद'}
+TITLES = [('बैठने', 'चौकी पर बैठेगा?', 'punch'), ('अगुआ', 'जंग की अगुआ', 'slide'), ('घिरा', 'किला घिरा', 'punch'), ('लगी', 'चौकी बची रही', 'punch')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'आपके लिए सबसे पवित्र चीज़ क्या है?|कमेंट में बताइए'
 TARGET = 130
@@ -60,14 +65,14 @@ P = {
  'festival': ("present day, a joyful asante festival in ghana, crowds in bright kente cloth, huge colourful umbrellas, drummers, sunny day, wide shot", 7630),
 }
 LINES = [
- ("सोने की एक चौकी, जिस पर कोई नहीं बैठता। उसके लिए, पूरा देश जंग में क्यों उतरा?", [('hook', 'glow'), ('stool', 'glow'), ('hook@.5,.36+', 'glow')], 'hook', True),
- ("ये कहानी है, या असांतेवा की। अफ़्रीका के घाना में, एजिसु की राजमाता।", [('yaa', ''), ('yaa@.5,.25+', '')], 'history', False),
- ("भारत की तरह, घाना पर भी तब अंग्रेज़ों का राज फैल रहा था। और वहाँ भी, एक रानी ने मोर्चा संभाला।", [('forest', ''), ('kumasi', ''), ('hook+', 'glow')], 'history', False),
+ ("सोने की चौकी, जिस पर राजा भी नहीं बैठता। एक अंग्रेज़ गवर्नर, उस पर बैठना चाहता था। फिर?", [('hook', 'glow'), ('stool', 'glow'), ('hook@.5,.36+', 'glow')], 'hook', True),
+ ("माना जाता है, उसमें पूरे देश की आत्मा है। उसे बचाने, एक राजमाता जंग में उतरीं।", [('soul', ''), ('stool+', 'glow'), ('hook+', 'glow')], 'tense', True),
+ ("क्या अंग्रेज़, वो चौकी छीन पाएँगे? ये कहानी है, या असांतेवा की। घाना में, एजिसु की राजमाता।", [('demand', ''), ('yaa', ''), ('yaa@.5,.25+', '')], 'history', True),
+ ("भारत की तरह, घाना पर भी, अंग्रेज़ों का राज फैल रहा था।", [('forest', ''), ('kumasi', '')], 'history', False),
  ("ये था असांते राज्य, घने जंगलों के बीच। राजधानी थी, कुमासी।", [('kumasi+', ''), ('forest+', '')], 'history', False),
- ("असांते लोगों की सबसे पवित्र चीज़ है, सुनहरी चौकी।", [('stool', 'sparkle'), ('stool+', 'glow')], 'mystery', True),
+ ("सुनहरी चौकी, असांते लोगों की सबसे पवित्र चीज़ है।", [('stool', 'sparkle'), ('stool@.5,.4+', 'glow')], 'mystery', False),
  ("कथा के अनुसार, तीन सौ साल से भी पहले, एक पुजारी ने उसे आसमान से उतारा था।", [('sky', 'glow'), ('sky+', 'sparkle')], 'mystery', False),
- ("माना जाता है, उसमें पूरे असांते देश की आत्मा है। जो ज़िंदा हैं, जो गुज़र गए, और जो अभी पैदा होने हैं।", [('soul', ''), ('soul+', 'glow'), ('stool@.5,.4+', 'glow')], 'mystery', False),
- ("इसीलिए, उस पर कोई नहीं बैठता। राजा भी नहीं। वो ज़मीन को भी नहीं छूती।", [('stool@.5,.6+', 'glow'), ('soul@.5,.3+', '')], 'mystery', False),
+ ("जो ज़िंदा हैं, जो गुज़र गए, और जो अभी पैदा होने हैं, सबकी आत्मा। इसीलिए उस पर, कोई नहीं बैठता।", [('soul+', 'glow'), ('soul@.5,.3+', ''), ('stool@.5,.6+', 'glow')], 'mystery', False),
  ("या असांतेवा का जन्म, अठारह सौ चालीस और पचास के बीच कभी हुआ। वो खेती करती थीं।", [('farm', ''), ('farm+', '')], 'history', False),
  ("उनके भाई, एजिसु के सरदार बने। तो उन्होंने बहन को, राजमाता बनाया।", [('ejisu', 'glow'), ('ejisu+', '')], 'history', False),
  ("असांते में राजमाता का बड़ा मान था। वो सरदार चुनने में, और सभा के फ़ैसलों में, साथ होती थीं।", [('ejisu@.5,.3+', ''), ('yaa+', ''), ('meeting@.5,.4+', '')], 'history', False),
@@ -87,13 +92,13 @@ LINES = [
  ("असांते योद्धाओं ने, जंगल में लकड़ी के मोर्चे बनाए, और रास्ते बंद कर दिए।", [('siege@.5,.4+', ''), ('forest@.5,.3+', '')], 'tense', False),
  ("हफ़्ते बीते, फिर महीने। किले में खाना, घटता गया।", [('inside', 'hush'), ('inside+', '')], 'tense', False),
  ("करीब तीन महीने बाद, गवर्नर पत्नी और सिपाहियों के साथ, रात में निकल भागा।", [('escape', 'rain'), ('escape+', '')], 'night', True),
- ("फिर एक बड़ी अंग्रेज़ी फ़ौज आई, और किले को छुड़ा लिया।", [('army', 'dust'), ('army+', '')], 'threat', False),
+ ("फिर एक बड़ी अंग्रेज़ी फ़ौज आई, और किले को छुड़ा लिया। अब चौकी का क्या होगा?", [('army', 'dust'), ('army+', ''), ('hide@.5,.5', 'hush')], 'threat', True),
  ("पर या असांतेवा नहीं रुकीं। कई महीने, जंगलों में लड़ाई चलती रही।", [('hook@.5,.3+', 'glow'), ('burn', '')], 'tense', False),
- ("आख़िर सरदार एक एक कर हार गए। और वो भी, पकड़ी गईं।", [('burn+', 'hush'), ('empty@.5,.4+', 'hush')], 'sad', False),
+ ("आख़िर सरदार एक एक कर हार गए। वो भी पकड़ी गईं। असांते, जंग हार गया।", [('burn+', 'hush'), ('empty@.5,.4+', 'hush')], 'sad', False),
  ("उन्हें, करीब पंद्रह साथियों के साथ, सेशेल्स भेज दिया गया। हिंद महासागर का एक दूर द्वीप।", [('ship', ''), ('ship+', '')], 'sad', False),
  ("वहीं, उन्नीस सौ इक्कीस में, उन्होंने आख़िरी साँस ली। घर लौटे बिना।", [('exile', 'hush'), ('exile+', 'hush')], 'sad', False),
  ("उन्नीस सौ चौबीस में, राजा प्रेम्पे लौटे। और या असांतेवा को भी, सम्मान से, अपनी मिट्टी में विदा किया गया।", [('return', ''), ('return+', ''), ('exile@.5,.3+', 'glow')], 'warm', False),
- ("और सुनहरी चौकी? वो कभी अंग्रेज़ों के हाथ नहीं लगी। वो आज भी, असांते के पास है।", [('stool+', 'sparkle'), ('stool', 'glow'), ('hide@.5,.4+', '')], 'rise', True),
+ ("पर सुनहरी चौकी? वो कभी अंग्रेज़ों के हाथ नहीं लगी। वो आज भी, असांते के पास है।", [('stool+', 'sparkle'), ('stool', 'glow'), ('hide@.5,.4+', '')], 'rise', True),
  ("उन्नीस सौ सत्तावन में, घाना आज़ाद हुआ। भारत की आज़ादी के, ठीक दस साल बाद।", [('festival', 'sparkle'), ('festival+', '')], 'warm', False),
  ("आज घाना में, या असांतेवा का नाम, हिम्मत की निशानी है।", [('yaa@.5,.3+', 'glow'), ('festival@.5,.3+', 'glow')], 'warm', False),
  ("आपके परिवार या देश की, सबसे पवित्र चीज़ क्या है? कमेंट में बताइए।", [('hook@.5,.25+', 'glow'), ('hook', 'glow')], 'end', False),

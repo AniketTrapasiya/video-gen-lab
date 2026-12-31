@@ -1,4 +1,5 @@
-"""English version of d3.py: same pictures, English narration (Katha verse 06)."""
+"""English version of d3.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): question = is it Krishna's city (line 0); stakes = a story millions believe, called false (1); head fake = historians say it never existed (11); re-hooks = lines 1, 12, 20. The epic is told as the epic, the finds as finds."""
 from d3 import LINES as _HI
 LANG, PICS = 'en', 'd3'
 EP, TITLE, NEXT = 'Story 1', 'Secrets of Dwarka', 'Next story: The Golden City'
@@ -6,6 +7,8 @@ HOOK = 'Under the sea\\NKrishna\'s city?'
 CTA = 'Follow for the next story'
 ASK = "Is it really Krishna's city?|Tell us in the comments"
 CARDS = {}
+KEYS = {'golden', 'sea', 'arrow', 'sink', 'never', 'walls', 'pottery', 'debated', 'city'}
+TITLES = [('rose', 'The sea rose', 'punch'), ('existed', 'Just a story?', 'slide'), ('walls', 'Walls under the sea', 'punch'), ('debated', 'How old is it?', 'slide')]
 TARGET = 105
 TEXT = [
  "Is Krishna's golden city really hidden under the sea? What did scientists find there?",
@@ -29,7 +32,7 @@ TEXT = [
  "Doctor Rao said this was a big fortified port city that sank into the sea.",
  "But how old is this city? That is still debated. Some say three and a half thousand years, some say less.",
  "Is this Krishna's Dwarka? No one can say for sure.",
- "But one thing is certain. Under the sea, a lost city really exists.",
+ "But one thing is certain. Under that sea, stones cut by human hands really are there.",
  "And every evening, the people of Dwarka offer a lamp to that same sea.",
  "As if they still remember their lost city.",
  "So what do you think lies under that sea? Krishna's city, or just an old port?",
@@ -41,3 +44,4 @@ for _i, _j in CUT.items():
 _HI = [tuple(h) for _i, h in enumerate(_L) if _i not in CUT]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI)]
+LINES.insert(1, ('Millions believe it. Historians called it a myth. Then, divers went down to look.', [(LINES[13][1][0][0], ''), (LINES[12][1][0][0], '')], 'tense', True))

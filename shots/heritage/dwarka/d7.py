@@ -5,11 +5,14 @@ How many times a day: the old practice is five (three morning, two evening); the
 Who climbs: men of five or six Aboti Brahmin families of Dwarka, in turns, without ladder or machine (ETV Bharat, The News Inside).
 Hedged with 'मान्यता है' / 'ख़बरों के मुताबिक': the meaning of 52, the sun and moon, two flags turning a storm away, the climb.
 Left out because disputed or unverifiable: the spire's exact height (43 to 78 m; we say about 150 feet, as the Gujarati reports do), Wikipedia's 15 m flag and 'four times a day', 'against the wind' as a miracle, the temple's age,
-exact flag times and prices, a colour for each weekday, the coconut thrown from the top (one source), an inner staircase, 'first time in history' for the three days without a flag, the 2023 dispute between the families and the committee."""
+exact flag times and prices, a colour for each weekday, the coconut thrown from the top (one source), an inner staircase, 'first time in history' for the three days without a flag, the 2023 dispute between the families and the committee.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the climbers' lives (lines 2, 11); question = who climbs, why so often (line 0); head fake = the storm comes and, for once, no flag goes up (23); re-hooks = lines 2, 8, 16, 23."""
 from cast_d import KRISHNA
 EP, TITLE, NEXT = 'कहानी 7', 'द्वारका के रहस्य', 'अगली कहानी: रानी गाइदिन्ल्यू'
 HOOK = 'बावन गज का\\Nझंडा रोज़ क्यों?'
 CARDS = {}
+KEYS = {'झंडा', 'झंडे', 'बावन', 'जान', 'बिजली', 'तूफ़ान', 'सीढ़ी', 'मशीन', 'हिम्मत', 'ख़तरा'}
+TITLES = [('गज', '52 गज का झंडा', 'slide'), ('चढ़ाता', 'कौन चढ़ता है?', 'slide'), ('बिजली', 'बिजली गिरी!', 'punch'), ('ख़तरा', '3 दिन, कोई झंडा नहीं', 'punch')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'क्या आप शिखर पर चढ़ पाते?|कमेंट में बताइए'
 TARGET = 105
@@ -51,6 +54,7 @@ P = {
 LINES = [
  ("ये झंडा, दिन में कई बार क्यों बदलता है? और इतनी ऊँचाई पर, चढ़ता कौन है?", [('hook', 'glow'), ('flag', ''), ('hook+', 'glow')], 'hook', True),
  ("ये है गुजरात की द्वारका का, द्वारकाधीश मंदिर। गोमती किनारे, पाँच मंज़िला, बहत्तर खंभों पर टिका।", [('river', ''), ('temple', 'glow'), ('pillars', 'glow')], 'mystery', False),
+ ("इसे चढ़ाने वाले, हर बार, अपनी जान का जोखिम उठाते हैं। आख़िर क्यों?", [('climb@.5,.4+', 'zoom'), ('face', '')], 'tense', True),
  ("इसके शिखर पर लहराता है, बावन गज का झंडा। यानी, करीब डेढ़ सौ फ़ुट कपड़ा।", [('flag+', ''), ('cloth', '')], 'mystery', True),
  ("पर बावन ही क्यों? मान्यता है, इसमें पूरा आसमान गिना गया है।", [('stars', 'sparkle'), ('stars+', 'sparkle')], 'mystery', False),
  ("सत्ताईस नक्षत्र, बारह राशियाँ, दस दिशाएँ, फिर सूरज, चाँद, और खुद द्वारकाधीश। पूरे बावन।", [('zodiac', 'sparkle'), ('zodiac+', 'glow'), ('krishna', 'glow'), ('court', '')], 'mystery', False),
@@ -71,7 +75,7 @@ LINES = [
  ("झंडा फट गया, पर किसी को चोट नहीं आई।", [('bolt+', 'rain')], 'threat', False),
  ("जून दो हज़ार तेईस में, बिपरजॉय तूफ़ान आ रहा था। तब शिखर पर, एक साथ दो झंडे चढ़ाए गए।", [('cyclone+', 'rain'), ('two', ''), ('two+', '')], 'threat', False),
  ("मान्यता है, इससे संकट टल जाता है।", [('two@.5,.3+', 'glow')], 'mystery', False),
- ("फिर ख़तरा इतना बढ़ा, कि तीन दिन, कोई झंडा नहीं चढ़ा। चढ़ने वालों की जान, पहले थी।", [('bare', 'rain'), ('bare+', 'hush'), ('face@.5,.3+', '')], 'sad', True),
+ ("फिर ख़तरा इतना बढ़ा, कि तीन दिन, कोई झंडा नहीं चढ़ा। चढ़ने वालों की जान, पहले थी। क्या परंपरा टूट गई?", [('bare', 'rain'), ('bare+', 'hush'), ('face@.5,.3+', '')], 'sad', True),
  ("तूफ़ान गुज़रा, और झंडा फिर लहराने लगा।", [('calm', 'glow')], 'rise', False),
  ("यानी इस झंडे के पीछे, एक परिवार की श्रद्धा है, और एक इंसान की हिम्मत।", [('offer@.5,.3+', 'glow'), ('climb@.5,.4+', ''), ('calm+', 'glow')], 'rise', False),
  ("आपको मौका मिले, तो किस रंग का झंडा चढ़ाएँगे? कमेंट में बताइए।", [('hook@.5,.25+', 'glow'), ('hook', 'glow')], 'end', False),

@@ -245,6 +245,16 @@ def hut(mood='day'):
 CANDLE = Prop(lambda r_: [box((.3, .7, .3), 'plastic', (1, .97, .9), .05, T(0, .35, 0), r_), box((.6, .08, .6), 'metal', (.7, .65, .55), .04, T(0, .04, 0), r_)])
 CL = Lamp('POINT')
 # ================================================ 1 two boys, one gate
+@shot('0A', 'mansion', 'hut')
+def _(t, u):
+    souls(False)
+    if u < .5:
+        v = u / .5; hut('night'); milo(H_((0, 0, 4.5)), 0, 'sit', emo='blink' if v > .55 else 'n', lean=.25); SMALLCAKE.at(TM(H_((0, .1, 3.2)))); flames([H_((0, .98, 3.2))], 1)
+        CL.at(H_((0, 1.6, 3.0)), None, (1, .7, .35), 280, .5); lightface(H_((0, 2, 4.5)), .8, ORA)
+        cam(H_((0, 2.1, 2.2)), H_((0, 2.1, 2.9)), H_((0, 2.1, 4.4)), u=v, fov=34, fs=2.0)
+    else:
+        v = (u - .5) / .5; mansion(); zane((5.2, 0, 30.2), -.25, 'idle', emo='blink' if v > .55 else 'n'); BIGCAKE.at(TM((0, 2.8, 30.2))); flames([(math.sin(i) * .45, 6.45, 30.2 + math.cos(i) * .45) for i in range(5)], 1); lightface((5.2, 4.2, 30.2), 1.1, GOLD)
+        cam((4.6, 3.75, 26.2), (4.7, 3.75, 27.2), (5.1, 3.55, 30.2), u=v, fov=34, fs=2.0)
 @shot('1A', 'street')
 def _(t, u):
     street(); souls(False); CART.at(TM((4.5, 0, 2.2), .2)); BALLOONS[0].at(TM((6.4, .6, 2.0), 0, 1.0, .05 * math.sin(t * 2)))

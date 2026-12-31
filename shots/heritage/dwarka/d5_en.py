@@ -1,4 +1,5 @@
-"""English version of d5.py: same pictures, English narration (Katha verse 06)."""
+"""English version of d5.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = a hungry family and a poor friend's shame (lines 1, 4, 9); question = will Krishna remember him (1, 9); head fake = he goes home with nothing, and the hut is gone (20-22); re-hooks = lines 1, 9, 16, 22."""
 from d5 import LINES as _HI
 LANG, PICS = 'en', 'd5'
 EP, TITLE, NEXT = 'Story 5', 'Secrets of Dwarka', 'Next story: Matangini Hazra'
@@ -6,6 +7,8 @@ HOOK = 'A fistful of rice\\NA golden palace'
 CTA = 'Follow for the next story'
 ASK = 'Who is your Krishna-like friend?|Tell us in the comments'
 CARDS = {}
+KEYS = {'nothing', 'poor', 'friend', 'palace', 'empty', 'Sudama', 'rice', 'fistful', 'gone', 'hugged'}
+TITLES = [('poor', 'One rich, one poor', 'slide'), ('handfuls', '4 handfuls of rice', 'slide'), ('gone', 'The hut was gone!', 'punch')]
 TARGET = 105
 TEXT = [
  "How did one fistful of rice change Sudama's fate? When he never asked for anything?",
@@ -35,7 +38,8 @@ TEXT = [
  "The Bhagavata says, even in the palace, Sudama lived simply, and never forgot Krishna.",
  "Today Bet Dwarka has a temple of Krishna. In Sudama's memory, devotees offer rice here.",
  "People once came here by boat. In twenty twenty four, a bridge was built over the sea.",
- "Which friend of yours understands everything without a word? Write their name in the comments.",
+ "Do you have a friend who understands everything without a word? Tell us in the comments.",
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI) if t is not None]     # None = line cut (25 Dec), English only
+LINES.insert(1, ('His family had nothing to eat. And his old friend now lived in a golden palace. Would Krishna even remember him?', [(LINES[3][1][0][0], ''), (LINES[10][1][0][0], '')], 'tense', True))

@@ -1,4 +1,5 @@
-"""English version of pavankhind/p1.py: same pictures, English narration (Katha verse 06)."""
+"""English version of pavankhind/p1.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the king's life (line 1); question = who will stay behind (1), can he hold (17); head fake = the enemy thinks Shivaji is caught (11); re-hooks = lines 1, 5, 12, 14."""
 import importlib.util, pathlib, sys
 _d = pathlib.Path(__file__).resolve().parent.parent / 'pavankhind'; sys.path.insert(0, str(_d))
 _s = importlib.util.spec_from_file_location('_hi_p1', _d / 'p1.py'); _m = importlib.util.module_from_spec(_s); _s.loader.exec_module(_m); _HI = _m.LINES
@@ -8,6 +9,8 @@ HOOK = '300 warriors\\NThousands of foes'
 CTA = 'What happened next? Follow'
 ASK = 'Would you have stayed with Baji?|Tell us in the comments'
 CARDS = {}
+KEYS = {'barber', 'hunger', 'trapped', 'pass', 'hold', 'truth', 'caught', 'killed', 'cannons', 'second', 'promise'}
+TITLES = [('hunger', 'No way out', 'slide'), ('second', 'A second Shivaji', 'punch'), ('truth', 'The truth came out', 'punch'), ('narrow', 'One narrow pass', 'slide')]
 TARGET = 90
 TEXT = [
  "Three hundred warriors. Thousands of enemies ahead. And one promise... until the cannons fire, no one gets through.",
@@ -32,3 +35,4 @@ TEXT = [
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI) if t is not None]     # None = line cut (25 Dec)
+LINES.insert(1, ('If that pass fell, their king would be caught. So who would stay behind and hold it?', [(LINES[14][1][0][0], ''), (LINES[15][1][0][0], '')], 'tense', True))

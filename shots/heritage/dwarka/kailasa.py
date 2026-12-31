@@ -4,10 +4,13 @@ R. G. Bhandarkar and J. F. Fleet (Indian Antiquary XII, Epigraphia Indica XIII);
 Hedged: the queen, her vow and the architect Kokasa (Marathi legend, 'कथा कहती है'); about two lakh tonnes of rock (a popular estimate, no primary source found, 'अंदाज़ा');
 250 labourers in about five and a half years (Dhavalikar's calculation, not a record); the patron Krishnaraja I (copper plate, 'विद्वान मानते हैं'; Fleet read the verse differently); the white plaster ('माना जाता है').
 Left out because disputed or unverifiable: any exact start or end date, 18 / 100 / 150 / 200 years of work, the 4 lakh tonne figure, Dantidurga as founder, the age of the Marathi text (10th or 15th-16th century),
-the name Manikeshwar, 'largest in the world', Aurangzeb's supposed attempt to destroy it, where the cut rock went, which later kings added which parts, and every alien, lost-machine or 'impossible today' claim."""
+the name Manikeshwar, 'largest in the world', Aurangzeb's supposed attempt to destroy it, where the cut rock went, which later kings added which parts, and every alien, lost-machine or 'impossible today' claim.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the fasting queen's life (line 2, legend); question = how was it built without joining a stone (0), how can the queen live that long (10); head fake = it was started from the top (12); re-hooks = lines 2, 9, 10, 12, 17."""
 EP, TITLE, NEXT = 'पूरी कहानी', 'कैलाश मंदिर, एलोरा', 'अगली कहानी: सुदामा के चावल'
 HOOK = 'एक चट्टान से\\Nपूरा मंदिर'
 CARDS = {}
+KEYS = {'भूखी', 'शिखर', 'पहाड़', 'चट्टान', 'ग़लत', 'रानी', 'ऊपर', 'व्रत', 'मंदिर'}
+TITLES = [('हफ़्ते', 'सिर्फ़ एक हफ़्ता', 'slide'), ('शुरू', 'ऊपर से शुरू!', 'punch'), ('ग़लत', 'एक ग़लत चोट', 'punch')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'ये मंदिर कैसे बना होगा?|कमेंट में बताइए'
 TARGET = 105
@@ -50,6 +53,7 @@ P = {
 LINES = [
  ("बिना एक भी पत्थर जोड़े, ये मंदिर कैसे बना? न ईंट, न गारा।", [('hook', 'glow'), ('court', ''), ('hook+', 'glow')], 'hook', True),
  ("ये है कैलाश मंदिर, महाराष्ट्र में, एलोरा की गुफाओं के बीच।", [('hills', ''), ('hills+', '')], 'mystery', False),
+ ("कथा में, इसका शिखर वक़्त पर न दिखता, तो एक रानी की जान चली जाती।", [('fast', 'hush'), ('top', '')], 'tense', True),
  ("यहाँ बौद्ध, हिंदू और जैन गुफाएँ हैं। पर सोलहवीं गुफा में जाओ, तो खुले आसमान के नीचे, पूरा मंदिर खड़ा है।", [('caves+', 'glow'), ('gate', ''), ('gate+', 'zoom'), ('court@.5,.35', 'glow')], 'mystery', False),
  ("इसका शिखर, आँगन से करीब बत्तीस मीटर ऊँचा है। यानी, करीब दस मंज़िल।", [('tiny', ''), ('tiny@.5,.3+', '')], 'mystery', False),
  ("बात करीब साढ़े बारह सौ साल पुरानी है। यहाँ राष्ट्रकूट राजाओं का राज था।", [('court2', 'glow'), ('court2+', '')], 'history', False),

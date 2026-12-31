@@ -8,10 +8,16 @@ her messages found and used by the Germans); New Forest and Hampshire Wartime As
 chains and solitary confinement, Dachau, Liberte, George Cross and Croix de Guerre); English Heritage and historylearningsite via search ('highly dangerous' at Pforzheim; roof escape attempt with two others, November 1943).
 Hedged: her last word ('कहा जाता है', second-hand account); the Germans using her notebook to send false messages ('बताया जाता है'); 'about ten months' ('करीब').
 Left out because disputed or unverifiable: who betrayed her and for how much (Renee Garry is only alleged), the exact transfer day (11 or 12 September), the night of torture and the manner of death (death shown only by four candles and a dove),
-the 'princess' title, the harp, hair dye, Vera Atkins and her brother's warnings, the 2014 stamp, the Lysander type of plane, any quotes of hers. No swastikas or Nazi symbols in any picture."""
+the 'princess' title, the harp, hair dye, Vera Atkins and her brother's warnings, the 2014 stamp, the Lysander type of plane, any quotes of hers. No swastikas or Nazi symbols in any picture.
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = a gentle woman raised on non-violence, alone with a hidden radio in enemy Paris, one slip and all is over (lines 0-1);
+question = will she hold out (line 0), reopened by the instructors' doubt (11) and 'will she break now?' (25), answered: not one secret (26);
+head fake = her network is arrested and London orders her home, she refuses and stays as the last operator (16-17, real); second = she reaches the roof, but is caught both times (22-23, real);
+re-hooks = lines 7, 11, 16, 21, 25."""
 EP, TITLE, NEXT = 'अनसुने योद्धा', 'नूर इनायत ख़ान', 'अगली कहानी के लिए: फ़ॉलो करें'
 HOOK = 'टीपू की वंशज\\Nब्रिटिश जासूस?'
 CARDS = {}
+KEYS = {'जासूस', 'अहिंसा', 'रेडियो', 'शक', 'मेडलीन', 'मना', 'धोखा', 'ज़ंजीरें', 'राज़', 'आज़ादी'}
+TITLES = [('मेडलीन', 'गुप्त नाम: मेडलीन', 'slide'), ('पहली', 'पहली रेडियो ऑपरेटर', 'slide'), ('मना', 'लौटने से इनकार', 'punch'), ('राज़', 'एक भी राज़ नहीं', 'punch')]
 CTA = 'अगली कहानी के लिए फ़ॉलो करें'
 ASK = 'अहिंसा में पली नूर का फ़ैसला सही था?|कमेंट में बताइए'
 TARGET = 130
@@ -55,33 +61,33 @@ P = {
  'end':      (f"solo, {NOOR}, {COAT}, waist-up, standing on a paris bridge at dawn, looking at the viewer, calm brave smile, wind, river and old buildings behind", 7232),
 }
 LINES = [
- ("टीपू सुल्तान की वंशज, अंग्रेज़ों की जासूस क्यों बनी? और वो भी, नाज़ियों के कब्ज़े वाले पेरिस में।", [('hook', 'glow'), ('tipu', 'flash'), ('hook@.5,.36+', 'glow')], 'hook', True),
- ("ये कहानी है नूर इनायत ख़ान की। जन्म, एक जनवरी उन्नीस सौ चौदह, रूस के मॉस्को में।", [('end', ''), ('moscow', ''), ('moscow+', '')], 'history', False),
+ ("टीपू सुल्तान की वंशज, नाज़ियों के पेरिस में जासूस। अहिंसा में पली ये लड़की, क्या टिक पाएगी?", [('hook', 'glow'), ('tipu', 'flash'), ('hook@.5,.36+', 'glow')], 'hook', True),
+ ("दुश्मन के शहर में, एक छुपा रेडियो। एक चूक, और सब ख़त्म।", [('attic', ''), ('van', 'hush'), ('radio', '')], 'tense', True),
+ ("ये कहानी है नूर इनायत ख़ान की। जन्म, उन्नीस सौ चौदह, मॉस्को में।", [('end', ''), ('moscow', ''), ('moscow+', '')], 'history', False),
  ("पिता इनायत ख़ान, भारत के सूफ़ी संगीतकार और गुरु थे। माँ, अमेरिका की थीं।", [('father', 'glow'), ('father+', '')], 'history', False),
- ("और पिता के वंश से, नूर, मैसूर के टीपू सुल्तान की वंशज थीं। यही है, भारत से उनका रिश्ता।", [('tipu+', 'glow'), ('tipu@.5,.3+', ''), ('end@.5,.3+', '')], 'history', True),
- ("परिवार पेरिस के पास बस गया। घर में संगीत था, और सूफ़ी सीख। किसी से नफ़रत नहीं, हिंसा नहीं।", [('home', ''), ('home+', ''), ('father@.5,.4+', 'glow')], 'warm', False),
+ ("और पिता के वंश से, नूर, मैसूर के टीपू सुल्तान की वंशज थीं।", [('tipu+', 'glow'), ('tipu@.5,.3+', ''), ('end@.5,.3+', '')], 'history', True),
+ ("परिवार पेरिस के पास बस गया। घर में सूफ़ी सीख थी, किसी से नफ़रत नहीं, हिंसा नहीं।", [('home', ''), ('home+', ''), ('father@.5,.4+', 'glow')], 'warm', False),
  ("नूर बच्चों के लिए कहानियाँ लिखती थीं। उन्नीस सौ उनतालीस में, जातक कथाओं की उनकी किताब छपी।", [('writer', ''), ('book', 'glow'), ('book+', '')], 'warm', False),
- ("फिर उन्नीस सौ चालीस में, जर्मन फ़ौज फ़्रांस में घुस आई।", [('tanks', 'dust'), ('tanks+', 'shake')], 'threat', True),
- ("नूर का परिवार, फ़्रांस छोड़कर, इंग्लैंड पहुँच गया।", [('harbour', ''), ('harbour+', '')], 'sad', False),
- ("अहिंसा में पली नूर के सामने, मुश्किल सवाल था। फिर भी उन्होंने, इस लड़ाई में मदद का फ़ैसला किया।", [('writer@.5,.3+', 'hush'), ('end', '')], 'tense', False),
+ ("फिर उन्नीस सौ चालीस में, जर्मन फ़ौज फ़्रांस में घुस आई। परिवार, इंग्लैंड पहुँच गया।", [('tanks', 'dust'), ('tanks+', 'shake'), ('harbour', '')], 'threat', True),
+ ("अहिंसा में पली नूर के सामने, मुश्किल सवाल था। फिर भी उन्होंने, इस लड़ाई में मदद का फ़ैसला किया।", [('writer@.5,.3+', 'hush'), ('harbour+', ''), ('end', '')], 'tense', False),
  ("नवंबर उन्नीस सौ चालीस में, वो वायुसेना की महिला शाखा में गईं, और रेडियो चलाना सीखा।", [('waaf', ''), ('morse', ''), ('waaf+', '')], 'rise', False),
  ("उनकी अच्छी फ़्रेंच देखकर, एक गुप्त संस्था ने उन्हें चुना। उसका काम था, दुश्मन के इलाक़े में एजेंट भेजना।", [('file', ''), ('file+', ''), ('waaf@.5,.3+', '')], 'mystery', True),
- ("ट्रेनिंग में कुछ अफ़सरों को शक था। इतनी शांत और कोमल औरत, ये ख़तरनाक काम कर पाएगी?", [('officer', ''), ('officer+', 'hush')], 'tense', False),
+ ("ट्रेनिंग में कुछ अफ़सरों को शक था। इतनी शांत और कोमल लड़की, ये ख़तरनाक काम कर पाएगी?", [('officer', ''), ('officer+', 'hush')], 'tense', True),
  ("पर नूर डटी रहीं। उनका गुप्त नाम रखा गया, मेडलीन।", [('file@.5,.4+', 'glow'), ('hook', 'flash')], 'mystery', True),
  ("सोलह जून उन्नीस सौ तैंतालीस। रात में, एक छोटे विमान ने, उन्हें फ़्रांस में उतार दिया।", [('plane', ''), ('plane+', 'speed')], 'night', False),
  ("वो पहली महिला रेडियो ऑपरेटर थीं, जिन्हें कब्ज़े वाले फ़्रांस में भेजा गया।", [('paris', ''), ('paris+', ''), ('attic', 'glow')], 'rise', True),
  ("उनका काम था, पेरिस से लंदन को, कोड में गुप्त संदेश भेजना।", [('radio', ''), ('attic+', ''), ('morse+', '')], 'tense', False),
- ("पर कुछ ही हफ़्तों में, पेरिस में उनके नेटवर्क के ज़्यादातर लोग पकड़े गए।", [('arrests', 'flash'), ('arrests+', 'hush')], 'threat', True),
+ ("पर कुछ ही हफ़्तों में, उनके नेटवर्क के ज़्यादातर लोग पकड़े गए। अब नूर क्या करेंगी?", [('arrests', 'flash'), ('arrests+', 'hush'), ('alone@.5,.3', '')], 'threat', True),
  ("लंदन ने लौटने को कहा। नूर ने मना कर दिया। अब पेरिस में, रेडियो चलाने वाली, सिर्फ़ वही बची थीं।", [('alone', ''), ('alone+', ''), ('hook@.5,.3+', 'glow')], 'rise', True),
- ("वो बार बार ठिकाने बदलतीं, रेडियो लेकर घूमतीं, और लंदन को संदेश भेजती रहीं।", [('alone@.5,.4+', 'speed'), ('attic', ''), ('radio+', '')], 'tense', False),
+ ("वो बार बार ठिकाने बदलतीं, और संदेश भेजती रहीं।", [('alone@.5,.4+', 'speed'), ('attic', ''), ('radio+', '')], 'tense', False),
  ("दुश्मन की गाड़ियाँ, सड़कों पर रेडियो के सिग्नल ढूँढती घूमती थीं।", [('van', ''), ('van+', 'hush')], 'night', False),
  ("फिर अक्टूबर उन्नीस सौ तैंतालीस में, किसी ने धोखा दिया, और दुश्मन को उनका पता बता दिया।", [('note', 'flash'), ('note+', '')], 'threat', True),
- ("तेरह अक्टूबर को, नूर पकड़ी गईं।", [('empty', 'hush'), ('empty+', '')], 'sad', False),
+ ("तेरह अक्टूबर को, नूर पकड़ी गईं। पर कहानी, यहाँ ख़त्म नहीं हुई।", [('empty', 'hush'), ('empty+', '')], 'sad', True),
  ("कैद में, उन्होंने दो बार भागने की कोशिश की। एक बार तो, दो साथियों के साथ, छत तक पहुँच गईं।", [('roof', 'speed'), ('roof+', ''), ('roof@.5,.4+', '')], 'night', True),
  ("दोनों बार, वो फिर पकड़ी गईं।", [('cell', 'hush'), ('cell+', '')], 'sad', False),
  ("बताया जाता है, उनकी नोटबुक में पुराने संदेश मिले, और दुश्मन ने लंदन को झूठे संदेश भेजे।", [('notebook', ''), ('notebook+', ''), ('morse@.5,.5+', 'hush')], 'mystery', False),
- ("फिर उन्हें जर्मनी की एक जेल में भेजा गया। वहाँ उन्हें, बहुत ख़तरनाक क़ैदी माना गया।", [('train', ''), ('cell@.5,.4+', ''), ('prisoner', '')], 'sad', False),
- ("करीब दस महीने, अकेली कोठरी और ज़ंजीरें। फिर भी, उन्होंने कोई राज़ नहीं खोला।", [('prisoner+', 'hush'), ('cell', ''), ('prisoner@.5,.3+', 'glow')], 'sad', True),
+ ("फिर उन्हें जर्मनी की एक जेल भेजा गया, बहुत ख़तरनाक क़ैदी मानकर। क्या अब वो टूटेंगी?", [('train', ''), ('cell@.5,.4+', ''), ('prisoner', '')], 'sad', True),
+ ("करीब दस महीने, अकेली कोठरी और ज़ंजीरें। फिर भी, उन्होंने एक भी राज़ नहीं खोला।", [('prisoner+', 'hush'), ('cell', ''), ('prisoner@.5,.3+', 'glow')], 'sad', True),
  ("सितंबर उन्नीस सौ चौवालीस में, तीन और महिला एजेंटों के साथ, उन्हें दाख़ाऊ कैंप ले जाया गया।", [('train+', 'hush'), ('train@.5,.6+', '')], 'sad', False),
  ("तेरह सितंबर की सुबह, वहीं, चारों की ज़िंदगी ख़त्म कर दी गई।", [('candles', 'hush'), ('candles+', '')], 'sad', False),
  ("कहा जाता है, नूर का आख़िरी शब्द था, लिबर्ते। यानी, आज़ादी।", [('dove', 'glow'), ('dove+', 'sparkle')], 'rise', True),

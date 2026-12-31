@@ -1,11 +1,15 @@
-"""English version of d7.py: same pictures, English narration (Katha verse 06)."""
-from d7 import LINES as _HI
+"""English version of d7.py: same pictures, English narration (Katha verse 06).
+Story loop (docs/shorts-rules.md, 30 Dec): stakes = the climbers' lives (line 1); question = who climbs, and why so often (0, 1); head fake = the storm comes and, for once, no flag goes up (23); re-hooks = lines 1, 8, 16, 23."""
+import os, runpy
+_HI = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'old-scripts', 'd7-before-loop.py'))['LINES']   # 30 Dec: the Hindi story gained a line; the English text matches the line list before it
 LANG, PICS = 'en', 'd7'
 EP, TITLE, NEXT = 'Story 7', 'Secrets of Dwarka', 'Next story: Rani Gaidinliu'
 HOOK = 'A giant flag\\Nchanged daily?'
 CTA = 'Follow for the next story'
 ASK = 'Would you climb that spire?|Tell us in the comments'
 CARDS = {}
+KEYS = {'machine', 'torn', 'ladder', 'storm', 'sky', 'faith', 'climb', 'courage', 'flag', 'danger', 'lightning'}
+TITLES = [('Twenty', 'It counts the sky', 'slide'), ('ladder', 'No ladder', 'punch'), ('lightning', 'Lightning struck', 'punch'), ('danger', '3 days, no flag', 'slide')]
 TARGET = 105
 TEXT = [
  "Why is this flag changed many times a day? And who climbs up this high?",
@@ -37,3 +41,4 @@ TEXT = [
 ]
 assert len(TEXT) == len(_HI)
 LINES = [(t,) + tuple(h[1:]) for t, h in zip(TEXT, _HI) if t is not None]     # None = line cut (25 Dec), English only
+LINES.insert(1, ('One slip from up there could cost a life. So who are they, and why take that risk every single day?', [(LINES[9][1][0][0], ''), (LINES[10][1][0][0], '')], 'tense', True))
